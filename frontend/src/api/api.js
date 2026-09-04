@@ -1,11 +1,8 @@
 // api.js
 import axios from "axios";
 
-const PRIMARY_BACKEND = import.meta.env.VITE_BACKEND_BASE_URI;
-const SECONDARY_BACKEND = import.meta.env.VITE_BACKEND_BASE_URI2;
-
 export const api = axios.create({
-  baseURL: PRIMARY_BACKEND,
+  baseURL: import.meta.env.VITE_BACKEND_BASE_URI,
   withCredentials: true,
   timeout: 10000,
 });
@@ -135,47 +132,8 @@ api.interceptors.response.use(
   (response) => response,
   async (error) => {
     const originalRequest = error.config;
-
-    // =========================
-    // BACKEND FAILOVER
-    // =========================
-    const shouldFallback =
-      !originalRequest._fallbackTried &&
-      (
-        !error.response || // network error
-        error.code === "ECONNABORTED" || // timeout
-        error.response?.status === 502 ||
-        error.response?.status === 503 ||
-        error.response?.status === 504
-      );
-
-    if (shouldFallback) {
-      originalRequest._fallbackTried = true;
-
-      const currentBase =
-        originalRequest.baseURL || api.defaults.baseURL;
-
-      const newBase =
-        currentBase === PRIMARY_BACKEND
-          ? SECONDARY_BACKEND
-          : PRIMARY_BACKEND;
-
-      // switch current request
-      originalRequest.baseURL = newBase;
-
-      // switch future requests
-      api.defaults.baseURL = newBase;
-
-      try {
-        return await api(originalRequest);
-      } catch (retryError) {
-        return Promise.reject(retryError);
-      }
-    }
-
-    // =========================
+    
     // TOKEN REFRESH
-    // =========================
     if (
       error.response?.status === 401 &&
       !originalRequest._retry &&
