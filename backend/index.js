@@ -40,10 +40,6 @@ app.use(cors({
   credentials: true
 }));
 
-app.get('/', (req, res) => {
-  res.send("Hello from Avenza server 👋")
-})
-
 app.use('/api/auth', authRouter);
 app.use('/api/products', productRouter);
 app.use('/api/cart', cartRouter);
