@@ -48,7 +48,6 @@ Avenza is a modern, full-stack e-commerce web application built using **React, T
 - **Mongoose** – Database modeling
 - **JWT** – Authentication
 - **Cookie Parser** – Cookie handling
-- **Multer** – File uploads
 - **Stripe** – Payment integration
 
 ## Project Highlights
