@@ -35,7 +35,6 @@ The backend of **Avenza**, a full-stack e-commerce platform built with Node.js, 
 ### Additional Capabilities
 - RESTful API architecture
 - MongoDB database integration
-- File uploads using Multer
 - Centralized error handling
 - Environment-based configuration
 
@@ -47,7 +46,6 @@ The backend of **Avenza**, a full-stack e-commerce platform built with Node.js, 
 - **Mongoose** – MongoDB object modeling
 - **JWT** – Authentication
 - **Cookie Parser** – Cookie handling
-- **Multer** – File upload handling
 - **Stripe** – Payment processing
 
 ## Project Structure
