@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import "./index.css";
 import { Footer, Header, SideMenu } from "./components";
 import { Outlet, useLocation, useParams } from "react-router-dom";
-import Snowfall from "react-snowfall";
+const Snowfall = lazy(() => import("react-snowfall"));
 
 function App() {
   const { pathname } = useLocation();
@@ -37,26 +37,31 @@ function App() {
       >
         <Header activeTab={activeTab} setShow={setShow} setActiveTab={setActiveTab} />
         <main>
-          <Outlet key={pathname} context={{ activeTab, setActiveTab, scrollRef }} />
+          <Outlet context={{ activeTab, setActiveTab, scrollRef }} />
         </main>
         <Footer setActiveTab={setActiveTab} scrollRef={scrollRef} />
       </div>
       <SideMenu activeTab={activeTab} setShow={setShow} setActiveTab={setActiveTab} show={show} />
-      <Snowfall
-        snowflakeCount={6}
-        images={[flowerImage]}
-        speed={[0.5, 1.5]}
-        wind={[-0.5, 0.5]}
-        radius={[10, 15]}
-        className="absolute top-0 pointer-events-none"
-        style={{
-          zIndex: 9999,
-
-          maskImage: "linear-gradient(to bottom, black 0%, black 70%, transparent 100%)",
-          WebkitMaskImage:
-            "linear-gradient(to bottom, black 0%, black 70%, transparent 100%)"
-        }}
-      />
+      
+      {flowerImage && (
+        <Suspense fallback={null}>
+          <Snowfall
+            snowflakeCount={6}
+            images={[flowerImage]}
+            speed={[0.5, 1.5]}
+            wind={[-0.5, 0.5]}
+            radius={[10, 15]}
+            className="absolute top-0 pointer-events-none"
+            style={{
+              zIndex: 9999,
+              maskImage:
+                "linear-gradient(to bottom, black 0%, black 70%, transparent 100%)",
+              WebkitMaskImage:
+                "linear-gradient(to bottom, black 0%, black 70%, transparent 100%)",
+            }}
+          />
+        </Suspense>
+      )}
     </>
   );
 }
