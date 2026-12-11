@@ -51,24 +51,24 @@ const CartItem = React.memo(function CartItem({ item }) {
 
                         <div className="relative flex items-center gap-3">
 
-                            <div className={`${isDark ? "border-gray-700" : "border-gray-300"} overflow-hidden border rounded-sm flex flex-row`}>
+                            <div className="border-(--border-strong) overflow-hidden border rounded-sm flex flex-row">
 
                                 <button
                                     onClick={() => updateCart(item._id, -1)}
-                                    className={`${isDark ? "hover:bg-gray-800 active:bg-gray-700" : "hover:bg-gray-200 active:bg-gray-200"} md:px-2 md:py-1 px-1 cursor-pointer`}
+                                    className="hover:bg-(--bg-hover-strong) active:bg-(--bg-active-strong) md:px-2 md:py-1 px-1 cursor-pointer"
                                 >
                                     <FiMinus className="text-red-600" />
                                 </button>
 
-                                <div className={`${isDark ? "bg-gray-700" : "bg-gray-300"}  min-h-full w-px`}></div>
+                                <div className="bg-(--bg-track) min-h-full w-px"></div>
 
                                 <span className="md:px-3 md:py-1 px-2">{item.qty}</span>
 
-                                <div className={`${isDark ? "bg-gray-700" : "bg-gray-300"}  min-h-full w-px`}></div>
+                                <div className="bg-(--bg-track) min-h-full w-px"></div>
 
                                 <button
                                     onClick={() => updateCart(item._id, 1)}
-                                    className={`${isDark ? "hover:bg-gray-800 active:bg-gray-700" : "hover:bg-gray-200 active:bg-gray-200"} md:px-2 md:py-1 px-1 cursor-pointer`}
+                                    className="hover:bg-(--bg-hover-strong) active:bg-(--bg-active-strong) md:px-2 md:py-1 px-1 cursor-pointer"
                                 >
                                     <FiPlus className="text-green-600" />
                                 </button>
@@ -77,7 +77,7 @@ const CartItem = React.memo(function CartItem({ item }) {
 
                             <button
                                 onClick={() => updateCart(item._id, -item.qty)}
-                                className={`${isDark ? "hover:bg-gray-800 active:bg-gray-700" : "hover:bg-gray-200 active:bg-gray-200"} ml-2 p-2 rounded-lg cursor-pointer`}
+                                className="hover:bg-(--bg-hover-strong) active:bg-(--bg-active-strong) ml-2 p-2 rounded-lg cursor-pointer"
                             >
                                 <ImBin size={20} className="text-red-600" />
                             </button>

@@ -1,5 +1,468 @@
 @import "tailwindcss";
 
+:root {
+  /* Base & Surfaces */
+  --bg-body: #ffffff;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-alt: #ffffff;
+  --bg-card-translucent: rgb(255 255 255 / 0.4);
+  --bg-stats-card: #ffffff;
+  --bg-muted: #f1f3f6;
+  --bg-footer: oklch(98.5% 0.002 247.839);
+  --bg-auth-panel: #fef7fa;
+  --bg-glass: #ffffff60;
+  --bg-glass-subtle: #ffffff80;
+  --bg-glass-menu: #ffffff90;
+  --bg-subtle: #f9f9f9;
+  --bg-subtle-alt: oklch(98.5% 0.002 247.839);
+  --bg-subtle-gray: oklch(98.5% 0.002 247.839);
+  --bg-dropdown: #ffedf3;
+  --bg-dropdown-hover: #fcdce7;
+  --bg-sidemenu-active: #dadada90;
+  --bg-icon-box: #ededed;
+  --bg-strip: oklch(96.7% 0.003 264.542);
+  --bg-tag: #e7e7e7;
+  --bg-notfound: #f8f5f2;
+  --bg-step-inactive: #ffffff;
+  --bg-toggle-track: #e9ecef;
+  --bg-toggle-knob: #ffffff;
+
+  /* Hover & Interactive Surfaces */
+  --bg-hover: oklch(96.7% 0.003 264.542);
+  --bg-hover-strong: oklch(92.8% 0.006 264.531);
+  --bg-active-strong: oklch(92.8% 0.006 264.531);
+  --bg-hover-brand: oklch(94.8% 0.028 342.258);
+  --bg-row-hover: oklch(98.5% 0.002 247.839);
+  --bg-row-hover-reset: #ffffff;
+
+  /* Overlays */
+  --bg-overlay: rgb(0 0 0 / 0.5);
+  --bg-overlay-light: rgb(0 0 0 / 0.3);
+
+  /* Gradients & Multi-mode Page Backgrounds */
+  --bg-auth-gradient: linear-gradient(to bottom right, #cad0fd, #f9e1fe);
+  --bg-orders-page: #f1f3f6;
+  --bg-notfound-btn: linear-gradient(to right, #ff5ca8, #a855f7);
+  --side-menu-bg: url('/assets/sideMenuBg.png');
+
+  /* Dividers & Tracks */
+  --bg-divider-subtle: oklch(96.7% 0.003 264.542);
+  --bg-divider: oklch(92.8% 0.006 264.531);
+  --bg-divider-medium: oklch(87.2% 0.01 258.338);
+  --bg-divider-muted: oklch(92.8% 0.006 264.531);
+  --bg-divider-order: #ececec;
+  --bg-orders-footer: oklch(98.5% 0.002 247.839);
+  --bg-orders-footer-hover: oklch(96.7% 0.003 264.542);
+  --bg-track: oklch(87.2% 0.01 258.338);
+  --bg-strikethrough: oklch(70.7% 0.022 261.325);
+
+  /* Text */
+  --text-primary: oklch(27.8% 0.033 256.848);
+  --text-primary-strong: oklch(21% 0.034 264.665);
+  --text-heading-strong: oklch(21% 0.034 264.665);
+  --text-heading-alt: oklch(27.8% 0.033 256.848);
+  --text-heading-dark: oklch(27.8% 0.033 256.848);
+  --text-heading-sub: oklch(37.3% 0.034 259.733);
+  --text-secondary: oklch(44.6% 0.03 256.802);
+  --text-secondary-muted: oklch(44.6% 0.03 256.802);
+  --text-secondary-alt: oklch(27.8% 0.033 256.848);
+  --text-body: oklch(37.3% 0.034 259.733);
+  --text-body-light: oklch(37.3% 0.034 259.733);
+  --text-muted: oklch(55.1% 0.027 264.364);
+  --text-muted-light: oklch(55.1% 0.027 264.364);
+  --text-muted-card: oklch(55.1% 0.027 264.364);
+  --text-neutral: #787878;
+  --text-neutral-light: #787878;
+  --text-neutral-bright: #787878;
+  --text-brand-dark: #454545;
+  --text-nav: #454545;
+  --text-title-ink: #212121;
+  --text-input: #374151;
+  --text-placeholder: oklch(70.7% 0.022 261.325);
+  --text-placeholder-auth: #9ca3af;
+  --text-auth-muted: #6b6f9c;
+  --text-auth-title: #6b6f9c;
+  --text-strike: oklch(70.7% 0.022 261.325);
+  --text-discount: oklch(62.7% 0.194 149.214);
+  --text-breadcrumb: #878787;
+  --text-product-title: #454545;
+  --text-showcase-title: #787878;
+  --text-showcase-price: #ff8f9c;
+  --text-notfound: #000000;
+  --text-link-black: #000000;
+  --text-profile-btn: #373951;
+  --text-payment-icon: #3a1cfe;
+  --text-otp: #000000;
+  --text-help-desc: oklch(44.6% 0.03 256.802);
+  --text-search-input: oklch(37.3% 0.034 259.733);
+  --text-dropdown: #000000;
+  --text-emphasis: oklch(27.8% 0.033 256.848);
+  --text-fav-idle: oklch(70.7% 0.022 261.325);
+  --text-btn-secondary: #000000;
+  --text-review-input: inherit;
+
+  /* Borders */
+  --border-primary: oklch(92.8% 0.006 264.531);
+  --border-subtle: oklch(92.8% 0.006 264.531);
+  --border-strong: oklch(87.2% 0.01 258.338);
+  --border-light: oklch(96.7% 0.003 264.542);
+  --border-card-alt: #eeecec;
+  --border-card-order: #87878730;
+  --border-transparent-dark: transparent;
+  --border-transparent-subtle: transparent;
+  --border-store-hover: transparent;
+  --border-input: #e5e7eb;
+  --border-otp: #f8d4e0;
+  --border-otp-focus: #f5719d;
+  --border-search-focus: #6b6f9c;
+  --border-review: oklch(92.8% 0.006 264.531);
+  --border-radio: oklch(87.2% 0.01 258.338);
+  --border-step-inactive: oklch(87.2% 0.01 258.338);
+  --border-total: oklch(37.3% 0.034 259.733);
+  --border-dashed-divider: oklch(21% 0.034 264.665);
+  --border-search-suggestion: #f7ddf4;
+
+  /* Brand & Accent Colors */
+  --accent-primary: #ff6f61;
+  --accent-primary-hover: #fc8479;
+  --accent-primary-border: #ff3e2d;
+  --accent-primary-border-alt: #ff5545;
+  --accent-primary-tint: #ff6f6120;
+  --accent-primary-hover-bg: oklch(97.1% 0.013 17.38);
+  --accent-secondary: #f564a9;
+  --accent-fav-hover: #f564a9;
+  --accent-pink: #ff619e;
+  --accent-pink-border: #ff498f;
+  --accent-pink-hover: #ff619e;
+  --accent-indigo: #6366f1;
+  --accent-lavender: #8b90c7;
+  --accent-muted-purple: #6b6f9c;
+  --accent-coral-soft: #ff8f9c;
+  --accent-tab-indicator: #ff1774;
+
+  /* Tinted Sections & Badges */
+  --bg-standfor: color-mix(in oklab, oklch(89.2% 0.058 10.001) 10%, transparent);
+  --border-standfor: oklch(94.1% 0.03 12.58);
+  --bg-cta: oklch(97.1% 0.014 343.198);
+  --border-cta: oklch(89.9% 0.061 343.231);
+  --bg-product-stats: oklch(97.1% 0.014 343.198);
+  --border-product-stats: oklch(89.9% 0.061 343.231);
+  --border-product-stats-divider: oklch(94.8% 0.028 342.258);
+  --bg-payment-selected: oklch(96.9% 0.015 12.422);
+
+  --badge-rose-bg: oklch(94.1% 0.03 12.58);
+  --badge-rose-text: oklch(71.2% 0.194 13.428);
+  --badge-pink-bg: oklch(94.8% 0.028 342.258);
+  --badge-pink-text: oklch(65.6% 0.241 354.308);
+  --badge-pink-border: transparent;
+  --badge-modal-bg: oklch(94.8% 0.028 342.258);
+  --badge-purple-bg: oklch(94.6% 0.033 307.174);
+  --badge-purple-text-soft: oklch(71.4% 0.203 305.504);
+  --badge-purple-text: oklch(62.7% 0.265 303.9);
+  --badge-orange-bg: oklch(95.4% 0.038 75.164);
+  --badge-orange-text: oklch(75% 0.183 55.934);
+  --badge-green-bg: oklch(96.2% 0.044 156.743);
+  --badge-green-text-soft: oklch(79.2% 0.209 151.711);
+  --badge-green-text: oklch(72.3% 0.219 149.579);
+
+  --badge-info-bg: color-mix(in oklab, oklch(62.3% 0.214 259.815) 10%, transparent);
+  --badge-info-border: oklch(88.2% 0.059 254.128);
+  --badge-info-text: oklch(54.6% 0.245 262.881);
+
+  --badge-support-bg: color-mix(in oklab, oklch(80.8% 0.114 19.571) 10%, transparent);
+  --badge-support-border: oklch(81% 0.117 11.638);
+  --badge-support-text: oklch(64.5% 0.246 16.439);
+
+  --badge-unavail-bg: oklch(96.9% 0.015 12.422);
+  --badge-unavail-border: oklch(58.6% 0.253 17.585);
+  --badge-return-border: transparent;
+
+  --badge-paid-bg: oklch(96.2% 0.044 156.743);
+  --badge-paid-text: oklch(62.7% 0.194 149.214);
+  --badge-paid-border: oklch(87.1% 0.15 154.449);
+
+  --badge-pending-bg: oklch(97.3% 0.071 103.193);
+  --badge-pending-text: oklch(68.1% 0.162 75.834);
+  --badge-pending-border: oklch(90.5% 0.182 98.111);
+
+  --badge-failed-bg: oklch(93.6% 0.032 17.717);
+  --badge-failed-text: oklch(57.7% 0.245 27.325);
+  --badge-failed-border: oklch(80.8% 0.114 19.571);
+
+  --badge-neutral-bg: oklch(96.7% 0.003 264.542);
+  --badge-neutral-text: oklch(37.3% 0.034 259.733);
+  --badge-neutral-border: oklch(87.2% 0.01 258.338);
+
+  /* Skeletons */
+  --skeleton-bg: oklch(87.2% 0.01 258.338);
+  --skeleton-bg-alt: oklch(87.2% 0.01 258.338);
+  --skeleton-bg-light: oklch(92.8% 0.006 264.531);
+  --skeleton-heading: oklch(87.2% 0.01 258.338);
+  --skeleton-btn: oklch(87.2% 0.01 258.338);
+  --skeleton-card-bg: #ffffff;
+  --skeleton-card-border: transparent;
+  --skeleton-details-bg: #ffffff;
+  --skeleton-order-bg: #ffffff;
+  --skeleton-order-border: #87878730;
+  --skeleton-filter-border: oklch(92.8% 0.006 264.531);
+  --skeleton-shadow: none;
+  --skeleton-btn-shadow: none;
+
+  /* Shadows */
+  --shadow-card-color: oklch(87.2% 0.01 258.338);
+  --shadow-input-color: oklch(92.8% 0.006 264.531);
+  --shadow-toggle-color: oklch(70.7% 0.022 261.325);
+  --shadow-dropdown: 0 4px 6px hsla(0, 0%, 0%, 0.2);
+  --shadow-dropdown-sm: 0 3px 5px hsla(0, 0%, 0%, 0.2);
+  --shadow-profile-menu: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-panel: 0px 0px 10px rgba(0, 0, 0, 0.1);
+  --shadow-auth-glass: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-address: 0px 0px 12px rgba(0, 0, 0, 0.2);
+  --shadow-orders-panel: 0px 0px 6px rgba(0, 0, 0, 0.15);
+  --shadow-orders-empty: 0px 0px 8px rgba(0, 0, 0, 0.15);
+  --shadow-stats: 0 0px 10px rgba(0, 0, 0, 0.1);
+  --shadow-review-focus: oklch(82.7% 0.119 306.383);
+  --shadow-team-hover: color-mix(in oklab, oklch(65.6% 0.241 354.308) 40%, transparent);
+  --shadow-notfound-hover: oklch(89.9% 0.061 343.231);
+  --shadow-product-img: none;
+  --shadow-knob-color: initial;
+  --shadow-pagination: 0 4px 6px -1px oklch(87.2% 0.01 258.338), 0 2px 4px -2px oklch(87.2% 0.01 258.338);
+  --shadow-store-hover: 0 10px 15px -3px oklch(70.7% 0.022 261.325), 0 4px 6px -4px oklch(70.7% 0.022 261.325);
+
+  /* Scrollbar & Autofill */
+  --scrollbar-track-border: #dadada;
+  --scrollbar-thumb: #df65c5d7;
+  --scrollbar-thumb-hover: #c562b0d7;
+  --autofill-bg: #ffffff;
+  --autofill-text: #000000;
+  --autofill-caret: auto;
+}
+
+.dark {
+  /* Base & Surfaces */
+  --bg-body: #0f172a;
+  --bg-primary: oklch(21% 0.034 264.665);
+  --bg-secondary: #0f172a;
+  --bg-surface: #0f172a;
+  --bg-card: #0f172a;
+  --bg-card-alt: oklch(21% 0.034 264.665);
+  --bg-card-translucent: #0f172a;
+  --bg-stats-card: transparent;
+  --bg-muted: #0f172a;
+  --bg-footer: #020617;
+  --bg-auth-panel: #0f172a;
+  --bg-glass: #0f172a90;
+  --bg-glass-subtle: #0f172a80;
+  --bg-glass-menu: #0f172a90;
+  --bg-subtle: #151e30;
+  --bg-subtle-alt: oklch(27.9% 0.041 260.031);
+  --bg-subtle-gray: oklch(27.8% 0.033 256.848);
+  --bg-dropdown: #0f172a;
+  --bg-dropdown-hover: #262e41;
+  --bg-sidemenu-active: #0a193c;
+  --bg-icon-box: color-mix(in oklab, oklch(27.8% 0.033 256.848) 20%, transparent);
+  --bg-strip: rgb(255 255 255 / 0.05);
+  --bg-tag: oklch(27.8% 0.033 256.848);
+  --bg-notfound: oklch(21% 0.034 264.665);
+  --bg-step-inactive: oklch(20.8% 0.042 265.755);
+  --bg-toggle-track: #2d323a;
+  --bg-toggle-knob: #15171b;
+
+  /* Hover & Interactive Surfaces */
+  --bg-hover: oklch(27.8% 0.033 256.848);
+  --bg-hover-strong: oklch(27.8% 0.033 256.848);
+  --bg-active-strong: oklch(37.3% 0.034 259.733);
+  --bg-hover-brand: #2e3d5f;
+  --bg-row-hover: #171e2f;
+  --bg-row-hover-reset: oklch(21% 0.034 264.665);
+
+  /* Overlays */
+  --bg-overlay: rgb(0 0 0 / 0.7);
+  --bg-overlay-light: rgb(0 0 0 / 0.5);
+
+  /* Gradients & Multi-mode Page Backgrounds */
+  --bg-auth-gradient: linear-gradient(to bottom right, #020617, #0f172a, oklch(27.9% 0.041 260.031));
+  --bg-orders-page: linear-gradient(to bottom right, #020617, #0f172a, oklch(27.9% 0.041 260.031));
+  --bg-notfound-btn: linear-gradient(to right, oklch(65.6% 0.241 354.308), oklch(60.6% 0.25 292.717));
+  --side-menu-bg: url('/assets/sideMenuDarkBg.png');
+
+  /* Dividers & Tracks */
+  --bg-divider-subtle: oklch(27.8% 0.033 256.848);
+  --bg-divider: oklch(27.8% 0.033 256.848);
+  --bg-divider-medium: oklch(27.8% 0.033 256.848);
+  --bg-divider-muted: oklch(37.3% 0.034 259.733);
+  --bg-divider-order: oklch(27.8% 0.033 256.848);
+  --bg-orders-footer: oklch(21% 0.034 264.665);
+  --bg-orders-footer-hover: #171e2f;
+  --bg-track: oklch(37.3% 0.034 259.733);
+  --bg-strikethrough: oklch(92.8% 0.006 264.531);
+
+  /* Text */
+  --text-primary: oklch(96.7% 0.003 264.542);
+  --text-primary-strong: #ffffff;
+  --text-heading-strong: oklch(96.7% 0.003 264.542);
+  --text-heading-alt: #ffffff;
+  --text-heading-dark: oklch(92.8% 0.006 264.531);
+  --text-heading-sub: oklch(96.7% 0.003 264.542);
+  --text-secondary: oklch(87.2% 0.01 258.338);
+  --text-secondary-muted: oklch(70.7% 0.022 261.325);
+  --text-secondary-alt: oklch(70.7% 0.022 261.325);
+  --text-body: oklch(92.8% 0.006 264.531);
+  --text-body-light: oklch(87.2% 0.01 258.338);
+  --text-muted: oklch(70.7% 0.022 261.325);
+  --text-muted-light: oklch(87.2% 0.01 258.338);
+  --text-muted-card: oklch(92.8% 0.006 264.531);
+  --text-neutral: oklch(70.7% 0.022 261.325);
+  --text-neutral-light: oklch(87.2% 0.01 258.338);
+  --text-neutral-bright: oklch(92.8% 0.006 264.531);
+  --text-brand-dark: oklch(96.7% 0.003 264.542);
+  --text-nav: oklch(92.8% 0.006 264.531);
+  --text-title-ink: oklch(92.8% 0.006 264.531);
+  --text-input: oklch(96.7% 0.003 264.542);
+  --text-placeholder: oklch(55.1% 0.027 264.364);
+  --text-auth-muted: oklch(92.8% 0.006 264.531);
+  --text-auth-title: #f564a9;
+  --text-strike: oklch(92.8% 0.006 264.531);
+  --text-discount: oklch(79.2% 0.209 151.711);
+  --text-breadcrumb: oklch(70.7% 0.022 261.325);
+  --text-product-title: #f564a9;
+  --text-showcase-title: #f564a9;
+  --text-showcase-price: #ff6f61;
+  --text-notfound: #ed447f;
+  --text-link-black: oklch(87.2% 0.01 258.338);
+  --text-profile-btn: oklch(87.2% 0.01 258.338);
+  --text-payment-icon: oklch(54.6% 0.245 262.881);
+  --text-otp: oklch(92.8% 0.006 264.531);
+  --text-help-desc: inherit;
+  --text-search-input: #ffffff;
+  --text-dropdown: oklch(87.2% 0.01 258.338);
+  --text-emphasis: oklch(87.2% 0.01 258.338);
+  --text-fav-idle: oklch(55.1% 0.027 264.364);
+  --text-btn-secondary: #ffffff;
+  --text-review-input: oklch(92.8% 0.006 264.531);
+
+  /* Borders */
+  --border-primary: oklch(37.3% 0.034 259.733);
+  --border-subtle: oklch(27.8% 0.033 256.848);
+  --border-strong: oklch(37.3% 0.034 259.733);
+  --border-light: oklch(27.8% 0.033 256.848);
+  --border-card-alt: oklch(27.8% 0.033 256.848);
+  --border-card-order: oklch(27.8% 0.033 256.848);
+  --border-transparent-dark: oklch(27.8% 0.033 256.848);
+  --border-transparent-subtle: oklch(37.3% 0.034 259.733);
+  --border-store-hover: oklch(70.7% 0.022 261.325);
+  --border-input: oklch(27.8% 0.033 256.848);
+  --border-otp: oklch(37.3% 0.034 259.733);
+  --border-search-focus: #ffffff;
+  --border-review: oklch(44.6% 0.03 256.802);
+  --border-radio: oklch(55.1% 0.027 264.364);
+  --border-step-inactive: oklch(44.6% 0.03 256.802);
+  --border-total: oklch(55.1% 0.027 264.364);
+  --border-dashed-divider: oklch(44.6% 0.03 256.802);
+
+  /* Brand & Accent Colors (dark-mode variants) */
+  --accent-primary-hover-bg: color-mix(in oklab, oklch(39.6% 0.141 25.723) 20%, transparent);
+  --accent-fav-hover: #ff007b;
+  --accent-pink-hover: #b361ff;
+
+  /* Tinted Sections & Badges */
+  --bg-standfor: color-mix(in oklab, oklch(59.2% 0.249 0.584) 10%, transparent);
+  --border-standfor: oklch(28.4% 0.109 3.907);
+  --bg-cta: color-mix(in oklab, oklch(40.8% 0.153 2.432) 40%, transparent);
+  --border-cta: oklch(52.5% 0.223 3.958);
+  --bg-product-stats: color-mix(in oklab, oklch(59.2% 0.249 0.584) 10%, transparent);
+  --border-product-stats: oklch(52.5% 0.223 3.958);
+  --border-product-stats-divider: oklch(45.9% 0.187 3.815);
+  --bg-payment-selected: color-mix(in oklab, oklch(58.6% 0.253 17.585) 10%, transparent);
+
+  --badge-rose-bg: color-mix(in oklab, oklch(41% 0.159 10.272) 40%, transparent);
+  --badge-rose-text: oklch(58.6% 0.253 17.585);
+  --badge-pink-bg: color-mix(in oklab, oklch(40.8% 0.153 2.432) 40%, transparent);
+  --badge-pink-text: oklch(59.2% 0.249 0.584);
+  --badge-pink-border: color-mix(in oklab, oklch(65.6% 0.241 354.308) 20%, transparent);
+  --badge-modal-bg: color-mix(in oklab, oklch(65.6% 0.241 354.308) 10%, transparent);
+  --badge-purple-bg: color-mix(in oklab, oklch(38.1% 0.176 304.987) 40%, transparent);
+  --badge-purple-text-soft: oklch(55.8% 0.288 302.321);
+  --badge-purple-text: oklch(55.8% 0.288 302.321);
+  --badge-orange-bg: color-mix(in oklab, oklch(40.8% 0.123 38.172) 40%, transparent);
+  --badge-orange-text: oklch(64.6% 0.222 41.116);
+  --badge-green-bg: color-mix(in oklab, oklch(39.3% 0.095 152.535) 40%, transparent);
+  --badge-green-text-soft: oklch(62.7% 0.194 149.214);
+  --badge-green-text: oklch(62.7% 0.194 149.214);
+
+  --badge-info-bg: color-mix(in oklab, oklch(37.9% 0.146 265.522) 20%, transparent);
+  --badge-info-border: oklch(48.8% 0.243 264.376);
+  --badge-info-text: oklch(62.3% 0.214 259.815);
+
+  --badge-support-bg: color-mix(in oklab, oklch(39.6% 0.141 25.723) 20%, transparent);
+  --badge-support-border: oklch(58.6% 0.253 17.585);
+  --badge-support-text: oklch(58.6% 0.253 17.585);
+
+  --badge-unavail-bg: color-mix(in oklab, oklch(58.6% 0.253 17.585) 10%, transparent);
+  --badge-unavail-border: oklch(58.6% 0.253 17.585);
+  --badge-return-border: oklch(52.5% 0.223 3.958);
+
+  --badge-paid-bg: color-mix(in oklab, oklch(39.3% 0.095 152.535) 40%, transparent);
+  --badge-paid-text: oklch(79.2% 0.209 151.711);
+  --badge-paid-border: oklch(52.7% 0.154 150.069);
+
+  --badge-pending-bg: color-mix(in oklab, oklch(42.1% 0.095 57.708) 40%, transparent);
+  --badge-pending-text: oklch(85.2% 0.199 91.936);
+  --badge-pending-border: oklch(55.4% 0.135 66.442);
+
+  --badge-failed-bg: color-mix(in oklab, oklch(39.6% 0.141 25.723) 40%, transparent);
+  --badge-failed-text: oklch(70.4% 0.191 22.216);
+  --badge-failed-border: oklch(50.5% 0.213 27.518);
+
+  --badge-neutral-bg: oklch(27.8% 0.033 256.848);
+  --badge-neutral-text: oklch(87.2% 0.01 258.338);
+  --badge-neutral-border: oklch(37.3% 0.034 259.733);
+
+  /* Skeletons */
+  --skeleton-bg: #2a2e5a;
+  --skeleton-bg-alt: #1e293b;
+  --skeleton-bg-light: #334155;
+  --skeleton-heading: #5257ab;
+  --skeleton-btn: #8b5cf6;
+  --skeleton-card-bg: #171a2e;
+  --skeleton-card-border: #2a2e5a;
+  --skeleton-details-bg: #0f172a95;
+  --skeleton-order-bg: #0f172a;
+  --skeleton-order-border: #334155;
+  --skeleton-filter-border: #334155;
+  --skeleton-shadow: 0 1px 3px 0 #00000040, 0 1px 2px -1px #00000040;
+  --skeleton-btn-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+
+  /* Shadows */
+  --shadow-card-color: #0f172a;
+  --shadow-input-color: #0f172a;
+  --shadow-toggle-color: #000000;
+  --shadow-dropdown: 0 5px 8px hsla(0, 0%, 0%, 0.4);
+  --shadow-dropdown-sm: 0 5px 8px hsla(0, 0%, 0%, 0.4);
+  --shadow-profile-menu: 0 4px 6px -1px #0f172a90, 0 2px 4px -2px #0f172a90;
+  --shadow-panel: 0 10px 15px -3px #0f172a, 0 4px 6px -4px #0f172a;
+  --shadow-auth-glass: 0 10px 15px -3px #0f172a, 0 4px 6px -4px #0f172a;
+  --shadow-address: 0px 0px 20px rgba(0, 0, 0, 0.4);
+  --shadow-orders-panel: 0px 0px 12px rgba(0, 0, 0, 0.5);
+  --shadow-orders-empty: 0px 0px 12px rgba(0, 0, 0, 0.5);
+  --shadow-stats: 0 0px 10px rgba(0, 0, 0, 0.2);
+  --shadow-review-focus: color-mix(in oklab, oklch(38.1% 0.176 304.987) 40%, transparent);
+  --shadow-team-hover: color-mix(in oklab, oklch(62.7% 0.265 303.9) 40%, transparent);
+  --shadow-notfound-hover: color-mix(in oklab, oklch(65.6% 0.241 354.308) 30%, transparent);
+  --shadow-product-img: 0 10px 15px -3px #0f172a, 0 4px 6px -4px #0f172a;
+  --shadow-knob-color: #000000;
+  --shadow-pagination: 0 20px 25px -5px #0f172a, 0 8px 10px -6px #0f172a;
+  --shadow-store-hover: none;
+
+  /* Autofill */
+  --autofill-bg: #0f172a;
+  --autofill-text: #ffffff;
+  --autofill-caret: #ffffff;
+}
+
 html,
 body,
 #root {
@@ -16,22 +479,23 @@ body {
   font-family: Poppins;
   overflow-x: hidden;
   overflow-y: auto;
+  background-color: var(--bg-body);
 }
 
 *::-webkit-scrollbar { width: 10px; }
 
 *::-webkit-scrollbar-track {
-  background: var(--white);
-  border-left: 1px solid #dadada;
+  background: transparent;
+  border-left: 1px solid var(--scrollbar-track-border);
 }
 
 *::-webkit-scrollbar-thumb {
-  background: #df65c5d7;
-  border: 3px solid var(--white);
+  background: var(--scrollbar-thumb);
+  border: 3px solid transparent;
   border-radius: 10px;
 }
 
-*::-webkit-scrollbar-thumb:hover { background: #c562b0d7; }
+*::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
 
 .has-scrollbar { padding-bottom: 5px; }
 
@@ -46,13 +510,13 @@ body {
 
 .has-scrollbar::-webkit-scrollbar-thumb {
   background: transparent;
-  border: 3px solid var(--white);
+  border: 3px solid transparent;
   border-radius: 20px;
 }
 
-.has-scrollbar:hover::-webkit-scrollbar-thumb { background: #df65c5d7; }
+.has-scrollbar:hover::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); }
 
-.has-scrollbar::-webkit-scrollbar-thumb:hover { background: #c562b0d7; }
+.has-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -70,12 +534,6 @@ body {
   width: 0;
 }
 
-*::-webkit-scrollbar-button {
-  display: none;
-  height: 0;
-  width: 0;
-}
-
 *::-webkit-scrollbar-button:start:decrement,
 *::-webkit-scrollbar-button:end:increment {
   display: none;
@@ -84,14 +542,7 @@ body {
 }
 
 .sideMenuBg {
-  background-image: url('/assets/sideMenuBg.png');
-  background-size: 100% auto;
-  background-repeat: repeat-y;
-  background-position: top center;
-}
-
-.sideMenuDarkBg {
-  background-image: url('/assets/sideMenuDarkBg.png');
+  background-image: var(--side-menu-bg);
   background-size: 100% auto;
   background-repeat: repeat-y;
   background-position: top center;
@@ -199,7 +650,7 @@ body {
 
 .glow {
   text-shadow:
-    0 0 15px #FF6F61
+    0 0 15px var(--accent-primary)
 }
 
 @font-face {
@@ -313,17 +764,10 @@ body {
   }
 }
 
-/* Light mode */
 input:-webkit-autofill {
-  -webkit-box-shadow: 0 0 0px 1000px #FFFFFF inset !important;
-  -webkit-text-fill-color: #000000 !important;
-}
-
-/* Dark mode */
-.dark input:-webkit-autofill {
-  -webkit-box-shadow: 0 0 0px 1000px #0F172A inset !important;
-  -webkit-text-fill-color: #ffffff !important;
-  caret-color: #ffffff;
+  -webkit-box-shadow: 0 0 0px 1000px var(--autofill-bg) inset !important;
+  -webkit-text-fill-color: var(--autofill-text) !important;
+  caret-color: var(--autofill-caret);
 }
 
 button {

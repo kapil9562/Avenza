@@ -127,27 +127,23 @@ function Checkout() {
   }
 
   return (
-    <div className={`w-full sm:px-5 lg:px-10 py-2 lg:py-4 px-2 lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] flex lg:flex-row flex-col gap-10 ${isDark ? "bg-gray-900" : "bg-[#FFFFFF]"} `}>
+    <div className="w-full sm:px-5 lg:px-10 py-2 lg:py-4 px-2 lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] flex lg:flex-row flex-col gap-10 bg-(--bg-primary)">
       <div className='space-y-4 lg:w-[60%] w-full'>
         <Breadcrumb />
         <div>
-          <h2 className={`${isDark ? "text-gray-100" : "text-gray-800"} text-2xl font-semibold`}>Choose Payment Method</h2>
-          <p className={`${isDark ? "text-gray-400" : "text-[#787878]"} text-sm font-medium`}>Select a secure payment option to complete your order.</p>
+          <h2 className="text-(--text-primary) text-2xl font-semibold">Choose Payment Method</h2>
+          <p className="text-(--text-neutral) text-sm font-medium">Select a secure payment option to complete your order.</p>
         </div>
 
-        <div className={`${isDark ? "border-gray-800" : "border-gray-200"} w-full border rounded-lg overflow-hidden`}>
+        <div className="border-(--border-subtle) w-full border rounded-lg overflow-hidden">
           {paymentOptions.map((option, i) => (
             <label
               key={option.value}
               className={`flex items-center gap-4 p-4 cursor-pointer transition-[border-color,background-color] duration-200 ${!option.status && `${isDark ? "brightness-50" : "opacity-50"} pointer-events-none`} ${paymentMethod === option.value
-                ? isDark
-                  ? "bg-rose-600/10 ring-1 ring-inset ring-rose-400 rounded-lg"
-                  : "bg-rose-50 ring-1 ring-inset ring-rose-400 rounded-lg"
+                ? "bg-(--bg-payment-selected) ring-1 ring-inset ring-rose-400 rounded-lg"
                 : ""
                 } ${i !== paymentOptions.length - 1
-                  ? isDark
-                    ? "border-b border-gray-800"
-                    : "border-b border-gray-200"
+                  ? "border-b border-(--border-subtle)"
                   : ""
                 }`}
             >
@@ -162,20 +158,20 @@ function Checkout() {
                 />
 
                 <div
-                  className={`h-5 w-5 rounded-full border-2 flex items-center justify-center ${isDark ? "border-gray-500" : "border-gray-300"} peer-checked:border-rose-500 peer-checked:border-6`}
+                  className="h-5 w-5 rounded-full border-2 flex items-center justify-center border-(--border-radio) peer-checked:border-rose-500 peer-checked:border-6"
                 >
 
                 </div>
               </label>
 
-              <div className={`flex items-center justify-center w-10 h-10 rounded-lg shrink-0 ${isDark ? "text-blue-600" : "text-[#3A1CFE]"} ${paymentMethod === option.value ? "bg-pink-600/10" : isDark ? "bg-slate-800" : "bg-gray-50"}`}>
+              <div className={`flex items-center justify-center w-10 h-10 rounded-lg shrink-0 text-(--text-payment-icon) ${paymentMethod === option.value ? "bg-pink-600/10" : "bg-(--bg-subtle-alt)"}`}>
                 {option.icon}
               </div>
 
               <div className="flex items-center justify-between w-full">
                 <div>
-                  <h3 className={`font-medium ${isDark ? "text-gray-100" : "text-gray-800"}`}>{option.title}</h3>
-                  <span className={`text-sm font-medium ${isDark ? "text-gray-400" : "text-[#787878]"}`}>
+                  <h3 className="font-medium text-(--text-primary)">{option.title}</h3>
+                  <span className="text-sm font-medium text-(--text-neutral)">
                     {option.description}
                   </span>
                 </div>
@@ -188,12 +184,12 @@ function Checkout() {
       </div>
 
       <div className='lg:w-[40%] lg:p-4 w-full'>
-        <div className={`${isDark ? "border-gray-800 shadow-[0px_1px_8px_rgba(0,0,0,0.1)]" : "bg-[#FFFFFF] shadow-[0px_1px_8px_rgba(0,0,0,0.1)] border-transparent"} border rounded-lg p-4`}>
+        <div className="bg-(--bg-primary) border-(--border-transparent-dark) shadow-[0px_1px_8px_rgba(0,0,0,0.1)] border rounded-lg p-4">
           <div className='flex flex-row w-full justify-between'>
-            <h2 className={`${isDark ? "text-gray-100" : "text-gray-800"} font-semibold text-lg`}>Order Summary</h2>
+            <h2 className="text-(--text-primary) font-semibold text-lg">Order Summary</h2>
             <span className={`text-rose-400 bg-rose-600/10 border border-rose-400 px-2 py-1 rounded-4xl text-sm flex items-center justify-center gap-2 font-medium`}><HiOutlineShoppingBag size={18} />{products?.length}{" "}{products?.length > 1 ? "items" : "items"}</span>
           </div>
-          <div className={`${isDark ? "border-b-gray-800" : "border-b-gray-200"} border-b mt-4 space-y-2 pb-4`}>
+          <div className="border-b-(--border-subtle) border-b mt-4 space-y-2 pb-4">
             {products?.map((item, idx) => (
               <div key={idx} className={`flex flex-row justify-between items-center`}>
                 <div className='flex flex-row gap-2 items-center'>
@@ -201,14 +197,14 @@ function Checkout() {
                     src={item?.thumbnail}
                     alt={item?.title || "image"}
                     loading='lazy'
-                    className={`h-15 w-15 rounded-lg ${isDark ? "bg-gray-800" : "bg-gray-50"}`}
+                    className="h-15 w-15 rounded-lg bg-(--bg-subtle-gray)"
                   />
                   <div className='flex flex-col'>
-                    <h4 className={`${isDark ? "text-gray-200" : "text-gray-800"} font-medium`}>{item?.title}</h4>
-                    <span className={`${isDark ? "text-gray-400" : "text-[#787878]"} text-sm font-medium`}>Qty: {item?.qty}</span>
+                    <h4 className="text-(--text-heading-dark) font-medium">{item?.title}</h4>
+                    <span className="text-(--text-neutral) text-sm font-medium">Qty: {item?.qty}</span>
                   </div>
                 </div>
-                <span className={`${isDark ? "text-gray-400" : "text-gray-800"} font-medium`}>₹{item?.price?.toLocaleString("en-IN")}</span>
+                <span className="text-(--text-secondary-alt) font-medium">₹{item?.price?.toLocaleString("en-IN")}</span>
               </div>
             ))}
           </div>
@@ -216,14 +212,14 @@ function Checkout() {
           <div className='mt-4'>
             <div className='flex flex-col gap-2 py-2'>
               <div className="flex justify-between text-gray-600 font-medium text-sm">
-                <span className={`${isDark ? "text-gray-300" : "text-gray-700"} text-sm font-medium`}>Subtotal</span>
+                <span className="text-(--text-body-light) text-sm font-medium">Subtotal</span>
                 <span>
                   ₹{formatINR(subtotal)}
                 </span>
               </div>
 
               <div className="flex justify-between text-gray-500">
-                <span className={`${isDark ? "text-gray-300" : "text-gray-700"} text-sm font-medium`}>Delivery</span>
+                <span className="text-(--text-body-light) text-sm font-medium">Delivery</span>
                 <span
                   className={` ${deliveryCharge
                     ? "text-red-600"
@@ -235,14 +231,14 @@ function Checkout() {
               </div>
             </div>
 
-            <div className={`border-t pt-3 flex justify-between font-semibold ${isDark ? "border-gray-500 text-gray-200" : "border-gray-700 text-gray-800"}`}>
+            <div className="border-t pt-3 flex justify-between font-semibold border-(--border-total) text-(--text-heading-dark)">
               <span>Total</span>
               <span className="text-green-600">
                 ₹{formatINR(total)}
               </span>
             </div>
 
-            <button className="w-full h-12 py-3 rounded-xl transition border-2 hover:bg-[#fc8479] bg-[#FF6F61] border-[#ff3e2d] font-semibold text-white cursor-pointer mt-4 relative flex justify-center items-center disabled:cursor-not-allowed"
+            <button className="w-full h-12 py-3 rounded-xl transition border-2 hover:bg-(--accent-primary-hover) bg-(--accent-primary) border-(--accent-primary-border) font-semibold text-white cursor-pointer mt-4 relative flex justify-center items-center disabled:cursor-not-allowed"
               disabled={loading}
               onClick={() => onSubmit()}
             >

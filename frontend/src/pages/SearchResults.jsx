@@ -4,7 +4,7 @@ import { ProductSkeleton, ProductImage, AddToCartBtn } from '../components';
 import { formatINR } from '../utils/price';
 import { BodyCategorySkeleton } from '../components/skeletons/CategorySkeletons';
 import { IoHeartOutline, IoHeartSharp } from 'react-icons/io5';
-import { useAuth, useFavItem, useProducts, useSearch, useTheme, useToast } from '../context/context';
+import { useAuth, useFavItem, useProducts, useSearch, useToast } from '../context/context';
 import { getProducts } from '../api/productApi';
 
 const icons = ["/assets/icons/beauty.svg", "/assets/icons/electronics.svg", "/assets/icons/glasses.svg", "/assets/icons/groceries.svg", "/assets/icons/home.svg", "/assets/icons/man.svg", "/assets/icons/sports.svg", "/assets/icons/vehicle.svg", "/assets/icons/women.svg"]
@@ -33,7 +33,6 @@ function SearchResults() {
     const [loading, setLoading] = useState(true);
     const [openDropdown, setDropDowm] = useState();
     const { toggleFavItems, favorites } = useFavItem();
-    const { isDark } = useTheme();
     const { isAuthenticated } = useAuth();
 
     const { activeTab, setActiveTab } = useOutletContext();
@@ -107,9 +106,9 @@ function SearchResults() {
 
     return (
         <div className={`flex lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] pb-15 pt-2 sm:px-5 px-1 lg:px-10 sm:py-2 gap-6 relative mb-6`}>
-            <aside className={`sticky top-32 p-4 lg:block hidden min-w-1/4 max-w-1/4 border h-fit ${isDark ? "bg-[#0F172A] border-gray-700" : "border-gray-200"} rounded-xl`}>
+            <aside className="sticky top-32 p-4 lg:block hidden min-w-1/4 max-w-1/4 border h-fit bg-(--bg-surface) border-(--border-primary) rounded-xl">
                 <div className='relative'>
-                    <h1 className={`uppercase font-semibold text-lg tracking-wide mb-3 ${isDark ? "text-gray-100" : "text-[#454545]"}`}>Category</h1>
+                    <h1 className="uppercase font-semibold text-lg tracking-wide mb-3 text-(--text-brand-dark)">Category</h1>
                     <div className='space-y-2'>
                         {categories.length <= 0 ? (
                             Array(9).fill(0).map((_, idx) => (
@@ -118,7 +117,7 @@ function SearchResults() {
                         ) :
                             categories?.map((item, idx) => (
                                 <div key={idx}>
-                                    <div className={`flex justify-between font-medium text-lg cursor-pointer ${isDark ? "text-gray-300" : "text-[#787878]"}`} onClick={() => setDropDowm((prev) => (prev === item?.parentCategory) ? "" : item?.parentCategory)}>
+                                    <div className="flex justify-between font-medium text-lg cursor-pointer text-(--text-neutral-light)" onClick={() => setDropDowm((prev) => (prev === item?.parentCategory) ? "" : item?.parentCategory)}>
                                         <div className='flex gap-2'>
                                             <img src={icons[idx]} alt="" className='h-5 w-5' />
                                             <h3>{item?.parentCategory}</h3>
@@ -128,10 +127,10 @@ function SearchResults() {
 
                                     <div className={`grid ${openDropdown === item?.parentCategory ? "grid-rows-[1fr]" : "grid-rows-[0fr]"} transition-all duration-600`}>
                                         <div className='overflow-hidden min-h-0'>
-                                            <div className={`pt-3 pb-2 border-t ${isDark ? "border-t-gray-700" : "border-t-gray-200"} `}>
+                                            <div className="pt-3 pb-2 border-t border-t-(--border-primary)">
                                                 {item?.categories?.map((sub, i) => (
                                                     <div
-                                                        className={`flex justify-between py-0.5 cursor-pointer ${isDark ? "text-gray-400 hover:text-gray-200" : "text-[#787878] hover:text-gray-700"}`}
+                                                        className="flex justify-between py-0.5 cursor-pointer text-(--text-neutral) hover:text-(--text-body)"
                                                         key={i}
                                                         onClick={() => { handleTabClick(sub?.name, item?.parentCategory) }}
                                                     >
@@ -158,10 +157,10 @@ function SearchResults() {
                     products.length === 0 ?
                         (<div className="fixed inset-0 top-1/2 text-center h-fit w-fit left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col justify-center items-center gap-4 col-span-full">
                             <img src='/noResult.webp' alt="not found" className="h-40 object-contain" />
-                            <span className={`${isDark ? "text-gray-300" : "text-gray-700"} text-lg`}>
+                            <span className="text-(--text-body-light) text-lg">
                                 We couldn't find what you were looking for. Let's start over.
                             </span>
-                            <button className="min-w-35 px-4 py-3 border-[#FF6F61] border-2 text-[#FF6F61] rounded-sm cursor-pointer active:scale-95 transition-transform duration-300 font-semibold"
+                            <button className="min-w-35 px-4 py-3 border-(--accent-primary) border-2 text-(--accent-primary) rounded-sm cursor-pointer active:scale-95 transition-transform duration-300 font-semibold"
                                 onClick={() => {
                                     setActiveTab('HOME');
                                     navigate('/home');
@@ -169,14 +168,14 @@ function SearchResults() {
                         </div>
                         ) : (
                             products.map((product, idx) => (
-                                <ProductCard key={product.productId} idx={idx} product={product} isDark={isDark} isFavorite={isFavorite} onFavClick={handleAddToFav} navigate={navigate} />
+                                <ProductCard key={product.productId} idx={idx} product={product} isFavorite={isFavorite} onFavClick={handleAddToFav} navigate={navigate} />
                             )))}
             </div>
         </div>
     );
 }
 
-const ProductCard = React.memo(function ProductCard({ product, isDark, isFavorite, onFavClick, idx, navigate }) {
+const ProductCard = React.memo(function ProductCard({ product, isFavorite, onFavClick, idx, navigate }) {
 
     const createSlug = (text) => {
         return text
@@ -187,13 +186,13 @@ const ProductCard = React.memo(function ProductCard({ product, isDark, isFavorit
 
     return (
         <div
-            className={`will-change-transform max-w-sm h-fit rounded-2xl transition-shadow duration-300 pt-2 border border-gray-200 relative group px-2 cursor-pointer shadow-md hover:shadow-xl overflow-hidden ${isDark ? "bg-[#0F172A] shadow-[#0F172A] border-gray-700" : "bg-white shadow-gray-300"}`}
+            className="will-change-transform max-w-sm h-fit rounded-2xl transition-shadow duration-300 pt-2 border relative group px-2 cursor-pointer shadow-md hover:shadow-xl overflow-hidden bg-(--bg-card) shadow-(color:--shadow-card-color) border-(--border-primary)"
             onClick={() => {
                 navigate(`/${createSlug(product.title)}/p/${product._id}`);
             }}
         >
             <div
-                className={`absolute right-2 top-2 z-100 hover:text-red-500 active:scale-90 transition-transform duration-300 will-change-transform text-xl p-1 ${!isFavorite(product?._id) && `lg:border rounded-lg lg:translate-x-10 group-hover:translate-x-0 ${isDark ? "lg:bg-[#0F172A] hover:bg-[#ff007b] hover:border-[#F564A9]" : "hover:bg-[#F564A9] hover:border-[#F564A9] lg:bg-white"}`} ${isDark ? "text-gray-500 hover:text-white border-gray-700" : "lg:text-gray-500 text-gray-400 border-gray-200 hover:text-white"}`}
+                className={`absolute right-2 top-2 z-100 hover:text-red-500 active:scale-90 transition-transform duration-300 will-change-transform text-xl p-1 ${!isFavorite(product?._id) && "lg:border rounded-lg lg:translate-x-10 group-hover:translate-x-0 lg:bg-(--bg-surface) hover:bg-(--accent-fav-hover) hover:border-(--accent-secondary)"} text-(--text-fav-idle) lg:text-gray-500 hover:text-white border-(--border-primary)`}
                 onClick={(e) => {
                     e.stopPropagation();
                     onFavClick(product._id);
@@ -210,11 +209,11 @@ const ProductCard = React.memo(function ProductCard({ product, isDark, isFavorit
 
             <div className="py-2">
                 <div className='px-2'>
-                    <h2 className="text-md mb-1 text-[#F564A9] line-clamp-1">
+                    <h2 className="text-md mb-1 text-(--accent-secondary) line-clamp-1">
                         {product.title}
                     </h2>
 
-                    <p className={`text-sm line-clamp-1 md:line-clamp-2 md:min-h-10 ${isDark ? "text-gray-200" : "text-gray-500"}`}>
+                    <p className="text-sm line-clamp-1 md:line-clamp-2 md:min-h-10 text-(--text-muted-card)">
                         {product.description}
                     </p>
                     <div className=" text-sm flex flex-row text-amber-400 items-center gap-2">
@@ -223,21 +222,21 @@ const ProductCard = React.memo(function ProductCard({ product, isDark, isFavorit
 
                     <div className="flex flex-col justify-between">
                         <div className="flex flex-row flex-wrap items-center w-fit">
-                            <p className="text-lg font-semibold text-[#FF6F61]">
+                            <p className="text-lg font-semibold text-(--accent-primary)">
                                 ₹{formatINR(product.price)}
                             </p>
                         </div>
                         <div className='flex flex-row gap-2 mb-2'>
-                            <p className={`text-sm font-semibold relative ${!isDark ? "text-gray-400" : "text-gray-200"}`}>
+                            <p className="text-sm font-semibold relative text-(--text-strike)">
                                 ₹
                                 {(formatINR(Math.round(
                                     (product.price * 100) /
                                     (100 - product.discountPercentage)
                                 )))}
-                                <span className={`absolute w-full h-px left-0 top-1/2 ${!isDark ? "bg-gray-400" : "bg-gray-200"}`} />
+                                <span className="absolute w-full h-px left-0 top-1/2 bg-(--bg-strikethrough)" />
                             </p>
 
-                            <p className={`${!isDark ? "text-green-600" : "text-green-400"} text-sm font-semibold`}>
+                            <p className="text-(--text-discount) text-sm font-semibold">
                                 {product.discountPercentage?.toFixed(0)}% off
                             </p>
                         </div>

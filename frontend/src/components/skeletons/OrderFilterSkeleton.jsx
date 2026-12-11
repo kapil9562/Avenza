@@ -1,12 +1,7 @@
-import { useTheme } from "../../context/context";
-
-
 const OrderFilterSkeleton = () => {
-  const { isDark } = useTheme();
-
-  const bg = isDark ? "bg-[#1E293B]" : "bg-gray-300";
-  const bgLight = isDark ? "bg-[#334155]" : "bg-gray-200";
-  const border = isDark ? "border-[#334155]" : "border-gray-200";
+  const bg = "bg-(--skeleton-bg-alt)";
+  const bgLight = "bg-(--skeleton-bg-light)";
+  const border = "border-(--skeleton-filter-border)";
 
   return (
     <div className="w-full h-fit animate-pulse">

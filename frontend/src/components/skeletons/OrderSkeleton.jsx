@@ -1,14 +1,7 @@
-import { useTheme } from "../../context/context";
-
-
 const OrderSkeleton = () => {
-  const { isDark } = useTheme();
-
-  const bg = isDark ? "bg-[#1E293B]" : "bg-gray-300";
-  const bgLight = isDark ? "bg-[#334155]" : "bg-gray-200";
-  const container = isDark
-    ? "bg-[#0F172A] border-[#334155]"
-    : "bg-white border-[#87878730]";
+  const bg = "bg-(--skeleton-bg-alt)";
+  const bgLight = "bg-(--skeleton-bg-light)";
+  const container = "bg-(--skeleton-order-bg) border-(--skeleton-order-border)";
 
   return (
     <div className={`px-5 rounded-lg border-2 animate-pulse ${container}`}>

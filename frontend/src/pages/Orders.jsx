@@ -16,7 +16,7 @@ import {
 import { formatINR } from "../utils/price";
 import { HiOutlineShoppingBag } from "react-icons/hi2";
 import { statusColors } from "../utils/format";
-import { useAuth, useTheme } from "../context/context";
+import { useAuth } from "../context/context";
 import { getOrders } from "../api/orderApi";
 import { useCallback } from "react";
 
@@ -48,7 +48,6 @@ const filtersEqual = (a, b) => {
 };
 
 const Orders = () => {
-  const { isDark } = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
   const { user } = useAuth();
@@ -286,15 +285,9 @@ const Orders = () => {
   };
 
   const paymentBadge = {
-    paid: isDark
-      ? "bg-green-900/40 text-green-400 border border-green-700"
-      : "bg-green-100 text-green-600 border border-green-300",
-    pending: isDark
-      ? "bg-yellow-900/40 text-yellow-400 border border-yellow-700"
-      : "bg-yellow-100 text-yellow-600 border border-yellow-300",
-    failed: isDark
-      ? "bg-red-900/40 text-red-400 border border-red-700"
-      : "bg-red-100 text-red-600 border border-red-300",
+    paid: "bg-(--badge-paid-bg) text-(--badge-paid-text) border border-(--badge-paid-border)",
+    pending: "bg-(--badge-pending-bg) text-(--badge-pending-text) border border-(--badge-pending-border)",
+    failed: "bg-(--badge-failed-bg) text-(--badge-failed-text) border border-(--badge-failed-border)",
   };
 
   const checkScroll = () => {
@@ -324,16 +317,13 @@ const Orders = () => {
 
   const FilterContent = () => (
     <div
-      className={`w-full h-full border-2 rounded ${isDark
-        ? "bg-gray-900 text-gray-300 border-gray-800 shadow-[0px_0px_12px_rgba(0,0,0,0.5)]"
-        : "bg-[#FFFFFF] text-gray-800 shadow-[0px_0px_6px_rgba(0,0,0,0.15)] border-transparent"
-        }`}
+      className="w-full h-full border-2 rounded bg-(--bg-card-alt) text-(--text-body-light) border-(--border-transparent-dark) [box-shadow:var(--shadow-orders-panel)]"
     >
       <div className="flex flex-col justify-center w-full gap-2 px-4 py-2 font-semibold">
         <div className="flex flex-row justify-between items-center w-full">
           <h1 className="text-xl">Filters</h1>
           <button
-            className="text-[#FF6F61] text-sm cursor-pointer hover:underline disabled:cursor-not-allowed"
+            className="text-(--accent-primary) text-sm cursor-pointer hover:underline disabled:cursor-not-allowed"
             onClick={clearAllFilter}
             disabled={!hasChecked}
           >
@@ -351,8 +341,7 @@ const Orders = () => {
               {filterTags.map((tag, idx) => (
                 <button
                   key={`${tag}-${idx}`}
-                  className={`flex flex-row gap-2 items-center p-2 text-xs font-normal rounded hover:line-through cursor-pointer ${isDark ? "bg-gray-800" : "bg-[#e7e7e7]"
-                    }`}
+                  className="flex flex-row gap-2 items-center p-2 text-xs font-normal rounded hover:line-through cursor-pointer bg-(--bg-tag)"
                   onClick={() => removeTag(tag)}
                 >
                   <span>{tag}</span>
@@ -428,10 +417,7 @@ const Orders = () => {
 
   return (
     <div
-      className={`w-full sm:px-5 px-1 sm:py-5 pb-10 lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] ${isDark
-        ? "bg-linear-to-br from-[#020617] via-[#0F172A] to-slate-800"
-        : "bg-[#F1F3F6]"
-        }`}
+      className="w-full sm:px-5 px-1 sm:py-5 pb-10 lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] [background:var(--bg-orders-page)]"
     >
       <div
         className="w-full flex flex-row justify-between items-center px-2 py-1 relative"
@@ -441,8 +427,7 @@ const Orders = () => {
 
         <div className="lg:hidden">
           <button
-            className={`flex flex-row justify-center items-center gap-2 text-lg cursor-pointer ${isDark ? "text-gray-300" : "text-gray-700"
-              }`}
+            className="flex flex-row justify-center items-center gap-2 text-lg cursor-pointer text-(--text-body-light)"
             onClick={() => setOpenFilters((prev) => !prev)}
           >
             <IoFilterSharp />
@@ -476,10 +461,7 @@ const Orders = () => {
                 .map((_, idx) => <OrderSkeleton key={idx} />)
             ) : error && orders.length <= 0 ? (
               <div
-                className={`easeIn lg:h-[75dvh] h-[78dvh] rounded flex justify-center items-center border-2 ${isDark
-                  ? "bg-gray-900 text-gray-300 border-gray-800 shadow-[0px_0px_12px_rgba(0,0,0,0.5)]"
-                  : "bg-white border-transparent text-gray-800 shadow-[0px_0px_8px_rgba(0,0,0,0.15)]"
-                  }`}
+                className="easeIn lg:h-[75dvh] h-[78dvh] rounded flex justify-center items-center border-2 bg-(--bg-card-alt) text-(--text-body-light) border-(--border-transparent-dark) [box-shadow:var(--shadow-orders-empty)]"
               >
                 <div className="flex flex-col justify-center items-center">
                   <img
@@ -494,7 +476,7 @@ const Orders = () => {
                     Edit filter or go back to My Orders Page
                   </p>
                   <button
-                    className="border-2 hover:bg-[#fc8479] bg-[#FF6F61] border-[#ff3e2d] text-white font-semibold px-3 py-2 rounded text-sm shadow-md cursor-pointer"
+                    className="border-2 hover:bg-(--accent-primary-hover) bg-(--accent-primary) border-(--accent-primary-border) text-white font-semibold px-3 py-2 rounded text-sm shadow-md cursor-pointer"
                     onClick={() => navigate("/my-account/my-orders")}
                   >
                     <span>Go to My Orders</span>
@@ -506,28 +488,19 @@ const Orders = () => {
                 {orders.map((order) => (
                   <div
                     key={order.orderId}
-                    className={`group rounded-xl border-2 min-h-fit overflow-hidden flex flex-col cursor-pointer ${isDark
-                      ? "bg-gray-900 border-gray-800 text-gray-200"
-                      : "bg-white border-[#87878730] text-gray-700"
-                      }`}
+                    className="group rounded-xl border-2 min-h-fit overflow-hidden flex flex-col cursor-pointer bg-(--bg-card-alt) border-(--border-card-order) text-(--text-body)"
                     onClick={(e) => {
                       e.stopPropagation();
                       navigate(`/my-account/my-orders/${order.orderId}`);
                     }}
                   >
                     <div
-                      className={`px-4 sm:px-5 py-4 border-b flex items-center justify-between w-full transition-colors duration-200 ${isDark
-                        ? "border-gray-800 group-hover:bg-[#171e2f] has-[.child:hover]:group-hover:bg-gray-900"
-                        : "border-gray-200 group-hover:bg-gray-50 has-[.child:hover]:group-hover:bg-white"
-                        }`}
+                      className="px-4 sm:px-5 py-4 border-b flex items-center justify-between w-full transition-colors duration-200 border-(--border-subtle) group-hover:bg-(--bg-row-hover) has-[.child:hover]:group-hover:bg-(--bg-row-hover-reset)"
                     >
                       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 lg:w-full">
                         <div className="flex gap-4 items-center">
                           <div
-                            className={`flex items-center justify-center p-3 rounded-xl ${isDark
-                              ? "bg-pink-900/40 text-pink-600"
-                              : "bg-pink-100 text-pink-500"
-                              }`}
+                            className="flex items-center justify-center p-3 rounded-xl bg-(--badge-pink-bg) text-(--badge-pink-text)"
                           >
                             <HiOutlineShoppingBag size={28} />
                           </div>
@@ -573,19 +546,14 @@ const Orders = () => {
 
                           <span
                             className={`${paymentBadge[order?.paymentStatus] ||
-                              (isDark
-                                ? "bg-gray-800 text-gray-300 border border-gray-700"
-                                : "bg-gray-100 text-gray-700 border border-gray-300")
+                              "bg-(--badge-neutral-bg) text-(--badge-neutral-text) border border-(--badge-neutral-border)"
                               } text-sm px-4 py-1 rounded-full flex w-fit items-center justify-center`}
                           >
                             {formatName(order?.paymentStatus)}
                           </span>
 
                           <button
-                            className={`child sm:flex hidden text-sm px-3 py-1 rounded border cursor-pointer transition-colors duration-200 ${isDark
-                              ? "border-gray-700 text-gray-300 hover:bg-gray-800"
-                              : "border-gray-300 text-gray-700 hover:bg-gray-100"
-                              }`}
+                            className="child sm:flex hidden text-sm px-3 py-1 rounded border cursor-pointer transition-colors duration-200 border-(--border-strong) text-(--text-body-light) hover:bg-(--bg-hover)"
                             onClick={(e) => {
                               e.stopPropagation();
                               navigate(`/my-account/my-orders/${order.orderId}`);
@@ -608,10 +576,7 @@ const Orders = () => {
                       )?.map((item, idx) => (
                         <div
                           key={`${order.orderId}-${item?._id || idx}`}
-                          className={`px-4 sm:px-5 py-4 cursor-pointer transition-colors duration-200 ${isDark
-                            ? "hover:bg-[#171e2f]"
-                            : "hover:bg-gray-50"
-                            }`}
+                          className="px-4 sm:px-5 py-4 cursor-pointer transition-colors duration-200 hover:bg-(--bg-row-hover)"
                           onClick={() =>
                             navigate(`/my-account/my-orders/${order.orderId}`)
                           }
@@ -647,10 +612,7 @@ const Orders = () => {
 
                     {order?.orderItems?.length > 1 && (
                       <div
-                        className={`px-4 sm:px-5 py-3 flex justify-center border-t cursor-pointer transition-colors duration-200 ${isDark
-                          ? "border-gray-800 bg-gray-900 hover:bg-[#171e2f]"
-                          : "border-gray-200 bg-gray-50 hover:bg-gray-100"
-                          }`}
+                        className="px-4 sm:px-5 py-3 flex justify-center border-t cursor-pointer transition-colors duration-200 border-(--border-subtle) bg-(--bg-orders-footer) hover:bg-(--bg-orders-footer-hover)"
                         onClick={(e) => {
                           e.stopPropagation();
                           e.preventDefault();
@@ -661,7 +623,7 @@ const Orders = () => {
                           }));
                         }}
                       >
-                        <button className="flex items-center gap-1 text-sm font-semibold text-[#FF6F61] cursor-pointer">
+                        <button className="flex items-center gap-1 text-sm font-semibold text-(--accent-primary) cursor-pointer">
                           {showMore[order.orderId] ? (
                             <>
                               Show Less
@@ -687,10 +649,7 @@ const Orders = () => {
                 <div className="w-full flex justify-center items-center font-semibold">
                   {orders.length < totalOrders ? (
                     <button
-                      className={`text-[#FF6F61] px-4 py-2 rounded transition-shadow duration-200 hover:shadow-[0px_0px_8px_rgba(0,0,0,0.15)] border-2 cursor-pointer w-fit ${isDark
-                        ? "bg-gray-900 border-gray-800"
-                        : "bg-white border-[#87878730]"
-                        }`}
+                      className="text-(--accent-primary) px-4 py-2 rounded transition-shadow duration-200 hover:shadow-[0px_0px_8px_rgba(0,0,0,0.15)] border-2 cursor-pointer w-fit bg-(--bg-card-alt) border-(--border-card-order)"
                       onClick={loadMore}
                       disabled={loadingMore}
                     >
@@ -705,10 +664,7 @@ const Orders = () => {
                     </button>
                   ) : (
                     <span
-                      className={`text-[#FF6F61] px-4 py-2 rounded border-2 ${isDark
-                        ? "bg-gray-900 border-gray-800"
-                        : "bg-white border-[#87878730]"
-                        }`}
+                      className="text-(--accent-primary) px-4 py-2 rounded border-2 bg-(--bg-card-alt) border-(--border-card-order)"
                     >
                       No more results to display
                     </span>

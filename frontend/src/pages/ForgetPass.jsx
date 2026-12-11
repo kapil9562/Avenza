@@ -5,7 +5,6 @@ import { useNavigate } from "react-router-dom";
 import Lottie from "lottie-react";
 import loader from "../assets/loader2.json";
 import { IoWarning } from "react-icons/io5";
-import { useTheme } from "../context/context";
 import { sendResetOtp, verifyResetOTP } from "../api/authApi";
 
 const OTP_LENGTH = 6;
@@ -17,8 +16,6 @@ export default function ForgetPass() {
     const [timer, setTimer] = useState(0);
 
     const navigate = useNavigate();
-
-    const { isDark } = useTheme();
 
     const [otp, setOtp] = useState(Array(OTP_LENGTH).fill(""));
     const [otpSent, setOtpSent] = useState(false);
@@ -193,33 +190,33 @@ export default function ForgetPass() {
 
 
     return (
-        <div className={`${isDark ? "bg-linear-to-br from-[#020617] via-[#0F172A] to-slate-800" : "bg-linear-to-br from-[#CAD0FD] to-[#F9E1FE]"} relative lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] flex items-center justify-center p-4`}>
-            <div className={`${isDark ? "bg-[#0F172A90] shadow-lg shadow-[#0F172A] border-gray-800 border" : "bg-[#FFFFFF60]"} w-full max-w-xl rounded-4xl shadow-xl p-4 sm:p-8 overflow-hidden`}>
+        <div className="[background-image:var(--bg-auth-gradient)] relative lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] flex items-center justify-center p-4">
+            <div className="bg-(--bg-glass) [box-shadow:var(--shadow-auth-glass)] border-(--border-transparent-dark) border w-full max-w-xl rounded-4xl p-4 sm:p-8 overflow-hidden">
 
                 <div className={`flex flex-col w-full justify-center items-center`}>
                     {/* Header */}
-                    <h2 className={`${isDark ? "text-[#F564A9]" : "text-[#6B6F9C]"} text-5xl sm:text-6xl whitespace-nowrap font-semibold font-['Allura']`}>
+                    <h2 className="text-(--text-auth-title) text-5xl sm:text-6xl whitespace-nowrap font-semibold font-['Allura']">
                         Reset Password
                     </h2>
-                    <p className={`${isDark ? "text-gray-300" : "text-gray-500"} sm:text-[18px] text-[16px] text-center`}>
+                    <p className="text-(--text-muted-light) sm:text-[18px] text-[16px] text-center">
                         Let’s secure your account with a new password !
                     </p>
 
-                    <div className={`${isDark ? "bg-gray-800" : "bg-gray-100"} w-full h-px mt-1`} />
+                    <div className="bg-(--bg-divider-subtle) w-full h-px mt-1" />
 
                     {/* Email Signup */}
                     <div className="flex flex-col gap-2 sm:gap-4 w-full mt-2">
                         <div className={`${otpSent ? "hidden" : "flex"} transition-all duration-500 w-full flex-col gap-2 sm:gap-4 mt-2`}>
                             <div className="space-y-1">
-                                <div className={`${isDark ? "bg-[#0F172A] border-gray-800 shadow-[#0F172A] border-2" : "bg-[#F9FAFB] border border-[#E5E7EB] shadow-gray-200"} flex flex-row  shadow-sm rounded-xl p-3 items-center gap-2  w-full ${error && "border border-red-600"}`}>
-                                    <MdEmail className="text-[#8b90c7] text-xl" />
+                                <div className={`bg-(--bg-secondary) border-(--border-input) shadow-(color:--shadow-input-color) border-2 flex flex-row shadow-sm rounded-xl p-3 items-center gap-2 w-full ${error && "border border-red-600"}`}>
+                                    <MdEmail className="text-(--accent-lavender) text-xl" />
                                     <input
                                         type="email"
                                         value={email}
                                         onChange={(e) => { setEmail(e.target.value.trim().toLowerCase()) }}
                                         placeholder="Email Address"
                                         disabled={loading}
-                                        className={`${isDark ? "text-gray-100" : "text-[#374151]"} w-full font-semibold focus:outline-none placeholder:font-semibold placeholder:text-[#9CA3AF]`}
+                                        className="text-(--text-input) w-full font-semibold focus:outline-none placeholder:font-semibold placeholder:text-(--text-placeholder-auth)"
                                     />
                                 </div>
 
@@ -235,11 +232,11 @@ export default function ForgetPass() {
                         <div className={`${otpSent ? "flex" : "hidden"} transition-all duration-500 w-full flex-col items-center`}>
 
                             <div>
-                                <div className={`font-semibold mb-1 flex flex-wrap gap-1 ${isDark ? "text-gray-300" : "text-gray-800"}`}>
+                                <div className="font-semibold mb-1 flex flex-wrap gap-1 text-(--text-emphasis)">
                                     <p className="whitespace-nowrap">OTP sent to</p>
-                                    <div className="text-[#6366F1] underline flex flex-row gap-2 underline-offset-2 cursor-pointer">{email}
+                                    <div className="text-(--accent-indigo) underline flex flex-row gap-2 underline-offset-2 cursor-pointer">{email}
                                         <button
-                                            className="flex justify-center items-center text-[#6B6F9C] text-sm cursor-pointer"
+                                            className="flex justify-center items-center text-(--accent-muted-purple) text-sm cursor-pointer"
                                             onClick={() => {
                                                 handleChangeEmail();
                                             }}><FaPencil />
@@ -257,7 +254,7 @@ export default function ForgetPass() {
                                             onChange={(e) => handleOtpChange(e.target.value, idx)}
                                             onKeyDown={(e) => handleOtpKeyDown(e, idx)}
                                             onPaste={(e) => handlePaste(e)}
-                                            className={`w-[66%] h-15 min-h-10 m-w-10 text-center text-xl border-2 outline-none font-semibold mt-2 rounded-2xl  ${isDark ? "bg-[#0F172A] border-gray-700 shadow-lg shadow-[#0F172A] text-gray-200" : "bg-[#F9FAFB] shadow-lg shadow-gray-200 border-[#f8d4e0] text-black"}`}
+                                            className="w-[66%] h-15 min-h-10 m-w-10 text-center text-xl border-2 outline-none font-semibold mt-2 rounded-2xl bg-(--bg-secondary) border-(--border-otp) shadow-lg shadow-(color:--shadow-input-color) text-(--text-otp)"
                                         />
                                     ))}
                                 </div>
@@ -267,7 +264,7 @@ export default function ForgetPass() {
                                     disabled={timer > 0}
                                     className={`text-sm font-semibold mt-2 ${timer > 0
                                         ? "text-gray-400 cursor-not-allowed"
-                                        : "text-[#6366F1] cursor-pointer"
+                                        : "text-(--accent-indigo) cursor-pointer"
                                         }`}
                                 >
                                     {timer > 0
@@ -277,7 +274,7 @@ export default function ForgetPass() {
                             </div>
                         </div>
 
-                        <button className={`w-full h-12 py-3 rounded-xl transition border-2 hover:bg-[#fc8479] bg-[#FF6F61] border-[#ff3e2d] flex justify-center items-center font-semibold text-white cursor-pointer relative ${(timer > 0) && !otpSent && "opacity-50"}`}
+                        <button className={`w-full h-12 py-3 rounded-xl transition border-2 hover:bg-(--accent-primary-hover) bg-(--accent-primary) border-(--accent-primary-border) flex justify-center items-center font-semibold text-white cursor-pointer relative ${(timer > 0) && !otpSent && "opacity-50"}`}
                             onClick={() => {
                                 otpSent ? handleVerifyOTP() : handleSendOTP();
                             }} disabled={(loading || (timer != 0)) && !otpSent}>
@@ -293,16 +290,16 @@ export default function ForgetPass() {
 
                     {/* Divider */}
                     <div className="w-full flex flex-row items-center justify-center mt-4 ">
-                        <div className={`${isDark ? "bg-gray-800" : "bg-gray-200"} w-full h-px`}></div>
+                        <div className="bg-(--bg-divider) w-full h-px"></div>
                     </div>
 
-                    <span className="text-[#6366F1] font-medium cursor-pointer mt-2 hover:underline" onClick={() => navigate(-1)}>
+                    <span className="text-(--accent-indigo) font-medium cursor-pointer mt-2 hover:underline" onClick={() => navigate(-1)}>
                         Back to Login
                     </span>
 
-                    <p className={`${isDark ? "text-gray-200" : "text-[#6B6F9C]"} text-sm text-center tracking-tight mt-2`}>
+                    <p className="text-(--text-auth-muted) text-sm text-center tracking-tight mt-2">
                         By Login, you agree to our{" "}
-                        <span className="text-[#6366F1] font-medium cursor-pointer">
+                        <span className="text-(--accent-indigo) font-medium cursor-pointer">
                             Terms & Privacy Policy
                         </span>
                     </p>

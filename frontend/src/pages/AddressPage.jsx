@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Lottie from "lottie-react";
 import loader from "../assets/loader2.json";
-import { useAuth, useTheme, useToast } from "../context/context";
+import { useAuth, useToast } from "../context/context";
 import { getAddress, saveAddress } from "../api/orderApi";
 
 const AddressPage = () => {
@@ -12,7 +12,6 @@ const AddressPage = () => {
     const product = location?.state;
     
     const [loading, setLoading] = useState(false);
-    const { isDark } = useTheme();
     const { user } = useAuth();
     const [originalAddress, setOriginalAddress] = useState(null);
     const [errors, setErrors] = useState({});
@@ -144,8 +143,8 @@ const AddressPage = () => {
 
     return (
         <div className="w-full lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] md:p-5">
-            <div className={`max-w-2xl mx-auto p-6 rounded-xl ${isDark ? "bg-gray-900 shadow-[0px_0px_20px_rgba(0,0,0,0.4)]" : "bg-white shadow-[0px_0px_12px_rgba(0,0,0,0.2)]"}`}>
-                <h2 className={`text-2xl font-semibold mb-6 ${isDark ? "text-white" : "text-gray-800"}`}>Shipping Address</h2>
+            <div className="max-w-2xl mx-auto p-6 rounded-xl bg-(--bg-primary) [box-shadow:var(--shadow-address)]">
+                <h2 className="text-2xl font-semibold mb-6 text-(--text-heading-alt)">Shipping Address</h2>
 
                 <form onSubmit={(e) => handleSubmit(e)} className="space-y-4">
 
@@ -157,7 +156,7 @@ const AddressPage = () => {
                             placeholder="Full Name"
                             value={formData.fullName}
                             onChange={handleChange}
-                            className={`border-2 p-3 w-full rounded-xl  outline-none ${isDark ? "border-gray-700 text-gray-200 placeholder:text-gray-500" : "bg-white border-gray-200 text-gray-700 placeholder:text-gray-400"}`}
+                            className="border-2 p-3 w-full rounded-xl outline-none bg-(--bg-primary) border-(--border-primary) text-(--text-body) placeholder:text-(--text-placeholder)"
                         />
                         {errors.fullName && (
                             <p className="text-red-500 text-sm">{errors.fullName}</p>
@@ -173,7 +172,7 @@ const AddressPage = () => {
                             maxLength={10}
                             value={formData.phone}
                             onChange={handleChange}
-                            className={`border-2 p-3 w-full rounded-xl  outline-none ${isDark ? "border-gray-700 text-gray-200 placeholder:text-gray-500" : "bg-white border-gray-200 text-gray-700 placeholder:text-gray-400"}`}
+                            className="border-2 p-3 w-full rounded-xl outline-none bg-(--bg-primary) border-(--border-primary) text-(--text-body) placeholder:text-(--text-placeholder)"
                         />
                         {errors.phone && (
                             <p className="text-red-500 text-sm">{errors.phone}</p>
@@ -188,7 +187,7 @@ const AddressPage = () => {
                             placeholder="House No, Street, Area"
                             value={formData.addressLine1}
                             onChange={handleChange}
-                            className={`border-2 p-3 w-full rounded-xl  outline-none ${isDark ? "border-gray-700 text-gray-200 placeholder:text-gray-500" : "bg-white border-gray-200 text-gray-700 placeholder:text-gray-400"}`}
+                            className="border-2 p-3 w-full rounded-xl outline-none bg-(--bg-primary) border-(--border-primary) text-(--text-body) placeholder:text-(--text-placeholder)"
                         />
                         {errors.addressLine1 && (
                             <p className="text-red-500 text-sm">{errors.addressLine1}</p>
@@ -202,7 +201,7 @@ const AddressPage = () => {
                         placeholder="Landmark (Optional)"
                         value={formData.addressLine2}
                         onChange={handleChange}
-                        className={`border-2 p-3 w-full rounded-xl  outline-none ${isDark ? "border-gray-700 text-gray-200 placeholder:text-gray-500" : "bg-white border-gray-200 text-gray-700 placeholder:text-gray-400"}`}
+                        className="border-2 p-3 w-full rounded-xl outline-none bg-(--bg-primary) border-(--border-primary) text-(--text-body) placeholder:text-(--text-placeholder)"
                     />
 
                     {/* City + State */}
@@ -214,7 +213,7 @@ const AddressPage = () => {
                                 placeholder="City"
                                 value={formData.city}
                                 onChange={handleChange}
-                                className={`border-2 p-3 w-full rounded-xl  outline-none ${isDark ? "border-gray-700 text-gray-200 placeholder:text-gray-500" : "bg-white border-gray-200 text-gray-700 placeholder:text-gray-400"}`}
+                                className="border-2 p-3 w-full rounded-xl outline-none bg-(--bg-primary) border-(--border-primary) text-(--text-body) placeholder:text-(--text-placeholder)"
                             />
                             {errors.city && (
                                 <p className="text-red-500 text-sm">{errors.city}</p>
@@ -228,7 +227,7 @@ const AddressPage = () => {
                                 placeholder="State"
                                 value={formData.state}
                                 onChange={handleChange}
-                                className={`border-2 p-3 w-full rounded-xl  outline-none ${isDark ? "border-gray-700 text-gray-200 placeholder:text-gray-500" : "bg-white border-gray-200 text-gray-700 placeholder:text-gray-400"}`}
+                                className="border-2 p-3 w-full rounded-xl outline-none bg-(--bg-primary) border-(--border-primary) text-(--text-body) placeholder:text-(--text-placeholder)"
                             />
                             {errors.state && (
                                 <p className="text-red-500 text-sm">{errors.state}</p>
@@ -244,7 +243,7 @@ const AddressPage = () => {
                             placeholder="Pincode"
                             value={formData.pinCode}
                             onChange={handleChange}
-                            className={`border-2 p-3 w-full rounded-xl  outline-none ${isDark ? "border-gray-700 text-gray-200 placeholder:text-gray-500" : "bg-white border-gray-200 text-gray-700 placeholder:text-gray-400"}`}
+                            className="border-2 p-3 w-full rounded-xl outline-none bg-(--bg-primary) border-(--border-primary) text-(--text-body) placeholder:text-(--text-placeholder)"
                         />
                         {errors.pinCode && (
                             <p className="text-red-500 text-sm">{errors.pinCode}</p>
@@ -254,7 +253,7 @@ const AddressPage = () => {
                     {/* Submit Button */}
                     <button
                         type="submit"
-                        className="w-full min-h-12 border-2 hover:bg-[#fc8479] bg-[#FF6F61] border-[#ff3e2d]  relative text-white py-3 rounded-lg transition cursor-pointer disabled:cursor-not-allowed flex justify-center items-center shadow-md"
+                        className="w-full min-h-12 border-2 hover:bg-(--accent-primary-hover) bg-(--accent-primary) border-(--accent-primary-border) relative text-white py-3 rounded-lg transition cursor-pointer disabled:cursor-not-allowed flex justify-center items-center shadow-md"
                         disabled={loading}
                     >
                         {loading ?

@@ -1,10 +1,8 @@
 import { Link } from "react-router-dom";
-import { useTheme } from "../context/context";
 
 const PageNotFound = () => {
-  const { isDark } = useTheme();
   return (
-    <div className={`lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] ${isDark ? "text-[#ed447f] bg-gray-900" : "bg-[#f8f5f2] text-black"}`}>
+    <div className="lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] text-(--text-notfound) bg-(--bg-notfound)">
       {/* Hero Section */}
       <section className="flex flex-col items-center justify-center py-6 overflow-hidden">
         <div className="flex gap-10 items-center">
@@ -48,11 +46,7 @@ const PageNotFound = () => {
 
           <Link
             to="/"
-            className={`inline-flex items-center justify-center mt-8 px-10 py-4 rounded-full tracking-wide text-sm font-semibold transition-all duration-300 shadow-lg hover:scale-105 will-change-transform
-            ${isDark
-                ? "bg-linear-to-r from-pink-500 to-violet-500 text-white hover:shadow-pink-500/30"
-                : "bg-linear-to-r from-[#ff5ca8] to-[#a855f7] text-white hover:shadow-pink-200"
-              }`}
+            className="inline-flex items-center justify-center mt-8 px-10 py-4 rounded-full tracking-wide text-sm font-semibold transition-all duration-300 shadow-lg hover:scale-105 will-change-transform [background-image:var(--bg-notfound-btn)] text-white hover:shadow-(color:--shadow-notfound-hover)"
           >
             GO BACK TO THE MAIN PAGE
           </Link>

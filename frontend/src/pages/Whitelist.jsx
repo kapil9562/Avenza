@@ -4,11 +4,10 @@ import FavItems from "./FavItems";
 import { useEffect } from "react";
 import Lottie from "lottie-react";
 import emptyFav from "../assets/emptyFav.json"
-import { useFavItem, useTheme } from "../context/context";
+import { useFavItem } from "../context/context";
 
 export default function Whitelist() {
     const { items, loading, clearAll } = useFavItem();
-    const { isDark } = useTheme();
 
     const navigate = useNavigate();
 
@@ -28,8 +27,8 @@ export default function Whitelist() {
     }
 
     return (
-        <div className={`lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] md:pt-4 pt-2 flex flex-col gap-2 relative ${isDark ? "bg-gray-900" : "bg-[#FFFFFF]"}`}>
-            <div className={`w-full flex flex-row justify-between items-center sm:px-5 px-1 lg:px-10 font-semibold ${isDark ? "text-gray-300" : "text-gray-600"}`}>
+        <div className="lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] md:pt-4 pt-2 flex flex-col gap-2 relative bg-(--bg-primary)">
+            <div className="w-full flex flex-row justify-between items-center sm:px-5 px-1 lg:px-10 font-semibold text-(--text-secondary)">
                 <h1 className={`sm:text-2xl text-lg`}>
                     Favourite Products <span className="text-pink-500">❤️</span>
                 </h1>
@@ -45,7 +44,7 @@ export default function Whitelist() {
                             className="h-30 w-fit"
                         />
                         <div className="flex flex-col justify-center items-center">
-                            <span className={`${isDark? "text-gray-400" : "text-gray-500"}`}>No favorites yet. Start exploring and add what you love ❤️</span>
+                            <span className="text-(--text-muted)">No favorites yet. Start exploring and add what you love ❤️</span>
                             <button className="text-rose-400 underline cursor-pointer"
                                 onClick={() => {
                                     navigate('/home');

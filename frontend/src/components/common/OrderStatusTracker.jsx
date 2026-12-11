@@ -4,7 +4,6 @@ import { FaCheck } from "react-icons/fa6";
 import { statusColors } from "../../utils/format";
 import { IoMdRadioButtonOn } from "react-icons/io";
 import { IoIosInformationCircleOutline } from "react-icons/io";
-import { useTheme } from "../../context/context";
 import { useRef } from "react";
 
 const defaultSteps = [
@@ -53,8 +52,6 @@ function OrderStatusTracker({
   estimatedDelivery,
   steps: customSteps
 }) {
-  const { isDark } = useTheme();
-
   const isCancelled = currentStatus === "cancelled";
 
   const steps = useMemo(() => {
@@ -113,18 +110,16 @@ function OrderStatusTracker({
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2
-            className={`sm:text-lg font-semibold ${isDark ? "text-gray-100" : "text-gray-900"
-              }`}
+            className="sm:text-lg font-semibold text-(--text-heading-strong)"
           >
             Track your order
           </h2>
 
           {!isCancelled && (
-            <p className={`mt-1 text-sm ${isDark ? "text-gray-400" : "text-gray-500"}`}>
+            <p className="mt-1 text-sm text-(--text-muted)">
               Estimated delivery:{" "}
               <span
-                className={`font-medium ${isDark ? "text-gray-200" : "text-gray-800"
-                  }`}
+                className="font-medium text-(--text-heading-dark)"
               >
                 {estimatedDelivery}
               </span>
@@ -144,8 +139,7 @@ function OrderStatusTracker({
           {totalSteps > 1 && (
             <>
               <div
-                className={`absolute top-2.25 h-0.5 rounded-full ${isDark ? "bg-gray-700" : "bg-gray-300"
-                  }`}
+                className="absolute top-2.25 h-0.5 rounded-full bg-(--bg-track)"
                 style={{ left: lineInset, right: lineInset }}
               />
 
@@ -203,23 +197,19 @@ function OrderStatusTracker({
                       ? isCancelledStep
                         ? "border-red-500 bg-red-500"
                         : "border-green-500 bg-green-500"
-                      : isDark
-                        ? "border-gray-600 bg-slate-900"
-                        : "border-gray-300 bg-white"
+                      : "border-(--border-step-inactive) bg-(--bg-step-inactive)"
                       }`}
                   >
                     {isCompleted && <FaCheck className="text-[10px] text-white" />}
 
                     {isCurrent && !isCompleted && (
-                      <span className={`absolute top-1/2 left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full  ${isDark ? "bg-gray-700" : "bg-gray-300"}`} />
+                      <span className="absolute top-1/2 left-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--bg-track)" />
                     )}
                   </Motion.div>
 
                   <h3
                     className={`mt-3 text-sm font-medium wrap-break-words ${isCompleted
-                      ? isDark
-                        ? "text-gray-100"
-                        : "text-gray-800"
+                      ? "text-(--text-primary)"
                       : "text-gray-400"
                       }`}
                   >
@@ -228,9 +218,7 @@ function OrderStatusTracker({
 
                   <p
                     className={`mt-1 max-w-40 text-[11px] leading-4 wrap-break-words ${isCompleted
-                      ? isDark
-                        ? "text-gray-400"
-                        : "text-gray-500"
+                      ? "text-(--text-muted)"
                       : "text-gray-400"
                       }`}
                   >
@@ -249,8 +237,7 @@ function OrderStatusTracker({
           {totalSteps > 1 && (
             <>
               <div
-                className={`absolute left-1.75 top-2 bottom-2 w-0.5 rounded-full ${isDark ? "bg-gray-700" : "bg-gray-300"
-                  }`}
+                className="absolute left-1.75 top-2 bottom-2 w-0.5 rounded-full bg-(--bg-track)"
                 style={{ bottom: lineInset }}
               />
 
@@ -299,9 +286,7 @@ function OrderStatusTracker({
                       ? isCancelledStep
                         ? "border-red-500 bg-red-500"
                         : "border-green-500 bg-green-500"
-                      : isDark
-                        ? "border-gray-600 bg-slate-900"
-                        : "border-gray-300 bg-white"
+                      : "border-(--border-step-inactive) bg-(--bg-step-inactive)"
                       }`}
                   >
                     {isCompleted && <FaCheck className="text-[8px] text-white" />}
@@ -317,9 +302,7 @@ function OrderStatusTracker({
                   <div className="pb-1 min-w-0">
                     <h3
                       className={`text-sm font-medium wrap-break-word ${isCompleted
-                        ? isDark
-                          ? "text-gray-100"
-                          : "text-gray-800"
+                        ? "text-(--text-primary)"
                         : "text-gray-400"
                         }`}
                     >
@@ -327,9 +310,7 @@ function OrderStatusTracker({
                     </h3>
                     <p
                       className={`text-xs leading-5 wrap-break-word ${isCompleted
-                        ? isDark
-                          ? "text-gray-400"
-                          : "text-gray-500"
+                        ? "text-(--text-muted)"
                         : "text-gray-400"
                         }`}
                     >
@@ -343,7 +324,7 @@ function OrderStatusTracker({
         </div>
       </div>
 
-      <div className={`flex gap-2 items-center border rounded-lg px-3 py-3 mt-8 ${isDark ? "border-blue-700 bg-blue-900/20 text-blue-500" : "border-blue-200 bg-blue-500/10 text-blue-600"}`}>
+      <div className="flex gap-2 items-center border rounded-lg px-3 py-3 mt-8 border-(--badge-info-border) bg-(--badge-info-bg) text-(--badge-info-text)">
         <IoIosInformationCircleOutline size={20} />
         <span className="text-center text-sm">We will notify you of any updates to your order.</span>
       </div>

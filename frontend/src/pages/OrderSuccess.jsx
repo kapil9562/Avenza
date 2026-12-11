@@ -3,7 +3,7 @@ import { FaRegCheckCircle } from "react-icons/fa";
 import { useEffect, useState } from "react";
 import Lottie from 'lottie-react';
 import Loader from '../assets/loader.json'
-import { useAuth, useCart, useTheme } from "../context/context";
+import { useAuth, useCart } from "../context/context";
 import { verifyPayment } from "../api/orderApi";
 
 const OrderSuccess = () => {
@@ -19,7 +19,6 @@ const OrderSuccess = () => {
     const { fetchCart } = useCart();
 
     const { user, isAuthenticated } = useAuth();
-    const { isDark } = useTheme();
 
     useEffect(() => {
 
@@ -65,7 +64,7 @@ const OrderSuccess = () => {
     }, [setActiveTab])
 
     return (
-        <div className={`lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] flex items-center justify-center px-4 ${isDark ? "bg-[#0F172A]" : "bg-[#F1F3F6]"}`}>
+        <div className="lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] flex items-center justify-center px-4 bg-(--bg-muted)">
             {loading ?
                 <div className="flex flex-col items-center justify-center relative">
                     <Lottie
@@ -79,37 +78,37 @@ const OrderSuccess = () => {
                 </div>
                 :
                 !error ?
-                    <div className={`shadow-xl rounded-2xl p-8 max-w-md w-full text-center border-2 ${isDark ? "bg-gray-900 border-gray-800" : "bg-white border-transparent"}`}>
+                    <div className="shadow-xl rounded-2xl p-8 max-w-md w-full text-center border-2 bg-(--bg-card-alt) border-(--border-transparent-dark)">
 
                         <div className="flex justify-center mb-4">
                             <FaRegCheckCircle size={70} className="text-green-500" />
                         </div>
 
-                        <h1 className={`text-2xl font-bold mb-2 ${isDark ? "text-gray-200" : "text-gray-800"}`}>
+                        <h1 className="text-2xl font-bold mb-2 text-(--text-heading-dark)">
                             Order Placed Successfully 🎉
                         </h1>
 
-                        <p className={`mb-4 ${isDark ? "text-gray-400" : "text-gray-600"}`}>
+                        <p className="mb-4 text-(--text-secondary-muted)">
                             Thank you for your purchase. Your order has been placed successfully.
                         </p>
 
-                        <div className={`p-3 rounded-lg mb-6 ${isDark ? "bg-gray-800" : "bg-gray-100"}`}>
-                            <p className={`text-sm ${isDark ? "text-gray-300" : "text-gray-500"}`}>Order ID</p>
-                            <p className={`font-semibold ${isDark ? "text-white" : "text-gray-800"}`}>{orderId}</p>
+                        <div className="p-3 rounded-lg mb-6 bg-(--bg-divider-subtle)">
+                            <p className="text-sm text-(--text-muted-light)">Order ID</p>
+                            <p className="font-semibold text-(--text-heading-alt)">{orderId}</p>
                         </div>
 
                         <div className="flex flex-col gap-3">
 
                             <Link
                                 to="/my-account/my-orders"
-                                className={`bg-[#FF6F61] border-[#ff3e2d] hover:bg-[#fc8479] text-white py-2 rounded-lg transition border-2 font-semibold`}
+                                className="bg-(--accent-primary) border-(--accent-primary-border) hover:bg-(--accent-primary-hover) text-white py-2 rounded-lg transition border-2 font-semibold"
                             >
                                 View Orders
                             </Link>
 
                             <Link
                                 to="/home"
-                                className={`border-2 py-2 rounded-lg transform-gpu ${isDark ? "hover:bg-gray-800 text-white border-gray-700" : "hover:bg-gray-100 border-gray-300"} font-semibold`}
+                                className="border-2 py-2 rounded-lg transform-gpu hover:bg-(--bg-hover) text-(--text-btn-secondary) border-(--border-strong) font-semibold"
                             >
                                 Continue Shopping
                             </Link>

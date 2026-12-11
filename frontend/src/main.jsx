@@ -17,7 +17,7 @@ import {
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>
     <AppProviders>
-      <Suspense fallback={<div className="h-dvh bg-white dark:bg-slate-900" />}>
+      <Suspense fallback={<div className="h-dvh bg-(--bg-body)" />}>
         <Routes>
           <Route path='/' element={<ResponsiveLanding />} />
           <Route element={<App />}>

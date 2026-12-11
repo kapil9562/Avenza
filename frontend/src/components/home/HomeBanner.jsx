@@ -6,12 +6,11 @@ import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import { useNavigate, useOutletContext } from 'react-router-dom';
-import { useProducts, useTheme } from '../../context/context';
+import { useProducts } from '../../context/context';
 
 function HomeBanner() {
 
     const { categories, setCache } = useProducts();
-    const { isDark } = useTheme();
     const navigate = useNavigate();
 
     const banners = [
@@ -130,9 +129,9 @@ function HomeBanner() {
                     {cards?.map((card, idx) => (
                         <div
                             key={idx}
-                            className={`snap-start flex border p-4 rounded-xl gap-2 min-w-full sm:min-w-[calc(50%-8px)] lg:min-w-[calc(33.33%-11px)] xl:min-w-[calc(25%-12px)] ${isDark? "border-gray-700 bg-[#0F172A] " : "border-gray-200"}`}
+                            className="snap-start flex border p-4 rounded-xl gap-2 min-w-full sm:min-w-[calc(50%-8px)] lg:min-w-[calc(33.33%-11px)] xl:min-w-[calc(25%-12px)] border-(--border-primary) bg-(--bg-card)"
                         >
-                            <div className={`border  rounded-md items-center flex min-h-13 min-w-13 justify-center ${isDark? "bg-gray-800/20 border-gray-700" : "bg-[#EDEDED] border-gray-300"}`}>
+                            <div className="border rounded-md items-center flex min-h-13 min-w-13 justify-center bg-(--bg-icon-box) border-(--border-primary)">
                                 <img
                                     src={card?.image}
                                     alt={card?.title || "dress"}
@@ -143,16 +142,16 @@ function HomeBanner() {
 
                             <div className='flex flex-col justify-between w-full'>
                                 <div className='flex justify-between gap-2'>
-                                    <span className={`font-semibold whitespace-nowrap text-sm sm:text-[16px] ${isDark? "text-gray-200" : "text-[#212121]"}`}>
+                                    <span className="font-semibold whitespace-nowrap text-sm sm:text-[16px] text-(--text-title-ink)">
                                         {card?.title}
                                     </span>
 
-                                    <span className={`text-sm ${isDark? "text-gray-400" : "text-[#787878]"}`}>
+                                    <span className="text-sm text-(--text-neutral)">
                                         ({getChildItems(card?.category)})
                                     </span>
                                 </div>
 
-                                <button className='text-sm text-[#FF6F61] font-medium cursor-pointer text-start'
+                                <button className='text-sm text-(--accent-primary) font-medium cursor-pointer text-start'
                                 onClick={() => handleTabClick(card?.category, card?.title.replaceAll(" ", "").toLowerCase())}>
                                     Show All
                                 </button>

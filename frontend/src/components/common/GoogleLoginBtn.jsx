@@ -1,12 +1,11 @@
 import { useGoogleLogin } from '@react-oauth/google'
 import { googleAuth } from '../../api/authApi.js';
 import { useNavigate } from 'react-router-dom';
-import { useAuth, useTheme, useToast } from '../../context/context.js';
+import { useAuth, useToast } from '../../context/context.js';
 
 function GoogleLoginBtn({ setLoading, loading, from }) {
 
     const { login } = useAuth();
-    const { isDark } = useTheme();
     const navigate = useNavigate();
     const toast = useToast();
 
@@ -45,7 +44,7 @@ function GoogleLoginBtn({ setLoading, loading, from }) {
             <button
                 onClick={handleGoogleLogin}
                 disabled={loading}
-                className={`${isDark ? "bg-[#0F172A] shadow-[#0F172A] border-gray-800" : "bg-[#F9FAFB] border-[#E5E7EB] shadow-gray-200"} w-full flex flex-row justify-center shadow-sm rounded-xl p-3 items-center gap-2 border-2 ${loading ? "cursor-not-allowed" : "cursor-pointer"}`}
+                className={`bg-(--bg-secondary) shadow-(color:--shadow-input-color) border-(--border-input) w-full flex flex-row justify-center shadow-sm rounded-xl p-3 items-center gap-2 border-2 ${loading ? "cursor-not-allowed" : "cursor-pointer"}`}
             >
                 <img
                     loading='eager'
@@ -54,9 +53,9 @@ function GoogleLoginBtn({ setLoading, loading, from }) {
                     alt="Google"
                     className="w-5 h-5"
                 />
-                <span className={`${isDark ? "text-gray-200" : "text-[#6B6F9C]"}`}>
+                <span className="text-(--text-auth-muted)">
                     Continue with {" "}
-                    <span className={`${isDark ? "text-gray-200" : "text-[#6B6F9C]"} font-semibold`}>
+                    <span className="text-(--text-auth-muted) font-semibold">
                         Google
                     </span>
                 </span>

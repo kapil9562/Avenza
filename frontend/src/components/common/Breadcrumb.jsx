@@ -1,12 +1,10 @@
 import { Link, useLocation, useOutletContext } from "react-router-dom";
 import { MdKeyboardArrowRight } from "react-icons/md";
-import { useTheme } from "../../context/context";
 
 const Breadcrumb = () => {
   const location = useLocation();
   const pathnames = location.pathname.split("/").filter(x => x);
   const { setActiveTab } = useOutletContext();
-  const {isDark} = useTheme();
 
   const formatName = (str) =>
     str.split("-").map(word =>
@@ -14,7 +12,7 @@ const Breadcrumb = () => {
     ).join(" ");
 
   return (
-    <div className={`flex text-sm font-medium ${isDark? "text-gray-400" : "text-[#878787]"}`}>
+    <div className="flex text-sm font-medium text-(--text-breadcrumb)">
       <Link
         to='/home'
         onClick={() => {

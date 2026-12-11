@@ -1,18 +1,16 @@
 import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { useTheme, useToast } from "../../context/context";
+import { useToast } from "../../context/context";
 
 function Footer({ setActiveTab, scrollRef }) {
   const navigate = useNavigate();
   const location = useLocation();
-  const { isDark } = useTheme();
   const toast = useToast();
 
 
   return (
     <section
-      className={` ${isDark ? "bg-[#020617] border-t-gray-700 text-gray-300" : "bg-gray-50 text-gray-700 border-t-gray-200"
-        } pb-20 border-t`}
+      className="bg-(--bg-footer) border-t-(--border-primary) text-(--text-body-light) pb-20 border-t"
     >
       <div className="w-full">
         <div className="max-w-7xl mx-auto px-6 pt-10 grid grid-cols-2 md:col-span-3 lg:grid-cols-6 gap-y-16 gap-x-12">
@@ -49,29 +47,25 @@ function Footer({ setActiveTab, scrollRef }) {
               <img
                 src="https://tse2.mm.bing.net/th/id/OIP._-N0rPk3XBfnfR9ZvP892wHaHa?pid=Api&P=0&h=180"
                 alt="facebook"
-                className={`h-10 w-10 rounded-full overflow-hidden cursor-pointer border-2 transition-all duration-300 hover:-translate-y-1 active:scale-95 ${isDark ? "border-gray-700" : "border-transparent"
-                  }`}
+                className="h-10 w-10 rounded-full overflow-hidden cursor-pointer border-2 transition-all duration-300 hover:-translate-y-1 active:scale-95 border-(--border-transparent-subtle)"
               />
 
               <img
                 src="https://cdn.prod.website-files.com/5d27c559203c3179a11b9e49/6947426ee56b8820a1950128_Instagram_icon.png"
                 alt="instagram"
-                className={`h-10 w-10 rounded-full overflow-hidden cursor-pointer border-2 transition-all duration-300 hover:-translate-y-1 active:scale-95 ${isDark ? "border-gray-700" : "border-transparent"
-                  }`}
+                className="h-10 w-10 rounded-full overflow-hidden cursor-pointer border-2 transition-all duration-300 hover:-translate-y-1 active:scale-95 border-(--border-transparent-subtle)"
               />
 
               <img
                 src="https://img.freepik.com/free-vector/new-2023-twitter-logo-x-icon-design_1017-45418.jpg?semt=ais_user_personalization&w=740&q=80"
                 alt="twitter"
-                className={`h-10 w-10 rounded-full overflow-hidden cursor-pointer border-2 transition-all duration-300 hover:-translate-y-1 active:scale-95 ${isDark ? "border-gray-700" : "border-transparent"
-                  }`}
+                className="h-10 w-10 rounded-full overflow-hidden cursor-pointer border-2 transition-all duration-300 hover:-translate-y-1 active:scale-95 border-(--border-transparent-subtle)"
               />
 
               <img
                 src="https://images.icon-icons.com/3685/PNG/512/github_logo_icon_229278.png"
                 alt="github"
-                className={`h-10 w-10 rounded-full object-cover cursor-pointer border-2 transition-all duration-300 hover:-translate-y-1 active:scale-95 ${isDark ? "border-gray-700" : "border-transparent"
-                  }`}
+                className="h-10 w-10 rounded-full object-cover cursor-pointer border-2 transition-all duration-300 hover:-translate-y-1 active:scale-95 border-(--border-transparent-subtle)"
               />
 
             </ul>
@@ -82,9 +76,9 @@ function Footer({ setActiveTab, scrollRef }) {
             <h3 className={` font-semibold tracking-widest text-gray-400 uppercase`}>
               Quick Links
             </h3>
-            <ul className={`flex w-fit font-medium transition-all duration-200 flex-col space-y-2 ${isDark ? "text-gray-300" : "text-black"}`}>
+            <ul className="flex w-fit font-medium transition-all duration-200 flex-col space-y-2 text-(--text-link-black)">
               <li
-                className={`hover:text-orange-500 cursor-pointer w-fit relative after:absolute after:left-0 after:bottom-0 after:h-px after:w-full after:bg-[#FF6F61] after:scale-x-0 after:origin-left after:transition-transform will-change-transform after:duration-300 hover:after:scale-x-100`}
+                className={`hover:text-orange-500 cursor-pointer w-fit relative after:absolute after:left-0 after:bottom-0 after:h-px after:w-full after:bg-(--accent-primary) after:scale-x-0 after:origin-left after:transition-transform will-change-transform after:duration-300 hover:after:scale-x-100`}
                 onClick={() => {
                   setActiveTab('HOME');
                   navigate('/home')
@@ -95,7 +89,7 @@ function Footer({ setActiveTab, scrollRef }) {
               >
                 Home
               </li>
-              <li className={`hover:text-orange-500 cursor-pointer w-fit relative after:absolute after:left-0 after:bottom-0 after:h-px after:w-full after:bg-[#FF6F61] after:scale-x-0 after:origin-left after:transition-transform will-change-transform after:duration-300 hover:after:scale-x-100`} onClick={() => {
+              <li className={`hover:text-orange-500 cursor-pointer w-fit relative after:absolute after:left-0 after:bottom-0 after:h-px after:w-full after:bg-(--accent-primary) after:scale-x-0 after:origin-left after:transition-transform will-change-transform after:duration-300 hover:after:scale-x-100`} onClick={() => {
                 navigate('/about');
                 if (location.pathname === "/about") {
                   scrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
@@ -104,7 +98,7 @@ function Footer({ setActiveTab, scrollRef }) {
                 About
               </li>
               <li
-                className={`hover:text-orange-500 cursor-pointer w-fit relative after:absolute after:left-0 after:bottom-0 after:h-px after:w-full after:bg-[#FF6F61] after:scale-x-0 after:origin-left after:transition-transform will-change-transform after:duration-300 hover:after:scale-x-100`}
+                className={`hover:text-orange-500 cursor-pointer w-fit relative after:absolute after:left-0 after:bottom-0 after:h-px after:w-full after:bg-(--accent-primary) after:scale-x-0 after:origin-left after:transition-transform will-change-transform after:duration-300 hover:after:scale-x-100`}
                 onClick={() => {
                   setActiveTab('');
                   navigate('/carts');
@@ -116,7 +110,7 @@ function Footer({ setActiveTab, scrollRef }) {
                 Cart
               </li>
               <li
-                className={`hover:text-orange-500 cursor-pointer w-fit relative after:absolute after:left-0 after:bottom-0 after:h-px after:w-full after:bg-[#FF6F61] after:scale-x-0 after:origin-left after:transition-transform will-change-transform after:duration-300 hover:after:scale-x-100`}
+                className={`hover:text-orange-500 cursor-pointer w-fit relative after:absolute after:left-0 after:bottom-0 after:h-px after:w-full after:bg-(--accent-primary) after:scale-x-0 after:origin-left after:transition-transform will-change-transform after:duration-300 hover:after:scale-x-100`}
                 onClick={() => {
                   navigate('/whitelist');
                   if (location.pathname === "/whitelist") {
@@ -133,7 +127,7 @@ function Footer({ setActiveTab, scrollRef }) {
             <h3 className={` font-semibold tracking-widest text-gray-400 uppercase`}>
               Contact Us
             </h3>
-            <ul className={`flex w-fit text-base transition-all duration-200 flex-col space-y-2 ${isDark ? "text-gray-300" : "text-gray-700"}`}>
+            <ul className="flex w-fit text-base transition-all duration-200 flex-col space-y-2 text-(--text-body-light)">
               <p className="space-y-2 text-[16px] break-all whitespace-normal">
                 <span className="font-bold">
                   Email:{" "}
@@ -161,7 +155,7 @@ function Footer({ setActiveTab, scrollRef }) {
               Download Our App
             </p>
 
-            <p className={`mt-4 text-sm ${isDark ? "text-gray-400" : "text-gray-600"}`}>
+            <p className="mt-4 text-sm text-(--text-secondary-muted)">
               Shop faster and get exclusive offers on our mobile app.
             </p>
 
@@ -172,7 +166,7 @@ function Footer({ setActiveTab, scrollRef }) {
                 <img
                   src="/assets/playstore.png"
                   alt="Download on Play Store"
-                  className={`h-12 object-contain bg-black rounded-lg  transition-all duration-300 ${isDark ? "border-2 border-gray-700 hover:border-gray-400" : "border-2 border-transparent hover:shadow-lg hover:shadow-gray-400"}`}
+                  className="h-12 object-contain bg-black rounded-lg transition-all duration-300 border-2 border-(--border-transparent-subtle) hover:border-(--border-store-hover) hover:[box-shadow:var(--shadow-store-hover)]"
                 />
               </button>
 
@@ -182,7 +176,7 @@ function Footer({ setActiveTab, scrollRef }) {
                 <img
                   src="/assets/appstore.png"
                   alt="Download on App Store"
-                  className={`h-12 object-contain bg-black rounded-lg  transition-all duration-300 ${isDark ? "border-2 border-gray-700 hover:border-gray-400" : "border-2 border-transparent hover:shadow-lg hover:shadow-gray-400"}`}
+                  className="h-12 object-contain bg-black rounded-lg transition-all duration-300 border-2 border-(--border-transparent-subtle) hover:border-(--border-store-hover) hover:[box-shadow:var(--shadow-store-hover)]"
                 />
               </button>
             </div>
@@ -190,13 +184,11 @@ function Footer({ setActiveTab, scrollRef }) {
 
         </div>
         <hr
-          className={`mt-16 mb-10 ${isDark ? "border-gray-700" : "border-gray-200"
-            }`}
+          className="mt-16 mb-10 border-(--border-primary)"
         />
 
         <p
-          className={`font-semibold text-sm px-4 sm:text-lg text-center ${isDark ? "text-gray-400" : "text-gray-600"
-            }`}
+          className="font-semibold text-sm px-4 sm:text-lg text-center text-(--text-secondary-muted)"
         >
           © {new Date().getFullYear()} Avenza. Made with ❤️ and ☕ in India.
         </p>

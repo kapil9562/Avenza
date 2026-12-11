@@ -1,12 +1,11 @@
 import { useState } from "react";
 import { RxCross2 } from "react-icons/rx";
 import { FiLogOut } from "react-icons/fi";
-import { ModalContext, useAuth, useTheme } from "./context";
+import { ModalContext, useAuth } from "./context";
 
 export const ModalProvider = ({ children }) => {
     const [openModal, setOpenModal] = useState(false);
 
-    const { isDark } = useTheme();
     const { logout } = useAuth();
 
     return (
@@ -18,25 +17,18 @@ export const ModalProvider = ({ children }) => {
                     {/* Overlay */}
                     <div
                         onClick={() => setOpenModal(false)}
-                        className={`fixed inset-0 z-50 backdrop-blur-[1px] transition-all duration-300 ${isDark ? "bg-black/70" : "bg-black/50"
-                            }`}
+                        className="fixed inset-0 z-50 backdrop-blur-[1px] transition-all duration-300 bg-(--bg-overlay)"
                     />
 
                     {/* Modal */}
                     <div className="fixed inset-0 z-100 flex items-center justify-center p-4 duration-300 zoom-modal">
                         <div
-                            className={`relative w-full max-w-md rounded-2xl border shadow-2xl overflow-hidden ${isDark
-                                    ? "bg-[#0F172A] border-gray-800"
-                                    : "bg-white border-gray-200"
-                                }`}
+                            className="relative w-full max-w-md rounded-2xl border shadow-2xl overflow-hidden bg-(--bg-card) border-(--border-subtle)"
                         >
                             {/* Close */}
                             <button
                                 onClick={() => setOpenModal(false)}
-                                className={`absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center transition ${isDark
-                                        ? "hover:bg-gray-800 text-gray-400"
-                                        : "hover:bg-gray-100 text-gray-500"
-                                    }`}
+                                className="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center transition hover:bg-(--bg-hover) text-(--text-muted)"
                             >
                                 <RxCross2 size={20} />
                             </button>
@@ -44,10 +36,7 @@ export const ModalProvider = ({ children }) => {
                             <div className="p-8 flex flex-col items-center">
                                 {/* Icon */}
                                 <div
-                                    className={`p-6 rounded-full flex items-center justify-center mb-6 ${isDark
-                                            ? "bg-pink-500/10 border border-pink-500/20"
-                                            : "bg-pink-100"
-                                        }`}
+                                    className="p-6 rounded-full flex items-center justify-center mb-6 bg-(--badge-modal-bg) border border-(--badge-pink-border)"
                                 >
                                     <FiLogOut
                                         size={38}
@@ -57,8 +46,7 @@ export const ModalProvider = ({ children }) => {
 
                                 {/* Heading */}
                                 <h2
-                                    className={`text-3xl font-semibold text-center ${isDark ? "text-white" : "text-gray-800"
-                                        }`}
+                                    className="text-3xl font-semibold text-center text-(--text-heading-alt)"
                                 >
                                     Log out of{" "}
                                     <span className="bg-linear-to-r from-rose-400 via-pink-400 to-purple-400 bg-clip-text text-transparent">
@@ -69,8 +57,7 @@ export const ModalProvider = ({ children }) => {
 
                                 {/* Description */}
                                 <p
-                                    className={`mt-4 text-center text-sm max-w-xs leading-relaxed ${isDark ? "text-gray-400" : "text-gray-500"
-                                        }`}
+                                    className="mt-4 text-center text-sm max-w-xs leading-relaxed text-(--text-muted)"
                                 >
                                     You will be signed out of your account and
                                     need to log in again to continue.
@@ -79,18 +66,15 @@ export const ModalProvider = ({ children }) => {
                                 {/* Divider */}
                                 <div className="flex items-center w-full mb-2 mt-4">
                                     <div
-                                        className={`flex-1 h-px ${isDark ? "bg-gray-800" : "bg-gray-200"
-                                            }`}
+                                        className="flex-1 h-px bg-(--bg-divider)"
                                     />
                                     <span
-                                        className={`px-4 text-sm ${isDark ? "text-gray-500" : "text-gray-500"
-                                            }`}
+                                        className="px-4 text-sm text-gray-500"
                                     >
                                         Are you sure?
                                     </span>
                                     <div
-                                        className={`flex-1 h-px ${isDark ? "bg-gray-800" : "bg-gray-200"
-                                            }`}
+                                        className="flex-1 h-px bg-(--bg-divider)"
                                     />
                                 </div>
 
@@ -98,10 +82,7 @@ export const ModalProvider = ({ children }) => {
                                 <div className="grid grid-cols-2 gap-4 w-full">
                                     <button
                                         onClick={() => setOpenModal(false)}
-                                        className={`h-12 rounded-xl font-semibold border transition-all duration-200 active:scale-95 ${isDark
-                                                ? "border-gray-700 hover:bg-gray-800 text-gray-200"
-                                                : "border-gray-300 hover:bg-gray-100 text-gray-700"
-                                            }`}
+                                        className="h-12 rounded-xl font-semibold border transition-all duration-200 active:scale-95 border-(--border-strong) hover:bg-(--bg-hover) text-(--text-body)"
                                     >
                                         Cancel
                                     </button>
@@ -111,7 +92,7 @@ export const ModalProvider = ({ children }) => {
                                             logout();
                                             setOpenModal(false);
                                         }}
-                                        className="h-12 rounded-xl font-semibold text-white hover:bg-[#fc8479] bg-[#FF6F61] border-[#ff3e2d] transition-all border duration-300 active:scale-95"
+                                        className="h-12 rounded-xl font-semibold text-white hover:bg-(--accent-primary-hover) bg-(--accent-primary) border-(--accent-primary-border) transition-all border duration-300 active:scale-95"
                                     >
                                         Log out
                                     </button>

@@ -179,7 +179,7 @@ function ProductDetails() {
     ]
 
     return (
-        <div className={`flex flex-col gap-2 sm:px-5 lg:px-10 px-2 py-2 md:py-5 lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] w-full relative ${isDark ? "bg-[#0F172A]" : "bg-[#FFFFFF]"}`}>
+        <div className="flex flex-col gap-2 sm:px-5 lg:px-10 px-2 py-2 md:py-5 lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] w-full relative bg-(--bg-surface)">
 
             {loading ?
                 (
@@ -189,10 +189,10 @@ function ProductDetails() {
                     !product ? (
                         <div className="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col h-fit w-fit justify-center items-center gap-4 px-4 text-center">
                             <img src='/noResult.webp' alt="not found" className="h-40 object-contain" />
-                            <span className={`${isDark ? "text-gray-300" : "text-gray-700"} text-lg`}>
+                            <span className="text-(--text-body-light) text-lg">
                                 We couldn't find what you were looking for. Let's start over.
                             </span>
-                            <button className="min-w-35 px-4 py-3 border-[#FF6F61] border-2 text-[#FF6F61] rounded-sm cursor-pointer active:scale-95 transition-transform duration-300 font-semibold"
+                            <button className="min-w-35 px-4 py-3 border-(--accent-primary) border-2 text-(--accent-primary) rounded-sm cursor-pointer active:scale-95 transition-transform duration-300 font-semibold"
                                 onClick={() => {
                                     setActiveTab('HOME');
                                     navigate('/home');
@@ -201,10 +201,10 @@ function ProductDetails() {
                     ) : error ? (
                         <div className="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 flex flex-col h-fit w-fit justify-center items-center gap-4 px-4 text-center">
                             <img src='/noResult.webp' alt="not found" className="h-40 object-contain" />
-                            <span className={`${isDark ? "text-gray-300" : "text-gray-700"} text-lg`}>
+                            <span className="text-(--text-body-light) text-lg">
                                 {error}
                             </span>
-                            <button className="min-w-35 px-4 py-3 border-[#FF6F61] border-2 text-[#FF6F61] rounded-sm cursor-pointer active:scale-95 transition-transform duration-300 font-semibold"
+                            <button className="min-w-35 px-4 py-3 border-(--accent-primary) border-2 text-(--accent-primary) rounded-sm cursor-pointer active:scale-95 transition-transform duration-300 font-semibold"
                                 onClick={() => {
                                     setActiveTab('HOME');
                                     navigate('/home');
@@ -217,7 +217,7 @@ function ProductDetails() {
                                 <div className="flex gap-3 sm:gap-5 md:gap-3 justify-start items-start flex-col sm:flex-row md:flex-col">
 
                                     {/* Main Image */}
-                                    <div className={`relative w-full md:w-80 lg:w-120 xl:w-150 h-70 lg:h-120 md:h-80 sm:h-100 flex items-center justify-center rounded-2xl ${isDark && "shadow-lg shadow-[#0F172A] border border-gray-800"}`} style={{
+                                    <div className="relative w-full md:w-80 lg:w-120 xl:w-150 h-70 lg:h-120 md:h-80 sm:h-100 flex items-center justify-center rounded-2xl [box-shadow:var(--shadow-product-img)] border border-(--border-transparent-dark)" style={{
                                         backgroundImage: `url(${getbg})`,
                                         backgroundSize: "cover",
                                         backgroundPosition: "center",
@@ -253,9 +253,10 @@ function ProductDetails() {
                                                         setCurrentImg(img);
                                                     }
                                                 }}
-                                                className={`border-2 rounded-xl overflow-hidden border-gray-200 cursor-pointer ${currentImg === img
-                                                    && "border-pink-500"
-                                                    } ${isDark && "shadow-lg shadow-[#0F172A] border border-gray-800"}`}
+                                                className={`border-2 rounded-xl overflow-hidden cursor-pointer ${currentImg === img
+                                                    ? "border-pink-500"
+                                                    : "border-(--border-subtle)"
+                                                    } [box-shadow:var(--shadow-product-img)]`}
                                             >
                                                 <img
                                                     src={img}
@@ -270,29 +271,29 @@ function ProductDetails() {
                                 {/* DETAILS */}
                                 <div className="flex flex-col gap-4">
                                     <div className="md:px-2">
-                                        <h1 className={`${!isDark ? "text-[#454545]" : "text-[#F564A9]"} font-medium md:text-3xl text-2xl`}>
+                                        <h1 className="text-(--text-product-title) font-medium md:text-3xl text-2xl">
                                             {product.title}
                                         </h1>
 
-                                        <p className={`${!isDark ? "text-[#787878]" : "text-gray-300"} mt-2 text-sm sm:text-[16px]`}>
+                                        <p className="text-(--text-neutral-light) mt-2 text-sm sm:text-[16px]">
                                             {product.description}
                                         </p>
 
                                         <div className="flex flex-row md:gap-4 gap-2 justify-center items-center w-fit md:mt-4 mt-2">
-                                            <p className="text-3xl font-semibold text-[#FF6F61]">
+                                            <p className="text-3xl font-semibold text-(--accent-primary)">
                                                 ₹{formatINR(price)}
                                             </p>
 
-                                            <p className={`text-xl font-semibold relative ${!isDark ? "text-gray-400" : "text-gray-200"}`}>
+                                            <p className="text-xl font-semibold relative text-(--text-strike)">
                                                 ₹
                                                 {(formatINR(Math.round(
                                                     (product.price * 100) /
                                                     (100 - product.discountPercentage)
                                                 )))}
-                                                <span className={`absolute w-full h-px left-0 top-1/2 ${!isDark ? "bg-gray-400" : "bg-gray-200"}`} />
+                                                <span className="absolute w-full h-px left-0 top-1/2 bg-(--bg-strikethrough)" />
                                             </p>
 
-                                            <p className={`${!isDark ? "text-green-600" : "text-green-400"} text-xl font-semibold`}>
+                                            <p className="text-(--text-discount) text-xl font-semibold">
                                                 -{product.discountPercentage.toFixed(0)}% off
                                             </p>
                                         </div>
@@ -309,45 +310,45 @@ function ProductDetails() {
 
                                                 <button
                                                     onClick={() => { handleBuyNow() }}
-                                                    className="min-w-35 px-6 py-2 bg-[#FF6F61] text-[#FFFFFF] rounded-xl cursor-pointer active:scale-95 transition-transform duration-300"
+                                                    className="min-w-35 px-6 py-2 bg-(--accent-primary) text-white rounded-xl cursor-pointer active:scale-95 transition-transform duration-300"
                                                 >
                                                     Buy Now
                                                 </button>
                                             </div>
                                         ) : (
-                                            <div className={`w-fit mt-6 px-3 py-2 rounded-4xl border text-rose-600 font-semibold ${isDark ? "border-rose-600 bg-rose-600/10" : "border-rose-600 bg-rose-50"}`}>
+                                            <div className="w-fit mt-6 px-3 py-2 rounded-4xl border text-rose-600 font-semibold border-(--badge-unavail-border) bg-(--badge-unavail-bg)">
                                                 <span>Currently Unavailable</span>
                                             </div>
                                         )}
                                     </div>
 
                                     <div className="md:px-2 mt-2">
-                                        <StatsSection isDark={isDark} />
+                                        <StatsSection />
                                     </div>
 
                                     <div className="md:px-2">
-                                        <div className={`flex flex-row items-center gap-2 rounded-xl px-4 border py-3 ${isDark ? "border-gray-700" : "border-gray-200"}`}>
+                                        <div className="flex flex-row items-center gap-2 rounded-xl px-4 border py-3 border-(--border-primary)">
                                             <div className="p-2 rounded-lg bg-pink-600/10 text-pink-500 h-fit w-fit text-lg">
                                                 <LuRefreshCw />
                                             </div>
                                             <div className="flex flex-col gap-1">
                                                 <div className="flex flex-row gap-8 items-center">
-                                                    <h3 className={`font-semibold ${!isDark ? "text-gray-800" : "text-gray-200"}`}>
+                                                    <h3 className="font-semibold text-(--text-heading-dark)">
                                                         Return Policy
                                                     </h3>
-                                                    <p className={`bg-pink-600/10 w-fit h-fit py-1 px-4 rounded-4xl text-pink-600 font-medium flex items-center justify-center text-xs ${isDark ? "border border-pink-700" : ""}`}>
+                                                    <p className="bg-pink-600/10 w-fit h-fit py-1 px-4 rounded-4xl text-pink-600 font-medium flex items-center justify-center text-xs border border-(--badge-return-border)">
                                                         {product.returnPolicy}
                                                     </p>
                                                 </div>
 
-                                                <p className={`${isDark ? "text-gray-400" : "text-[#787878]"} text-sm font-medium`}>Easy returns & refunds on eligible items.</p>
+                                                <p className="text-(--text-neutral) text-sm font-medium">Easy returns & refunds on eligible items.</p>
                                             </div>
                                         </div>
                                     </div>
 
                                     <div className="md:px-2">
-                                        <div className={`${isDark ? "border-gray-700" : "border-gray-200"} border rounded-xl px-4 py-3`}>
-                                            <h1 className={`text-lg mb-2 font-semibold ${!isDark ? "text-gray-800" : "text-gray-200"}`}>
+                                        <div className="border-(--border-primary) border rounded-xl px-4 py-3">
+                                            <h1 className="text-lg mb-2 font-semibold text-(--text-heading-dark)">
                                                 Product Highlights
                                             </h1>
 
@@ -358,10 +359,10 @@ function ProductDetails() {
                                                             {item?.icon}
                                                         </div>
                                                         <div>
-                                                            <h1 className={`${isDark ? "text-gray-200" : "text-gray-800"}  text-sm font-semibold`}>
+                                                            <h1 className="text-(--text-heading-dark) text-sm font-semibold">
                                                                 {item?.title}
                                                             </h1>
-                                                            <span className={`${isDark ? "text-gray-400" : "text-[#787878]"} text-sm font-medium`}>{item?.value}</span>
+                                                            <span className="text-(--text-neutral) text-sm font-medium">{item?.value}</span>
                                                         </div>
                                                     </div>
                                                 ))}
@@ -371,16 +372,16 @@ function ProductDetails() {
                                 </div>
                             </div>
                             <div className="w-full px-2 md:p-4 h-1">
-                                <div className={`w-full h-px ${!isDark ? "bg-gray-200" : "bg-gray-700"}`}></div>
+                                <div className="w-full h-px bg-(--bg-divider-muted)"></div>
                             </div>
                             <div className="pb-4 flex flex-col gap-4 md:px-6 px-2 w-full">
-                                <h1 className={`text-lg mb-2 font-semibold ${!isDark ? "text-gray-800" : "text-gray-200"}`}>
+                                <h1 className="text-lg mb-2 font-semibold text-(--text-heading-dark)">
                                     Customer Reviews
                                 </h1>
                                 {product?.reviews?.length > 0 ?
                                     <div className="grid lg:grid-cols-3 gap-5">
                                         {product?.reviews?.map((review, idx) => (
-                                            <div key={idx} className={idx !== product.reviews.length - 1 ? `${isDark ? "border-gray-600" : "border-gray-200"}  lg:border-r flex flex-row lg:pr-4 pb-4 lg:pb-0 border-b-2 lg:border-b-0` : "border-none flex flex-row lg:pr-4 pb-4 lg:pb-0"}>
+                                            <div key={idx} className={idx !== product.reviews.length - 1 ? "border-(--border-review) lg:border-r flex flex-row lg:pr-4 pb-4 lg:pb-0 border-b-2 lg:border-b-0" : "border-none flex flex-row lg:pr-4 pb-4 lg:pb-0"}>
                                                 <div className="flex gap-4">
                                                     <img
                                                         src={`${isDark ? '/assets/user.png' : '/assets/userLight.png'}`}
@@ -388,31 +389,31 @@ function ProductDetails() {
                                                         className="w-10 h-10 rounded-full"
                                                     />
                                                     <div className="flex flex-col gap-2">
-                                                        <div className={`${isDark ? "text-[#FFFFFF]" : "text-gray-800"} font-semibold flex flex-row items-center gap-2`}>
+                                                        <div className="text-(--text-heading-alt) font-semibold flex flex-row items-center gap-2">
                                                             <span>{review.reviewerName}</span>
                                                             <span>
                                                                 {renderStars(review.rating)}
                                                             </span>
-                                                            <div className={`h-fit w-fit justify-center items-center ${user ? review.reviewerEmail === user?.email ? "flex" : "hidden" : "hidden"} ${isDark ? "text-gray-200" : "text-gray-800"} relative`}>
+                                                            <div className={`h-fit w-fit justify-center items-center ${user ? review.reviewerEmail === user?.email ? "flex" : "hidden" : "hidden"} text-(--text-heading-dark) relative`}>
                                                                 <button onClick={() =>
                                                                     setActiveOption(activeOption === idx ? null : idx)
                                                                 } className="cursor-pointer">
                                                                     <BsThreeDotsVertical />
                                                                 </button>
-                                                                <div className={`absolute top-full left-0 border-2 rounded-lg overflow-hidden ${activeOption === idx ? "block" : "hidden"} ${isDark ? "border-gray-700 bg-[#0F172A] " : "border-gray-200 bg-white"}`}>
-                                                                    <button className={`py-1 px-2 flex flex-row gap-2 items-center text-blue-500 cursor-pointer w-full ${isDark ? "hover:bg-gray-800" : "hover:bg-gray-200"}`}>
+                                                                <div className={`absolute top-full left-0 border-2 rounded-lg overflow-hidden ${activeOption === idx ? "block" : "hidden"} border-(--border-primary) bg-(--bg-surface)`}>
+                                                                    <button className="py-1 px-2 flex flex-row gap-2 items-center text-blue-500 cursor-pointer w-full hover:bg-(--bg-hover-strong)">
                                                                         <PiPencilLineFill />
                                                                         <span>Edit</span>
                                                                     </button>
-                                                                    <div className={`w-full h-px ${!isDark ? "bg-gray-200" : "bg-gray-700"}`} />
-                                                                    <button className={`py-1 px-2 flex flex-row gap-2 items-center text-red-500 cursor-pointer w-full ${isDark ? "hover:bg-gray-800" : "hover:bg-gray-200"}`}>
+                                                                    <div className="w-full h-px bg-(--bg-divider-muted)" />
+                                                                    <button className="py-1 px-2 flex flex-row gap-2 items-center text-red-500 cursor-pointer w-full hover:bg-(--bg-hover-strong)">
                                                                         <ImBin />
                                                                         <span>Delete</span>
                                                                     </button>
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <p className={`${isDark ? "text-gray-300" : "text-gray-600"}`}>
+                                                        <p className="text-(--text-secondary)">
                                                             {review.comment}
                                                         </p>
                                                         <p className="text-[14px] text-gray-400 font-semibold">
@@ -425,7 +426,7 @@ function ProductDetails() {
                                         ))}
                                     </div>
                                     :
-                                    <div className={`grid lg:grid-cols-3 gap-5 ${isDark ? "text-gray-200" : "text-gray-800"}`}>
+                                    <div className="grid lg:grid-cols-3 gap-5 text-(--text-heading-dark)">
                                         <h1>No reviews yet. Be the first to review this product!</h1>
                                     </div>
                                 }
@@ -433,14 +434,14 @@ function ProductDetails() {
 
                             {user && !hasUserReviewed &&
                                 (<div className={`w-full p-4 h-1`}>
-                                    <div className={`w-full h-px ${!isDark ? "bg-gray-200" : "bg-gray-700"}`}></div>
+                                    <div className="w-full h-px bg-(--bg-divider-muted)"></div>
                                 </div>)
                             }
 
                             {/* Give Review  Disabled*/}
                             {ENABLE_REVIEWS && user && !hasUserReviewed &&
                                 (<div className={`w-full pb-4 flex flex-col gap-2 px-6`}>
-                                    <h2 className={`text-2xl mb-2 font-medium ${!isDark ? "text-gray-800" : "text-gray-200"}`}>
+                                    <h2 className="text-2xl mb-2 font-medium text-(--text-heading-dark)">
                                         Give a Review
                                     </h2>
 
@@ -468,7 +469,7 @@ function ProductDetails() {
                                                 value={review}
                                                 onChange={(e) => setReview(e.target.value)}
                                                 placeholder="Write your review..."
-                                                className={`w-full p-3 border-2 rounded-xl focus:outline-none shadow-md resize-none ${isDark ? "focus:shadow-purple-900/40 border-gray-700 placeholder:text-gray-400 text-gray-200" : "focus:shadow-purple-300 border-gray-200"}`}
+                                                className="w-full p-3 border-2 rounded-xl focus:outline-none shadow-md resize-none focus:shadow-(color:--shadow-review-focus) border-(--border-primary) placeholder:text-gray-400 text-(--text-review-input)"
                                                 rows="4"
                                                 maxLength={200}
                                             />
@@ -487,12 +488,12 @@ function ProductDetails() {
                             }
 
                             {/* <div className="w-full p-4 h-1">
-                                    <div className={`w-full h-px ${!isDark ? "bg-gray-200" : "bg-gray-700"}`}></div>
+                                    <div className="w-full h-px bg-(--bg-divider-muted)"></div>
                                 </div> */}
 
                             {/* Related Products */}
                             <div className="pb-4 flex flex-col w-full">
-                                <h1 className={`md:text-2xl text-lg font-semibold mb-2 sm:pl-6 px-2 ${!isDark ? "text-gray-800" : "text-gray-200"}`}>
+                                <h1 className="md:text-2xl text-lg font-semibold mb-2 sm:pl-6 px-2 text-(--text-heading-dark)">
                                     Related Products
                                 </h1>
                                 <Layout category={product?.category} pid={product?.productId} />
@@ -531,18 +532,15 @@ const statsData = [
     },
 ];
 
-const StatsSection = ({ isDark }) => {
+const StatsSection = () => {
     return (
         <div
-            className={`rounded-xl overflow-hidden grid grid-cols-2 xl:grid-cols-4 ${isDark
-                ? "border border-pink-700 bg-pink-600/10"
-                : "bg-pink-50 border border-pink-200"
-                }`}
+            className="rounded-xl overflow-hidden grid grid-cols-2 xl:grid-cols-4 border border-(--border-product-stats) bg-(--bg-product-stats)"
         >
             {statsData?.map((stat, i) => (
                 <div
                     key={i}
-                    className={`flex xl:justify-center items-center gap-3 py-3 px-2 ${isDark ? "border-r border-pink-800" : "border-r border-pink-100"} ${i < 2 ? isDark ? "border-b border-pink-800 xl:border-b-0" : "border-b border-pink-100 xl:border-b-0" : ""}`}
+                    className={`flex xl:justify-center items-center gap-3 py-3 px-2 border-r border-(--border-product-stats-divider) ${i < 2 ? "border-b border-(--border-product-stats-divider) xl:border-b-0" : ""}`}
                 >
                     <div
                         className={`flex items-center justify-center p-2 rounded-full shrink-0 bg-rose-600/10 text-rose-500`}
@@ -554,13 +552,13 @@ const StatsSection = ({ isDark }) => {
 
                     <div className="flex flex-col min-w-0">
                         <h2
-                            className={`text-sm font-semibold leading-tight ${isDark ? "text-white" : "text-gray-900"}`}
+                            className="text-sm font-semibold leading-tight text-(--text-primary-strong)"
                         >
                             {stat?.title}
                         </h2>
 
                         <span
-                            className={`xl:text-sm text-xs font-medium mt-1 ${isDark ? "text-gray-400" : "text-gray-500"}`}
+                            className="xl:text-sm text-xs font-medium mt-1 text-(--text-muted)"
                         >
                             {stat?.subtitle}
                         </span>

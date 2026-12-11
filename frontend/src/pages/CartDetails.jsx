@@ -7,7 +7,7 @@ import Lottie from "lottie-react";
 import emptyCart from "../assets/emptyCart.json"
 import { MdKeyboardArrowDown } from "react-icons/md";
 import CartSkeleton from "../components/skeletons/CartSkeleton";
-import { useCart, useTheme } from "../context/context";
+import { useCart } from "../context/context";
 import { useCallback } from "react";
 
 export default function CartDetails() {
@@ -16,7 +16,6 @@ export default function CartDetails() {
 
     const { items, subtotal, clearAll, loading } = useCart();
     const { setActiveTab } = useOutletContext();
-    const { isDark } = useTheme();
     const [showIndicator, setShowIndicator] = useState(false);
     const boxRef = useRef();
 
@@ -61,11 +60,11 @@ export default function CartDetails() {
     }, [items, checkScroll]);
 
     return (
-        <div className={`${isDark ? "bg-gray-900" : "bg-[#FFFFFF]"} lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] relative`}>
+        <div className="bg-(--bg-primary) lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] relative">
             {loading ? (
                 <CartSkeleton />
             ) : (
-                <div className={`${isDark ? "text-gray-300" : "text-gray-600"} max-w-6xl mx-auto flex flex-col md:flex-row gap-6 p-2 sm:p-4 h-full`}>
+                <div className="text-(--text-secondary) max-w-6xl mx-auto flex flex-col md:flex-row gap-6 p-2 sm:p-4 h-full">
 
                     {/* Cart Items */}
                     <div className="space-y-1 md:space-y-2 md:w-3/4 rounded-2xl h-full">
@@ -83,7 +82,7 @@ export default function CartDetails() {
                                         className="h-60 w-fit"
                                     />
                                     <div className="flex flex-col justify-center items-center">
-                                        <span className={`${isDark ? "text-gray-400" : "text-gray-500"}`}>Your cart is empty</span>
+                                        <span className="text-(--text-muted)">Your cart is empty</span>
                                         <a className="text-rose-400 underline cursor-pointer"
                                             onClick={() => {
                                                 navigate('/home');
@@ -96,7 +95,7 @@ export default function CartDetails() {
                             </div>
                         ) : (
                             <div className="relative h-full">
-                                <div className={`${isDark ? "bg-[#0F172A80] border-gray-800" : "bg-[#FFFFFF80] border-gray-200"} shadow border lg:max-h-[72dvh] md:max-h-[76dvh] max-h-[78dvh] sm:max-h-[78dvh] overflow-y-auto no-scrollbar scroll-smooth rounded-2xl h-fit`} ref={boxRef}>
+                                <div className="bg-(--bg-glass-subtle) border-(--border-subtle) shadow border lg:max-h-[72dvh] md:max-h-[76dvh] max-h-[78dvh] sm:max-h-[78dvh] overflow-y-auto no-scrollbar scroll-smooth rounded-2xl h-fit" ref={boxRef}>
                                     {items.map((item, idx) => (
                                         <div key={idx}>
                                             <CartItem
@@ -104,7 +103,7 @@ export default function CartDetails() {
                                             />
                                             {idx !== items.length - 1 &&
                                                 <div className="min-w-full px-4">
-                                                    <div className={`${isDark ? "bg-gray-800" : "bg-gray-300"} min-w-full h-px`}></div>
+                                                    <div className="bg-(--bg-divider-medium) min-w-full h-px"></div>
                                                 </div>}
                                         </div>
                                     ))}
@@ -113,7 +112,7 @@ export default function CartDetails() {
                                     className={`pointer-events-none absolute z-10 bottom-0 left-1/2 -translate-x-1/2 transition-all duration-300 ${showIndicator ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
                                         }`}
                                 >
-                                    <MdKeyboardArrowDown size={40} className={`animate-bounce ${isDark ? "text-gray-300" : "text-gray-600"} `} />
+                                    <MdKeyboardArrowDown size={40} className="animate-bounce text-(--text-secondary)" />
                                 </div>
                             </div>
                         )}
@@ -121,7 +120,7 @@ export default function CartDetails() {
 
                     {/* Order Summary */}
                     {items.length > 0 &&
-                        <div className={`${isDark ? "bg-[#0F172A80] border-gray-800" : "bg-[#FFFFFF80] border-gray-200"} border rounded-2xl shadow-sm h-fit md:w-1/2`}>
+                        <div className="bg-(--bg-glass-subtle) border-(--border-subtle) border rounded-2xl shadow-sm h-fit md:w-1/2">
                             <div className="p-6 space-y-4">
 
                                 <h2 className="text-xl font-semibold">
@@ -129,14 +128,14 @@ export default function CartDetails() {
                                 </h2>
 
                                 <div className="flex justify-between text-gray-500">
-                                    <span className={`${isDark ? "text-gray-300" : "text-gray-600"}`}>Subtotal</span>
+                                    <span className="text-(--text-secondary)">Subtotal</span>
                                     <span>
                                         ₹{formatINR(subtotal)}
                                     </span>
                                 </div>
 
                                 <div className="flex justify-between text-gray-500">
-                                    <span className={`${isDark ? "text-gray-300" : "text-gray-600"}`}>Delivery</span>
+                                    <span className="text-(--text-secondary)">Delivery</span>
                                     <span
                                         className={` ${deliveryCharge
                                             ? "text-red-600"
@@ -154,7 +153,7 @@ export default function CartDetails() {
                                     </span>
                                 </div>
 
-                                <button className="w-full h-12 py-3 rounded-xl transition border-2 hover:bg-[#fc8479] bg-[#FF6F61] border-[#ff3e2d] font-semibold text-white cursor-pointer mt-2 relative flex justify-center items-center"
+                                <button className="w-full h-12 py-3 rounded-xl transition border-2 hover:bg-(--accent-primary-hover) bg-(--accent-primary) border-(--accent-primary-border) font-semibold text-white cursor-pointer mt-2 relative flex justify-center items-center"
                                     onClick={() => navigate("/carts/checkout")}>
                                     Proceed to Checkout
                                 </button>

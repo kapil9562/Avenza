@@ -22,7 +22,7 @@ function Header({ activeTab, setActiveTab, setShow }) {
   const navigate = useNavigate();
 
   const authBtnClass =
-    "bg-[#FF6F61] border-[#ff3e2d] border-2 rounded-4xl p-2 hover:bg-[#ff3e2d] transition-transform duration-150 ease-out active:scale-95 transform-gpu cursor-pointer flex justify-center items-center";
+    "bg-(--accent-primary) border-(--accent-primary-border) border-2 rounded-4xl p-2 hover:bg-(--accent-primary-border) transition-transform duration-150 ease-out active:scale-95 transform-gpu cursor-pointer flex justify-center items-center";
 
   const [input, setInput] = useState(
     () => searchParams.get("q") || ""
@@ -156,14 +156,14 @@ function Header({ activeTab, setActiveTab, setShow }) {
   }, [categories, setCategories]);
 
   return (
-    <div className={`w-full sticky top-0 z-50 min-h-20 flex flex-col will-change-transform ${isDark ? "bg-[#0F172A] border-b-gray-800" : "bg-[#ffffff] border-b-gray-200"} sm:px-0 px-2 border-b`}>
+    <div className="w-full sticky top-0 z-50 min-h-20 flex flex-col will-change-transform bg-(--bg-surface) border-b-(--border-subtle) sm:px-0 px-2 border-b">
 
       <div className='flex flex-row justify-between w-full min-h-15 sm:min-h-20 gap-4 sm:px-5 lg:px-10'>
 
         <div className='flex flex-row justify-center items-center md:gap-3 gap-1'>
           {/* categories taggle btn */}
           <div className='lg:hidden' onClick={() => setShow(true)}>
-            <HiMiniBars3BottomLeft className={`${isDark ? "text-gray-300" : "text-gray-700"} lg:text-3xl text-2xl cursor-pointer`} />
+            <HiMiniBars3BottomLeft className="text-(--text-body-light) lg:text-3xl text-2xl cursor-pointer" />
           </div>
 
           {/* LOGO */}
@@ -186,9 +186,9 @@ function Header({ activeTab, setActiveTab, setShow }) {
             onKeyDown={handleEnter}
             type="text"
             placeholder='Search products, brands, categories…'
-            className={`z-10 w-full p-2 pl-10 rounded-4xl border-2 border-gray-300 font-medium text-gray-700 ${isDark ? "focus:border-white focus:outline-none bg-[#0F172A] placeholder:text-gray-500 text-white" : "focus:border-[#6B6F9C] focus:outline-none bg-white placeholder:text-gray-500"}`} />
-          <IoIosSearch className='absolute left-3 text-2xl text-[#8b90c7] z-20' />
-          {showDropdown && <div className={`${isDark ? "bg-[#0F172A] text-gray-300" : "bg-[#FFEDF3]"} absolute top-10 left-0 w-full rounded-xl border-2 border-gray-300 pt-4 overflow-hidden z-5`} >
+            className="z-10 w-full p-2 pl-10 rounded-4xl border-2 border-gray-300 font-medium text-(--text-search-input) focus:border-(--border-search-focus) focus:outline-none bg-(--bg-surface) placeholder:text-gray-500" />
+          <IoIosSearch className='absolute left-3 text-2xl text-(--accent-lavender) z-20' />
+          {showDropdown && <div className="bg-(--bg-dropdown) text-(--text-dropdown) absolute top-10 left-0 w-full rounded-xl border-2 border-gray-300 pt-4 overflow-hidden z-5" >
             <div className={`${showDropdown ? "block" : "hidden"} w-full overflow-auto pt-1`}>
               {suggestions?.length > 0 ? (
                 suggestions?.map((product, idx) => (
@@ -207,7 +207,7 @@ function Header({ activeTab, setActiveTab, setShow }) {
                       setSearchResults(filteredData);
                       setShowDropdown(false);
                     }}
-                    className={`${isDark ? "hover:bg-[#262e41]" : "hover:bg-[#fcdce7]"} py-2 px-2 font-semibold flex flex-row gap-2 cursor-pointer ${idx !== suggestions.length - 1 && "border-b-2 border-[#f7ddf4]"}`}
+                    className={`hover:bg-(--bg-dropdown-hover) py-2 px-2 font-semibold flex flex-row gap-2 cursor-pointer ${idx !== suggestions.length - 1 && "border-b-2 border-(--border-search-suggestion)"}`}
                   >
                     <IoIosSearch className="text-2xl text-gray-500" />
                     <p>{product.title}</p>
@@ -239,17 +239,17 @@ function Header({ activeTab, setActiveTab, setShow }) {
             {/* Toggle for destop */}
             <button
               onClick={toggleTheme}
-              className={`relative w-18 h-8 rounded-full hidden items-center transition-all duration-500 cursor-pointer ${isDark ? "bg-[#2d323a] shadow-black" : "bg-[#e9ecef] shadow-gray-400"} shadow-inner md:flex`}
+              className="relative w-18 h-8 rounded-full hidden items-center transition-all duration-500 cursor-pointer bg-(--bg-toggle-track) shadow-(color:--shadow-toggle-color) shadow-inner md:flex"
             >
               {/* Knob */}
-              <span className={`absolute w-6 h-6 z-10 rounded-full shadow-md flex items-center justify-center transition-all duration-500 ${isDark ? "translate-x-11 bg-[#15171b] shadow-black" : "translate-x-1 bg-white"}`}
+              <span className={`absolute w-6 h-6 z-10 rounded-full shadow-md flex items-center justify-center transition-all duration-500 bg-(--bg-toggle-knob) shadow-(color:--shadow-knob-color) ${isDark ? "translate-x-11" : "translate-x-1"}`}
               >
                 {isDark ? (<BsMoonStarsFill className='text-yellow-500' />) : (<img src="https://images.emojiterra.com/google/noto-emoji/unicode-16.0/color/svg/2600.svg" alt="" className='h-5 w-5' />)}
               </span>
               {isDark ? (<span className='absolute left-2 text-gray-500 font-medium text-sm'>Light</span>) : (<span className='absolute right-2 text-sm font-medium text-gray-700'>Dark</span>)}
             </button>
           </div>
-          <div className={`${isDark ? "text-gray-200" : "text-gray-700"} flex flex-col justify-center items-center text-sm md:text-lg hover:text-[#FF6F61] cursor-pointer`} onClick={() => {
+          <div className="text-(--text-body) flex flex-col justify-center items-center text-sm md:text-lg hover:text-(--accent-primary) cursor-pointer" onClick={() => {
             navigate('/whitelist');
           }}>
             <IoHeartSharp className='text-3xl text-red-600' />
@@ -257,9 +257,9 @@ function Header({ activeTab, setActiveTab, setShow }) {
           </div>
           <div onClick={() => {
             navigate('/carts');
-          }} className={`${isDark ? "text-gray-200" : "text-gray-700"} flex flex-col justify-center items-center text-sm md:text-lg hover:text-[#FF6F61] cursor-pointer`}>
+          }} className="text-(--text-body) flex flex-col justify-center items-center text-sm md:text-lg hover:text-(--accent-primary) cursor-pointer">
             <div className='relative'>
-              <PiShoppingCartFill className='text-3xl text-[#FF6F61]' />
+              <PiShoppingCartFill className='text-3xl text-(--accent-primary)' />
               {totalItems > 0 && (
                 <span className='absolute md:bottom-3 sm:bottom-2 text-white flex justify-center items-center bg-red-500 rounded-full left-1/2 bottom-4 z-100 h-6 w-6 border border-white text-sm'>{(totalItems) < 10 ? totalItems : "9+"}
                 </span>
@@ -269,7 +269,7 @@ function Header({ activeTab, setActiveTab, setShow }) {
           </div>
           {user ? (
             <div className="relative group min-h-full flex cursor-pointer" onMouseLeave={() => setIsActive(false)}>
-              <div className={`${isActive && "shadow-[inset_0_-2px_0_0_#ff1774]"} group-hover:shadow-[inset_0_-2px_0_0_#ff1774] min-h-full flex justify-center items-center p-2`} onClick={() => handleDropDown()}>
+              <div className={`${isActive && "shadow-[inset_0_-2px_0_0_var(--accent-tab-indicator)]"} group-hover:shadow-[inset_0_-2px_0_0_var(--accent-tab-indicator)] min-h-full flex justify-center items-center p-2`} onClick={() => handleDropDown()}>
                 {(user?.avatar) ? (
                   <img
                     src={normalizeGooglePhoto(user?.avatar)}
@@ -278,13 +278,13 @@ function Header({ activeTab, setActiveTab, setShow }) {
                     loading="lazy"
                     className='md:max-h-12 md:max-w-12 max-h-10 max-w-10 rounded-full object-cover' />
                 ) : (
-                  <div className={`flex flex-col justify-center items-center text-sm md:text-lg group-hover:text-pink-500 relative group cursor-pointer ${isDark ? "text-gray-300" : "text-[#373951]"}`}>
+                  <div className="flex flex-col justify-center items-center text-sm md:text-lg group-hover:text-pink-500 relative group cursor-pointer text-(--text-profile-btn)">
                     <img src={`${isDark ? '/assets/user.png' : '/assets/userLight.png'}`} alt="pfp" className='h-8 w-8 rounded-full' />
                     <span className="font-['Sour_Gummy','Poppins'] hidden sm:block">Profile</span>
                   </div>
                 )}
-                <div className={`transition-all duration-300 origin-top-right will-change-transform transform-gpu ${isActive ? "opacity-100 scale-100" : "opacity-0 scale-50 pointer-events-none"} ${isDark ? "bg-[#0F172A] shadow-[#0F172A90] shadow-md border-gray-700" : "bg-white border-gray-200 shadow-md"} absolute top-full flex flex-col justify-center text-lg font-semibold border-2 lg:group-hover:opacity-100 lg:group-hover:scale-100 scale-50 lg:pointer-events-none lg:group-hover:pointer-events-auto rounded-lg overflow-hidden z-90 right-0 min-w-fit`}>
-                  <div className={`${isDark ? "hover:bg-[#2e3d5f]" : "hover:bg-pink-100"} flex flex-row items-center whitespace-nowrap gap-2 px-4 py-2 cursor-pointer w-fit`}>
+                <div className={`transition-all duration-300 origin-top-right will-change-transform transform-gpu ${isActive ? "opacity-100 scale-100" : "opacity-0 scale-50 pointer-events-none"} bg-(--bg-surface) [box-shadow:var(--shadow-profile-menu)] border-(--border-primary) absolute top-full flex flex-col justify-center text-lg font-semibold border-2 lg:group-hover:opacity-100 lg:group-hover:scale-100 scale-50 lg:pointer-events-none lg:group-hover:pointer-events-auto rounded-lg overflow-hidden z-90 right-0 min-w-fit`}>
+                  <div className="hover:bg-(--bg-hover-brand) flex flex-row items-center whitespace-nowrap gap-2 px-4 py-2 cursor-pointer w-fit">
                     {(user?.avatar) ? (
                       <div className='flex w-fit h-fit'>
                         <img
@@ -299,13 +299,13 @@ function Header({ activeTab, setActiveTab, setShow }) {
                         <img src={`${isDark ? '/assets/user.png' : '/assets/userLight.png'}`} alt="pfp" className='min-h-8 min-w-8 rounded-full object-cover' />
                       </div>
                     )}
-                    <div className={`text-start ${isDark ? "text-gray-200" : "text-gray-700"}`}>
+                    <div className="text-start text-(--text-body)">
                       <p className=''>Hi, {(user?.name) ? user?.name.split(" ")[0] : "User"}</p>
                       <p className='text-sm font-medium'>{user?.email}</p>
                     </div>
                   </div>
-                  <div className={`${isDark ? "border-gray-700" : "border-gray-200"} w-full border-t-2`}></div>
-                  <button className={`${isDark ? "text-gray-200 hover:bg-[#2e3d5f] active:bg-[#2e3d5f]" : "hover:bg-pink-100 active:bg-pink-100 text-gray-700"} flex flex-row items-center whitespace-nowrap gap-2 px-4 py-2 cursor-pointer text-green-500`}
+                  <div className="border-(--border-primary) w-full border-t-2"></div>
+                  <button className="hover:bg-(--bg-hover-brand) active:bg-(--bg-hover-brand) flex flex-row items-center whitespace-nowrap gap-2 px-4 py-2 cursor-pointer text-green-500"
                     onClick={(e) => {
                       e.stopPropagation();
                       setIsActive(false);
@@ -314,9 +314,9 @@ function Header({ activeTab, setActiveTab, setShow }) {
                     <LiaShoppingBagSolid className='text-xl' />
                     <span>My Orders</span>
                   </button>
-                  <div className={`${isDark ? "border-gray-700" : "border-gray-200"} w-full border-t-2`}></div>
+                  <div className="border-(--border-primary) w-full border-t-2"></div>
                   <button
-                    className={`${isDark ? "hover:bg-[#2e3d5f]" : "hover:bg-pink-100"} flex flex-row items-center whitespace-nowrap gap-2 text-red-500 px-4 py-2 cursor-pointer`}
+                    className="hover:bg-(--bg-hover-brand) flex flex-row items-center whitespace-nowrap gap-2 text-red-500 px-4 py-2 cursor-pointer"
                     onClick={(e) => {
                       e.stopPropagation();
                       setIsActive(false);
@@ -354,9 +354,9 @@ function Header({ activeTab, setActiveTab, setShow }) {
           }}
           onKeyDown={handleEnter}
           placeholder='Enter your product name...'
-          className={`z-10 w-full p-2 pl-10 rounded-4xl border-2 border-gray-300 font-medium text-gray-700 ${isDark ? "focus:border-white focus:outline-none bg-[#0F172A] placeholder:text-gray-500 text-white" : "focus:border-[#6B6F9C] focus:outline-none bg-white placeholder:text-gray-500"}`} />
+          className="z-10 w-full p-2 pl-10 rounded-4xl border-2 border-gray-300 font-medium text-(--text-search-input) focus:border-(--border-search-focus) focus:outline-none bg-(--bg-surface) placeholder:text-gray-500" />
         <IoIosSearch className='absolute left-3 text-2xl text-gray-500 z-20' />
-        {showDropdown && <div className={`${isDark ? "bg-[#0F172A] text-gray-300" : "bg-[#FFEDF3]"} absolute top-5 left-0 w-full rounded-xl border-2 border-gray-300 pt-4 overflow-hidden z-5`}>
+        {showDropdown && <div className="bg-(--bg-dropdown) text-(--text-dropdown) absolute top-5 left-0 w-full rounded-xl border-2 border-gray-300 pt-4 overflow-hidden z-5">
           <div className={`${showDropdown ? "block" : "hidden"} w-full overflow-auto pt-1`}>
             {suggestions.length > 0 ? (
               suggestions.map((product, idx) => (
@@ -374,7 +374,7 @@ function Header({ activeTab, setActiveTab, setShow }) {
                     setShowDropdown(false);
                   }}
                   key={idx}
-                  className={`${isDark ? "hover:bg-[#262e41]" : "hover:bg-[#fcdce7]"} py-2 px-2 font-semibold flex flex-row gap-2 cursor-pointer ${idx !== suggestions.length - 1 && "border-b-2 border-[#f7ddf4]"}`}
+                  className={`hover:bg-(--bg-dropdown-hover) py-2 px-2 font-semibold flex flex-row gap-2 cursor-pointer ${idx !== suggestions.length - 1 && "border-b-2 border-(--border-search-suggestion)"}`}
                 >
                   <IoIosSearch className="text-2xl text-gray-500" />
                   <p>{product.title}</p>
@@ -393,10 +393,10 @@ function Header({ activeTab, setActiveTab, setShow }) {
       </div>
 
       {/* categories dropdown for large screen */}
-      <div className={`lg:flex flex-row gap-2 font-[Poppins] font-medium hidden border-t px-1 sm:px-5 lg:px-10 ${isDark ? "border-gray-800" : "border-gray-200"} justify-center`}>
+      <div className="lg:flex flex-row gap-2 font-[Poppins] font-medium hidden border-t px-1 sm:px-5 lg:px-10 border-(--border-subtle) justify-center">
 
-        <div className={`flex justify-center items-center cursor-pointer py-1 gap-4 relative after:absolute after:left-0 after:bottom-0 after:border-b-2 after:w-full after:border-[#FF6F61] after:scale-x-0 after:origin-left group after:transition-all will-change-transform after:duration-300 hover:after:scale-x-100 ${isDark ? "text-gray-200" : "text-gray-700"} ${activeTab === "HOME" ? "pointer-events-none" : "pointer-events-auto"}`} onClick={() => handleTabClick("HOME")}>
-          <span className={`${activeTab === "HOME" ? "border-[#FF6F61] bg-[#FF6F6120]" : "border-transparent"} px-2 w-full py-1 rounded-xl border group-hover:text-[#FF6F61] font-semibold ${isDark ? "text-gray-200" : "text-[#454545]"}`}>HOME</span>
+        <div className={`flex justify-center items-center cursor-pointer py-1 gap-4 relative after:absolute after:left-0 after:bottom-0 after:border-b-2 after:w-full after:border-(--accent-primary) after:scale-x-0 after:origin-left group after:transition-all will-change-transform after:duration-300 hover:after:scale-x-100 text-(--text-body) ${activeTab === "HOME" ? "pointer-events-none" : "pointer-events-auto"}`} onClick={() => handleTabClick("HOME")}>
+          <span className={`${activeTab === "HOME" ? "border-(--accent-primary) bg-(--accent-primary-tint)" : "border-transparent"} px-2 w-full py-1 rounded-xl border group-hover:text-(--accent-primary) font-semibold text-(--text-nav)`}>HOME</span>
         </div>
 
 
@@ -408,29 +408,29 @@ function Header({ activeTab, setActiveTab, setShow }) {
           <div className='flex'>
             <div className='group group/main relative flex items-center gap-1'>
               <div className='h-full flex justify-center items-center' >
-                <div className={`bg-gray-700 h-6 border-r-2 ${isDark ? "border-r-gray-800 " : "border-r-gray-200"}`}></div>
+                <div className="bg-gray-700 h-6 border-r-2 border-r-(--border-subtle)"></div>
               </div>
-              <div className={`flex justify-center items-center cursor-pointer py-1 gap-4 relative after:absolute after:left-0 after:bottom-0 after:border-b-2 after:w-full after:border-[#FF6F61] after:scale-x-0 after:origin-left group after:transition-transform will-change-transform after:duration-300 hover:after:scale-x-100 ${isDark ? "text-gray-200" : "text-gray-700"} ${activeTab === "CATEGORIES" ? "pointer-events-none" : "pointer-events-auto"}`} onClick={() => handleTabClick("HOME")}>
-                <div className={`${activeTab === "CATEGORIES" ? "text-[#FF6F61]" : "border-transparent"} flex flex-row gap-2 items-center px-2 w-full py-1 rounded-xl group-hover:text-[#FF6F61] font-semibold ${isDark ? "text-gray-200" : "text-[#454545]"}`}>
+              <div className={`flex justify-center items-center cursor-pointer py-1 gap-4 relative after:absolute after:left-0 after:bottom-0 after:border-b-2 after:w-full after:border-(--accent-primary) after:scale-x-0 after:origin-left group after:transition-transform will-change-transform after:duration-300 hover:after:scale-x-100 text-(--text-body) ${activeTab === "CATEGORIES" ? "pointer-events-none" : "pointer-events-auto"}`} onClick={() => handleTabClick("HOME")}>
+                <div className={`${activeTab === "CATEGORIES" ? "text-(--accent-primary)" : "border-transparent"} flex flex-row gap-2 items-center px-2 w-full py-1 rounded-xl group-hover:text-(--accent-primary) font-semibold text-(--text-nav)`}>
                   <span className='uppercase'>CATEGORIES</span>
-                  <IoIosArrowUp className={`group-hover:rotate-180 text-sm transition-all duration-300 ${isDark ? "text-gray-200" : "text-gray-800"}`} />
+                  <IoIosArrowUp className="group-hover:rotate-180 text-sm transition-all duration-300 text-(--text-heading-dark)" />
                 </div>
               </div>
               <div className={`fixed group/sub left-0 right-0 flex justify-center top-full w-full pointer-events-none`}>
-                <div className={`${isDark ? "bg-[#0F172A] border-gray-700 shadow-[0_5px_8px_hsla(0,0%,0%,0.4)]" : "bg-white border-gray-200 shadow-[0_4px_6px_hsla(0,0%,0%,0.2)]"} flex flex-row border-2 p-6 rounded-lg gap-6 translate-y-10 opacity-0 invisible group-hover/main:opacity-100 group-hover/main:visible group-hover/main:translate-y-0 transition-all duration-300 pointer-events-auto`}>
+                <div className="bg-(--bg-surface) border-(--border-primary) [box-shadow:var(--shadow-dropdown)] flex flex-row border-2 p-6 rounded-lg gap-6 translate-y-10 opacity-0 invisible group-hover/main:opacity-100 group-hover/main:visible group-hover/main:translate-y-0 transition-all duration-300 pointer-events-auto">
                   {categories?.filter((item) =>
                     ["beauty", "electronics", "men", "women", "fashion"]
                       .includes(item.parentCategory.toLowerCase())
                   ).map((cat, i) => (
                     <div className='flex flex-col justify-between gap-4' key={i}>
                       <div>
-                        <div className={`${isDark ? "border-gray-700" : "border-gray-200"} border-b`}>
-                          <h1 className={`${isDark ? "text-gray-100" : "text-[#454545]"} pb-2 font-semibold`}>{cat?.parentCategory}</h1>
+                        <div className="border-(--border-primary) border-b">
+                          <h1 className="text-(--text-brand-dark) pb-2 font-semibold">{cat?.parentCategory}</h1>
                         </div>
                         {cat?.categories?.length > 0 && (
                           <div className={`flex flex-col mt-1`}>
                             {cat.categories?.map((subCat, index) => (
-                              <span key={index} className={`py-1 ${activeTab === subCat?.name ? "text-[#FF6F61]" : isDark ? "text-gray-400" : "text-[#787878]"} font-normal cursor-pointer hover:text-[#FF6F61] whitespace-nowrap`}
+                              <span key={index} className={`py-1 ${activeTab === subCat?.name ? "text-(--accent-primary)" : "text-(--text-neutral)"} font-normal cursor-pointer hover:text-(--accent-primary) whitespace-nowrap`}
                                 onClick={() => { handleTabClick(subCat?.name, cat?.parentCategory) }}
                               >
                                 {subCat?.name}
@@ -455,22 +455,22 @@ function Header({ activeTab, setActiveTab, setShow }) {
                 return (
                   <div className='group flex flex-row gap-1 relative' key={idx}>
                     <div className='h-full flex justify-center items-center' >
-                      <div className={`bg-gray-700 h-6 border-r-2 ${isDark ? "border-r-gray-800 " : "border-r-gray-200"}`}></div>
+                      <div className="bg-gray-700 h-6 border-r-2 border-r-(--border-subtle)"></div>
                     </div>
                     <div className="flex flex-row gap-2 rounded-xl" >
-                      <div className='flex flex-row gap-4 h-full relative after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-full after:bg-[#FF6F61] after:scale-x-0 after:origin-left after:transition-transform after:duration-300 group-hover:after:scale-x-100 py-2 px-2 will-change-transform'>
-                        <div className={`cursor-pointer flex justify-center items-center whitespace-nowrap group-hover:text-[#FF6F61] gap-1 ${isParentActive ? "text-[#FF6F61]" : isDark ? "text-gray-200" : "text-[#454545]"}`}
+                      <div className='flex flex-row gap-4 h-full relative after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-full after:bg-(--accent-primary) after:scale-x-0 after:origin-left after:transition-transform after:duration-300 group-hover:after:scale-x-100 py-2 px-2 will-change-transform'>
+                        <div className={`cursor-pointer flex justify-center items-center whitespace-nowrap group-hover:text-(--accent-primary) gap-1 ${isParentActive ? "text-(--accent-primary)" : "text-(--text-nav)"}`}
                         >
                           <span className='uppercase font-semibold'>{item.parentCategory}</span>
-                          <IoIosArrowUp className={`group-hover:rotate-180 text-sm transition-all duration-300 ${isDark ? "text-gray-200" : "text-gray-800"}`} />
+                          <IoIosArrowUp className="group-hover:rotate-180 text-sm transition-all duration-300 text-(--text-heading-dark)" />
                         </div>
                       </div>
                     </div>
                     {item?.categories?.length > 0 &&
-                      (<div className={`${isDark ? "border-gray-800 bg-[#0F172A] shadow-[0_5px_8px_hsla(0,0%,0%,0.4)]" : "bg-white border-gray-200 shadow-[0_3px_5px_hsla(0,0%,0%,0.2)]"} border-2 absolute w-fit top-full left-0 flex flex-col opacity-0 transition-all duration-300 group-hover:opacity-100 invisible translate-y-10 group-hover:translate-y-0 group-hover:visible py-2 rounded-lg`} ref={categoryRef}>
+                      (<div className="border-(--border-subtle) bg-(--bg-surface) [box-shadow:var(--shadow-dropdown-sm)] border-2 absolute w-fit top-full left-0 flex flex-col opacity-0 transition-all duration-300 group-hover:opacity-100 invisible translate-y-10 group-hover:translate-y-0 group-hover:visible py-2 rounded-lg" ref={categoryRef}>
                         <div className={`w-full px-2`}>
                           {item?.categories?.map((sub, i) => (
-                            <div key={i} className={`cursor-pointer hover:text-[#FF6F61] px-2 whitespace-nowrap capitalize font-normal py-1  $ ${activeTab === sub?.name ? "text-[#FF6F61]" : isDark ? "text-gray-200" : "text-[#787878]"}`}
+                            <div key={i} className={`cursor-pointer hover:text-(--accent-primary) px-2 whitespace-nowrap capitalize font-normal py-1 ${activeTab === sub?.name ? "text-(--accent-primary)" : "text-(--text-neutral-bright)"}`}
                               onClick={() => { handleTabClick(sub?.name, item?.parentCategory) }}>
                               {sub?.name}
                             </div>
