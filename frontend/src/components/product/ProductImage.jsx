@@ -1,10 +1,10 @@
 import { useTheme } from "../../context/context";
 
-const bgImages = ['/assets/1.png', '/assets/2.png', '/assets/3.png', '/assets/4.png'];
-const darkBgImages = ['/assets/d1.png', '/assets/d2.png', '/assets/d3.png', '/assets/d4.png'];
+const bgImages = ['/assets/productBg/1.webp', '/assets/productBg/2.webp', '/assets/productBg/3.webp', '/assets/productBg/4.webp'];
+const darkBgImages = ['/assets/productBg/d1.webp', '/assets/productBg/d2.webp', '/assets/productBg/d3.webp', '/assets/productBg/d4.webp'];
 
 export default function ProductImage({ src, alt, className, idx }) {
-  const {isDark} = useTheme();
+  const { isDark } = useTheme();
 
   const bg = !isDark
     ? bgImages[idx % bgImages.length]

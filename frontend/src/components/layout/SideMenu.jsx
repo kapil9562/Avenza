@@ -106,8 +106,8 @@ function SideMenu({ setShow, show, setActiveTab, activeTab }) {
 
             <div
                 className={`fixed inset-0 z-99 transition-opacity duration-700 cursor-pointer ease-in-out ${show
-                        ? "opacity-100 pointer-events-auto bg-(--bg-overlay-light)"
-                        : "opacity-0 pointer-events-none bg-transparent"
+                    ? "opacity-100 pointer-events-auto bg-(--bg-overlay-light)"
+                    : "opacity-0 pointer-events-none bg-transparent"
                     }`}
             />
 
@@ -115,7 +115,7 @@ function SideMenu({ setShow, show, setActiveTab, activeTab }) {
                 <div className="flex flex-row pt-3 pl-1 items-center gap-3 sticky top-0 z-50 pb-2 border-b-2 justify-between px-4 border-(--border-subtle) sideMenuBg">
                     {/* LOGO */}
                     <div className='cursor-pointer flex justify-center items-center' onClick={() => handleTabClick("HOME")}>
-                        <img src='/assets/logo.png' alt="logo" className='sm:w-35 w-30 object-cover' />
+                        <img src='/assets/logo.webp' alt="logo" className='sm:w-35 w-30 object-cover' />
                     </div>
                     {/* categories taggle btn */}
                     <div onClick={() => setShow(!show)}>
@@ -148,17 +148,20 @@ function SideMenu({ setShow, show, setActiveTab, activeTab }) {
                                         </div>
                                         {<div className={`grid transition-all duration-500 ease-in-out ${currentIdx === idx ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                                             }`}>
-                                            <div className='min-h-0 overflow-hidden'>
+                                            <ul className="min-h-0 overflow-hidden list-disc pl-20">
                                                 {item.categories.map((sub, i) => (
-                                                    <div className='font-semibold text-gray-700 w-full pl-20 hover:text-orange-500' key={i}>
-                                                        <li className={`${activeTab === sub?.name ? "text-orange-500" : "text-(--text-body-light)"} hover:text-orange-500 w-fit cursor-pointer`}
-                                                            onClick={() => handleTabClick(sub?.name, item.parentCategory)}
-                                                        >
-                                                            {sub?.name}
-                                                        </li>
-                                                    </div>
+                                                    <li
+                                                        key={i}
+                                                        className={`font-semibold cursor-pointer hover:text-orange-500 ${activeTab === sub?.name
+                                                                ? "text-orange-500"
+                                                                : "text-(--text-body-light)"
+                                                            }`}
+                                                        onClick={() => handleTabClick(sub?.name, item.parentCategory)}
+                                                    >
+                                                        {sub?.name}
+                                                    </li>
                                                 ))}
-                                            </div>
+                                            </ul>
                                         </div>}
                                     </div>
                                 );

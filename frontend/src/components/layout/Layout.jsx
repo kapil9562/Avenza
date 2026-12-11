@@ -56,20 +56,17 @@ const Layout = React.memo(function Layout({ category, pid }) {
     const products = cache[cacheKey]?.products;
     const navigate = useNavigate();
     const toast = useToast();
-    const { scrollRef } = useOutletContext();
     const showPagination = !pid && totalPages > 1;
     const { toggleFavItems, favorites } = useFavItem();
     const { isAuthenticated } = useAuth();
     const [error, setError] = useState("");
     const prevCategoryRef = useRef(category);
 
+    const layoutRef = useRef();
+
     const [openDropdown, setDropDowm] = useState();
 
     const icons = ["/assets/icons/beauty.svg", "/assets/icons/electronics.svg", "/assets/icons/glasses.svg", "/assets/icons/groceries.svg", "/assets/icons/home.svg", "/assets/icons/man.svg", "/assets/icons/sports.svg", "/assets/icons/vehicle.svg", "/assets/icons/women.svg"]
-
-    const scrollToTop = () => {
-        scrollRef.current?.scrollTo({ top: 0, behavior: "instant" });
-    };
 
     useEffect(() => {
         if (prevCategoryRef.current !== category) {
@@ -144,7 +141,7 @@ const Layout = React.memo(function Layout({ category, pid }) {
     const goToPage = (nextPage) => {
         const safePage = Math.min(Math.max(nextPage, 1), Math.max(totalPages, 1));
         setSearchParams(safePage === 1 ? {} : { page: String(safePage) });
-        scrollToTop();
+        scrollToLayoutTop();
     };
 
     const nextPage = () => goToPage(page + 1);
@@ -219,12 +216,19 @@ const Layout = React.memo(function Layout({ category, pid }) {
     };
 
 
+    const scrollToLayoutTop = () => {
+        layoutRef.current?.scrollIntoView({
+            behavior: "instant",
+            block: "start"
+        });
+    };
+
     return (
         <>
-            <div className='flex lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] sm:px-5 px-1 lg:px-10 sm:py-2 gap-6 relative mb-6'>
+            <div ref={layoutRef} className='scroll-mt-24 flex lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] sm:px-5 px-1 lg:px-10 sm:py-2 gap-6 relative mb-6'>
                 <aside className={`sticky ${activeTab === "HOME" && "mt-6"} top-32 p-4 lg:block hidden min-w-1/4 max-w-1/4 border h-fit bg-(--bg-surface) border-(--border-primary) rounded-xl`}>
                     <div className='relative'>
-                        <h1 className="uppercase font-semibold text-lg tracking-wide mb-3 text-(--text-brand-dark)">Category</h1>
+                        <h2 className="uppercase font-semibold text-lg tracking-wide mb-3 text-(--text-brand-dark)">Category</h2>
                         <div className='space-y-2'>
                             {categories.length <= 0 ? (
                                 Array(9).fill(0).map((_, idx) => (
@@ -298,12 +302,13 @@ const Layout = React.memo(function Layout({ category, pid }) {
                             <div className="bg-(--bg-surface) [box-shadow:var(--shadow-pagination)] border-(--border-primary) flex justify-center items-center p-1 sm:p-2 gap-1 sm:gap-2 rounded-4xl border">
                                 {/* Prev */}
                                 <button
+                                    aria-label='Previous page'
                                     onClick={() => {
                                         prevPage();
-                                        scrollToTop();
+                                        scrollToLayoutTop();
                                     }}
                                     disabled={page === 1}
-                                    className="shadow-md shadow-(color:--shadow-card-color) flex flex-row justify-center items-center p-2 border-(--accent-primary-border-alt) border-2 bg-(--accent-primary) text-white rounded-full disabled:opacity-50 cursor-pointer"
+                                    className="shadow-md shadow-(color:--shadow-card-color) flex flex-row gap-2 justify-center items-center p-2 border-(--accent-primary-border-alt) border-2 bg-(--accent-primary) text-white rounded-full disabled:opacity-50 cursor-pointer"
                                 >
                                     <FaCircleArrowLeft />
                                     <span className='hidden sm:inline'>Prev</span>
@@ -314,10 +319,11 @@ const Layout = React.memo(function Layout({ category, pid }) {
                                     p === "start-dots" || p === "end-dots" ? (<span key={p} className="px-2 font-semibold text-gray-500">...</span>
                                     ) : (
                                         <button
+                                            aria-label={`Page-${p}`}
                                             key={p}
                                             onClick={() => {
                                                 goToPage(p);
-                                                scrollToTop();
+                                                scrollToLayoutTop();
                                             }}
                                             className={`shadow-md shadow-(color:--shadow-card-color) sm:h-10 sm:w-10 h-fit w-7 rounded-lg sm:rounded-xl font-semibold border-2 cursor-pointer ${page === p ? "bg-(--accent-primary) text-white border-(--accent-primary-border-alt)" : "bg-white text-black border-transparent"}`}
                                         >
@@ -328,12 +334,13 @@ const Layout = React.memo(function Layout({ category, pid }) {
 
                                 {/* Next */}
                                 <button
+                                    aria-label='Next page'
                                     onClick={() => {
                                         nextPage();
-                                        scrollToTop();
+                                        scrollToLayoutTop();
                                     }}
                                     disabled={page === totalPages}
-                                    className="shadow-md shadow-(color:--shadow-card-color) flex flex-row justify-center items-center p-2 bg-(--accent-primary) text-white rounded-full disabled:opacity-50 border-(--accent-primary-border-alt) border-2 cursor-pointer"
+                                    className="shadow-md shadow-(color:--shadow-card-color) flex flex-row gap-2 justify-center items-center p-2 bg-(--accent-primary) text-white rounded-full disabled:opacity-50 border-(--accent-primary-border-alt) border-2 cursor-pointer"
                                 >
                                     <span className='hidden sm:inline'>Next</span>
                                     <FaCircleArrowRight />
@@ -464,7 +471,7 @@ const ProductSection = ({ products }) => {
                 ) : (
                     <div className="py-2 sm:p-0 font-[Poppins] md:mt-6">
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 md:gap-6">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 md:gap-6">
 
                             {sections.map((section, idx) => {
 
@@ -516,6 +523,8 @@ const ProductSection = ({ products }) => {
                                                                     alt={product.title}
                                                                     className="object-contain"
                                                                     width={70}
+                                                                    loading="lazy"
+                                                                    decoding="async"
                                                                 />
 
                                                                 {/* content */}

@@ -16,15 +16,15 @@ function HomeBanner() {
     const banners = [
         {
             id: 1,
-            link: '/assets/banner1.webp'
+            link: '/assets/banners/banner1.webp'
         },
         {
             id: 2,
-            link: '/assets/banner2.webp'
+            link: '/assets/banners/banner2.webp'
         },
         {
             id: 3,
-            link: '/assets/banner3.webp'
+            link: '/assets/banners/banner3.webp'
         }
     ];
 
@@ -117,7 +117,14 @@ function HomeBanner() {
                             className={`flex justify-center items-center pb-10 lg:px-10 px-1 sm:px-5 cursor-grab active:cursor-grabbing`}
                         >
                             <div className="h-full w-full bg-center bg-cover flex justify-center items-center">
-                                <img src={banner.link} alt='banner' className={`h-full w-full object-cover rounded-lg`} />
+                                <img
+                                    src={banner.link}
+                                    alt='Banner'
+                                    loading="eager"
+                                    fetchPriority="high"
+                                    decoding="async"
+                                    className={`h-full w-full object-cover rounded-lg`}
+                                />
                             </div>
                         </div>
                     </SwiperSlide>
@@ -152,7 +159,7 @@ function HomeBanner() {
                                 </div>
 
                                 <button className='text-sm text-(--accent-primary) font-medium cursor-pointer text-start'
-                                onClick={() => handleTabClick(card?.category, card?.title.replaceAll(" ", "").toLowerCase())}>
+                                    onClick={() => handleTabClick(card?.category, card?.title.replaceAll(" ", "").toLowerCase())}>
                                     Show All
                                 </button>
                             </div>

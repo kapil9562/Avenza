@@ -36,7 +36,9 @@ function App() {
         spellCheck={false}
       >
         <Header activeTab={activeTab} setShow={setShow} setActiveTab={setActiveTab} />
-        <Outlet key={pathname} context={{ activeTab, setActiveTab, scrollRef }} />
+        <main>
+          <Outlet key={pathname} context={{ activeTab, setActiveTab, scrollRef }} />
+        </main>
         <Footer setActiveTab={setActiveTab} scrollRef={scrollRef} />
       </div>
       <SideMenu activeTab={activeTab} setShow={setShow} setActiveTab={setActiveTab} show={show} />

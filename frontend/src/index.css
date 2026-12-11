@@ -46,7 +46,7 @@
   --bg-auth-gradient: linear-gradient(to bottom right, #cad0fd, #f9e1fe);
   --bg-orders-page: #f1f3f6;
   --bg-notfound-btn: linear-gradient(to right, #ff5ca8, #a855f7);
-  --side-menu-bg: url('/assets/sideMenuBg.png');
+  --side-menu-bg: url('/assets/sideMenuBg/sideMenuBg.webp');
 
   /* Dividers & Tracks */
   --bg-divider-subtle: oklch(96.7% 0.003 264.542);
@@ -74,9 +74,9 @@
   --text-muted: oklch(55.1% 0.027 264.364);
   --text-muted-light: oklch(55.1% 0.027 264.364);
   --text-muted-card: oklch(55.1% 0.027 264.364);
-  --text-neutral: #787878;
-  --text-neutral-light: #787878;
-  --text-neutral-bright: #787878;
+  --text-neutral: #585858;
+  --text-neutral-light: #585858;
+  --text-neutral-bright: #585858;
   --text-brand-dark: #454545;
   --text-nav: #454545;
   --text-title-ink: #212121;
@@ -126,7 +126,7 @@
   --border-search-suggestion: #f7ddf4;
 
   /* Brand & Accent Colors */
-  --accent-primary: #ff6f61;
+  --accent-primary: #eb4a3b;
   --accent-primary-hover: #fc8479;
   --accent-primary-border: #ff3e2d;
   --accent-primary-border-alt: #ff5545;
@@ -287,7 +287,7 @@
   --bg-auth-gradient: linear-gradient(to bottom right, #020617, #0f172a, oklch(27.9% 0.041 260.031));
   --bg-orders-page: linear-gradient(to bottom right, #020617, #0f172a, oklch(27.9% 0.041 260.031));
   --bg-notfound-btn: linear-gradient(to right, oklch(65.6% 0.241 354.308), oklch(60.6% 0.25 292.717));
-  --side-menu-bg: url('/assets/sideMenuDarkBg.png');
+  --side-menu-bg: url('/assets/sideMenuBg/sideMenuDarkBg.webp');
 
   /* Dividers & Tracks */
   --bg-divider-subtle: oklch(27.8% 0.033 256.848);
@@ -482,7 +482,9 @@ body {
   background-color: var(--bg-body);
 }
 
-*::-webkit-scrollbar { width: 10px; }
+*::-webkit-scrollbar {
+  width: 10px;
+}
 
 *::-webkit-scrollbar-track {
   background: transparent;
@@ -495,9 +497,13 @@ body {
   border-radius: 10px;
 }
 
-*::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
 
-.has-scrollbar { padding-bottom: 5px; }
+.has-scrollbar {
+  padding-bottom: 5px;
+}
 
 .has-scrollbar::-webkit-scrollbar {
   width: 6px;
@@ -514,9 +520,13 @@ body {
   border-radius: 20px;
 }
 
-.has-scrollbar:hover::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); }
+.has-scrollbar:hover::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+}
 
-.has-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+.has-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -787,4 +797,71 @@ button:disabled {
     display: none;
   }
 
+}
+
+
+/* ========================= FONTS ========================= */
+
+
+/* Allura - Regular */
+@font-face {
+  font-family: "Allura";
+  src: url("/assets/fonts/Allura-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Sour Gummy - Variable */
+@font-face {
+  font-family: "Sour Gummy";
+  src: url("/assets/fonts/SourGummy.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Montserrat - Variable */
+@font-face {
+  font-family: "Montserrat";
+  src: url("/assets/fonts/Montserrat.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Poppins - Regular */
+@font-face {
+  font-family: "Poppins";
+  src: url("/assets/fonts/Poppins-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Poppins - Medium */
+@font-face {
+  font-family: "Poppins";
+  src: url("/assets/fonts/Poppins-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Poppins - SemiBold */
+@font-face {
+  font-family: "Poppins";
+  src: url("/assets/fonts/Poppins-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Poppins - Bold */
+@font-face {
+  font-family: "Poppins";
+  src: url("/assets/fonts/Poppins-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }

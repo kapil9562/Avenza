@@ -9,7 +9,7 @@ const CartItem = React.memo(function CartItem({ item }) {
     const { updateCartQty } = useCart();
 
     const { isDark } = useTheme();
-    const getbg = !isDark ? '/assets/1.png' : '/assets/d1.png'
+    const getbg = !isDark ? '/assets/productBg/1.webp' : '/assets/productBg/d1.webp'
 
     const updateCart = async (product_id, qtyChange) => {
         await updateCartQty(

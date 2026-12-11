@@ -35,7 +35,7 @@ function ProductDetails() {
     const [showInput, setShowInput] = useState(false);
     const [review, setReview] = useState("");
     const { isDark } = useTheme();
-    const getbg = !isDark ? '/assets/1.png' : '/assets/d1.png'
+    const getbg = !isDark ? '/assets/productBg/1.webp' : '/assets/productBg/d1.webp'
 
     const [activeOption, setActiveOption] = useState(null);
 
@@ -384,7 +384,7 @@ function ProductDetails() {
                                             <div key={idx} className={idx !== product.reviews.length - 1 ? "border-(--border-review) lg:border-r flex flex-row lg:pr-4 pb-4 lg:pb-0 border-b-2 lg:border-b-0" : "border-none flex flex-row lg:pr-4 pb-4 lg:pb-0"}>
                                                 <div className="flex gap-4">
                                                     <img
-                                                        src={`${isDark ? '/assets/user.png' : '/assets/userLight.png'}`}
+                                                        src={`${isDark ? '/assets/pfp/user.webp' : '/assets/pfp/userLight.webp'}`}
                                                         alt="User"
                                                         className="w-10 h-10 rounded-full"
                                                     />

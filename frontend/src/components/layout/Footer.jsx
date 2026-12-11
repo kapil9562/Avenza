@@ -7,6 +7,28 @@ function Footer({ setActiveTab, scrollRef }) {
   const location = useLocation();
   const toast = useToast();
 
+  const socialLinks = [
+    {
+      name: "Instagram",
+      url: "https://instagram.com/the_nameiskapil",
+      image: "https://cdn.prod.website-files.com/5d27c559203c3179a11b9e49/6947426ee56b8820a1950128_Instagram_icon.png",
+    },
+    {
+      name: "WhatsApp",
+      url: "https://wa.me/8791029562",
+      image: "https://www.edigitalagency.com.au/wp-content/uploads/whatsapp-logo-png-green-square.png",
+    },
+    {
+      name: "LinkedIn",
+      url: "https://linkedin.com/in/kapil-adhikari9562",
+      image: "https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png",
+    },
+    {
+      name: "GitHub",
+      url: "https://github.com/kapil9562",
+      image: "https://images.icon-icons.com/3685/PNG/512/github_logo_icon_229278.png",
+    },
+  ];
 
   return (
     <section
@@ -32,7 +54,7 @@ function Footer({ setActiveTab, scrollRef }) {
                 }}
               >
                 <img
-                  src="/assets/logo.png"
+                  src="/assets/logo.webp"
                   alt="logo"
                   className="sm:w-40 w-30 object-cover"
                 />
@@ -43,31 +65,24 @@ function Footer({ setActiveTab, scrollRef }) {
             </div>
 
             {/* Social */}
-            <ul className="flex items-center space-x-3 mt-9 text-2xl">
-              <img
-                src="https://tse2.mm.bing.net/th/id/OIP._-N0rPk3XBfnfR9ZvP892wHaHa?pid=Api&P=0&h=180"
-                alt="facebook"
-                className="h-10 w-10 rounded-full overflow-hidden cursor-pointer border-2 transition-all duration-300 hover:-translate-y-1 active:scale-95 border-(--border-transparent-subtle)"
-              />
-
-              <img
-                src="https://cdn.prod.website-files.com/5d27c559203c3179a11b9e49/6947426ee56b8820a1950128_Instagram_icon.png"
-                alt="instagram"
-                className="h-10 w-10 rounded-full overflow-hidden cursor-pointer border-2 transition-all duration-300 hover:-translate-y-1 active:scale-95 border-(--border-transparent-subtle)"
-              />
-
-              <img
-                src="https://img.freepik.com/free-vector/new-2023-twitter-logo-x-icon-design_1017-45418.jpg?semt=ais_user_personalization&w=740&q=80"
-                alt="twitter"
-                className="h-10 w-10 rounded-full overflow-hidden cursor-pointer border-2 transition-all duration-300 hover:-translate-y-1 active:scale-95 border-(--border-transparent-subtle)"
-              />
-
-              <img
-                src="https://images.icon-icons.com/3685/PNG/512/github_logo_icon_229278.png"
-                alt="github"
-                className="h-10 w-10 rounded-full object-cover cursor-pointer border-2 transition-all duration-300 hover:-translate-y-1 active:scale-95 border-(--border-transparent-subtle)"
-              />
-
+            <ul className="flex items-center gap-3 mt-9">
+              {socialLinks.map(({ name, url, image }) => (
+                <li key={name}>
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={name}
+                  >
+                    <img
+                      src={image}
+                      alt={name}
+                      className="h-10 w-10 rounded-full overflow-hidden cursor-pointer border-2 transition-all duration-300 hover:-translate-y-1 active:scale-95 border-(--border-transparent-subtle)"
+                      loading="lazy"
+                    />
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -128,24 +143,37 @@ function Footer({ setActiveTab, scrollRef }) {
               Contact Us
             </h3>
             <ul className="flex w-fit text-base transition-all duration-200 flex-col space-y-2 text-(--text-body-light)">
-              <p className="space-y-2 text-[16px] break-all whitespace-normal">
+              <li className="text-[16px] break-all whitespace-normal">
                 <span className="font-bold">
                   Email:{" "}
-                  <a href="mailto:avenzabusiness2@gmail.com" className="hover:text-orange-400 hover:underline font-medium ">avenzabusiness2@gmail.com</a>
+                  <a href="mailto:avenzabusiness2@gmail.com"
+                    className="hover:text-orange-400 hover:underline font-medium">
+                    avenzabusiness2@gmail.com
+                  </a>
                 </span>
-              </p>
-              <p className="space-y-2 text-[16px]">
+              </li>
+
+              <li className="text-[16px]">
                 <span className="font-bold">
                   Phone:{" "}
-                  <a href="tel:+918791029562" className="hover:text-orange-400 hover:underline font-medium ">+918791029562</a>
+                  <a href="tel:+918791029562"
+                    className="hover:text-orange-400 hover:underline font-medium">
+                    +918791029562
+                  </a>
                 </span>
-              </p>
-              <p className="space-y-2 text-[16px]">
+              </li>
+
+              <li className="text-[16px]">
                 <span className="font-bold">
                   Location:{" "}
-                  <a href="https://www.google.com/maps?q=Almora,Uttarakhand" target="_blank" rel="noopener noreferrer" className="hover:text-orange-400 hover:underline font-medium ">Almora, Uttarakhand, India</a>
+                  <a href="https://www.google.com/maps?q=Almora,Uttarakhand"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-orange-400 hover:underline font-medium">
+                    Almora, Uttarakhand, India
+                  </a>
                 </span>
-              </p>
+              </li>
             </ul>
           </div>
 
@@ -164,7 +192,7 @@ function Footer({ setActiveTab, scrollRef }) {
               <button className="transition-transform duration-200 active:scale-95 cursor-pointer will-change-transform"
                 onClick={() => toast.info("Coming soon.")}>
                 <img
-                  src="/assets/playstore.png"
+                  src="/assets/appPlatform/playstore.webp"
                   alt="Download on Play Store"
                   className="h-12 object-contain bg-black rounded-lg transition-all duration-300 border-2 border-(--border-transparent-subtle) hover:border-(--border-store-hover) hover:[box-shadow:var(--shadow-store-hover)]"
                 />
@@ -174,7 +202,7 @@ function Footer({ setActiveTab, scrollRef }) {
               <button className="transition-transform duration-300 active:scale-95 w-fit cursor-pointer will-change-transform"
                 onClick={() => toast.info("Coming soon.")}>
                 <img
-                  src="/assets/appstore.png"
+                  src="/assets/appPlatform/appstore.webp"
                   alt="Download on App Store"
                   className="h-12 object-contain bg-black rounded-lg transition-all duration-300 border-2 border-(--border-transparent-subtle) hover:border-(--border-store-hover) hover:[box-shadow:var(--shadow-store-hover)]"
                 />

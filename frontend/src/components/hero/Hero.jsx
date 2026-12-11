@@ -71,7 +71,7 @@ function Hero() {
                 <nav className='h-full w-full flex flex-row justify-between items-center md:px-10 px-5 md:border-b-0  border-b-2 border-pink-200 backdrop-blur-2xl'>
                     {/* LOGO */}
                     <div className='cursor-pointer flex justify-center items-center relative z-0'>
-                        <img src='/assets/logo.png' alt="logo" className='md:w-40 w-30 object-cover' />
+                        <img src='/assets/logo.webp' alt="logo" className='md:w-40 w-30 object-cover' />
                     </div>
 
                     <div className='font-semibold font-mono tracking-widest flex-row items-center justify-center h-full text-gray-800 md:flex hidden'>
@@ -94,7 +94,7 @@ function Hero() {
                             Sign in
                         </button>
                         <button
-                            className="px-5 py-2 rounded-xl hover:rounded-4xl bg-[#FF6F61] border-[#ff3e2d] border-2 text-white/80 font-medium shadow-md hover:shadow-lg active:scale-95 transition-all duration-300 cursor-pointer font-[Sour_Gummy]"
+                            className="px-5 py-2 rounded-xl hover:rounded-4xl bg-[#FF6F61] border-[#ff3e2d] border-2 text-white/80 shadow-md hover:shadow-lg active:scale-95 transition-all duration-300 cursor-pointer font-[Sour_Gummy]"
                             onClick={() => navigate("/home")}
                         >
                             Get Started
@@ -175,7 +175,7 @@ function Hero() {
                                 <span className='xl:text-9xl lg:text-8xl text-6xl absolute md:-bottom-6 -bottom-5 lg:-bottom-10 flex -rotate-15 font-medium font-[playlistScript] ml-15 lg:ml-20 text-[#FF6F61]'>you</span>
                             </div>
                             <button
-                                className="md:w-full px-6 py-3 rounded-xl hover:rounded-4xl bg-[#FF6F61] border-[#ff3e2d] border-2 text-white/80 font-medium shadow-md hover:shadow-lg active:scale-95 transition-all duration-300 cursor-pointer lg:mt-25 mt-15 flex flex-row gap-2 justify-center items-center text-lg font-[Sour_Gummy]"
+                                className="md:w-full px-6 py-3 rounded-xl hover:rounded-4xl bg-[#FF6F61] border-[#ff3e2d] border-2 text-white/80 shadow-md hover:shadow-lg active:scale-95 transition-all duration-300 cursor-pointer lg:mt-25 mt-15 flex flex-row gap-2 justify-center items-center text-lg font-[Sour_Gummy]"
                                 onClick={() => navigate("home")}
                             >
                                 <span>Get Started</span>

@@ -19,7 +19,7 @@ function AccountDetail() {
             <Breadcrumb />
             <div className='flex flex-col items-center p-10'>
                 <div className='relative'>
-                    <img src={`${user ? normalizeGooglePhoto(user?.avatar) : "/assets/userLight.png"}`} alt="pfp" className='h-40 w-40 rounded-full' />
+                    <img src={`${user ? normalizeGooglePhoto(user?.avatar) : "/assets/pfp/userLight.webp"}`} alt="pfp" className='h-40 w-40 rounded-full' />
                     <div className='absolute right-2 bottom-2 rounded-full bg-gray-300 p-2 cursor-pointer'>
                         <FaPencil size={18} className='text-gray-600' />
                     </div>

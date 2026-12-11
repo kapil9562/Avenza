@@ -39,7 +39,7 @@ function Header({ activeTab, setActiveTab, setShow }) {
   const { categories, setCategories, setCache } = useProducts();
   const { setOpenModal } = useModal();
 
-  const banner = ["/assets/beauty-banner.png", "/assets/electronic-banner.png", "/assets/fashion-banner.png", "/assets/mens-banner.png", "/assets/womens-banner.png"];
+  const banner = ["/assets/banners/beauty-banner.webp", "/assets/banners/electronic-banner.webp", "/assets/banners/fashion-banner.webp", "/assets/banners/mens-banner.webp", "/assets/banners/womens-banner.webp"];
 
   const handleDropDown = () => {
     if (isActive) setIsActive(false);
@@ -171,7 +171,7 @@ function Header({ activeTab, setActiveTab, setShow }) {
             setActiveTab("HOME");
             navigate('/home')
           }}>
-            <img src='/assets/logo.png' alt="logo" className='sm:w-40 w-25 object-cover' />
+            <img src='/assets/logo.webp' alt="logo" className='sm:w-40 w-25 object-cover' />
           </div>
         </div>
 
@@ -232,12 +232,13 @@ function Header({ activeTab, setActiveTab, setShow }) {
           <div className='flex justify-center items-center text-[16px]'>
 
             {/* Toggle for mobiles */}
-            <button onClick={toggleTheme} className='flex justify-center items-center md:hidden cursor-pointer'>
+            <button aria-label='Theme toggle' onClick={toggleTheme} className='flex justify-center items-center md:hidden cursor-pointer'>
               {isDark ? <img src="https://images.emojiterra.com/google/noto-emoji/unicode-16.0/color/svg/2600.svg" alt="" className='min-h-6 min-w-6' /> : <BsMoonStarsFill className='text-yellow-500 text-xl' />}
             </button>
 
             {/* Toggle for destop */}
             <button
+              aria-label='Theme toggle'
               onClick={toggleTheme}
               className="relative w-18 h-8 rounded-full hidden items-center transition-all duration-500 cursor-pointer bg-(--bg-toggle-track) shadow-(color:--shadow-toggle-color) shadow-inner md:flex"
             >
@@ -253,7 +254,7 @@ function Header({ activeTab, setActiveTab, setShow }) {
             navigate('/whitelist');
           }}>
             <IoHeartSharp className='text-3xl text-red-600' />
-            <span className="hidden sm:flex font-['Sour_Gummy','Poppins'] font-medium">Favorite</span>
+            <span className="hidden sm:flex font-['Sour_Gummy','Poppins']">Favorite</span>
           </div>
           <div onClick={() => {
             navigate('/carts');
@@ -265,7 +266,7 @@ function Header({ activeTab, setActiveTab, setShow }) {
                 </span>
               )}
             </div>
-            <span className="hidden sm:flex font-['Sour_Gummy','Poppins'] font-medium">Cart</span>
+            <span className="hidden sm:flex font-['Sour_Gummy','Poppins']">Cart</span>
           </div>
           {user ? (
             <div className="relative group min-h-full flex cursor-pointer" onMouseLeave={() => setIsActive(false)}>
@@ -279,7 +280,7 @@ function Header({ activeTab, setActiveTab, setShow }) {
                     className='md:max-h-12 md:max-w-12 max-h-10 max-w-10 rounded-full object-cover' />
                 ) : (
                   <div className="flex flex-col justify-center items-center text-sm md:text-lg group-hover:text-pink-500 relative group cursor-pointer text-(--text-profile-btn)">
-                    <img src={`${isDark ? '/assets/user.png' : '/assets/userLight.png'}`} alt="pfp" className='h-8 w-8 rounded-full' />
+                    <img src={`${isDark ? '/assets/pfp/user.webp' : '/assets/pfp/userLight.webp'}`} alt="pfp" className='h-8 w-8 rounded-full' />
                     <span className="font-['Sour_Gummy','Poppins'] hidden sm:block">Profile</span>
                   </div>
                 )}
@@ -296,7 +297,7 @@ function Header({ activeTab, setActiveTab, setShow }) {
                       </div>
                     ) : (
                       <div className='flex w-fit h-fit'>
-                        <img src={`${isDark ? '/assets/user.png' : '/assets/userLight.png'}`} alt="pfp" className='min-h-8 min-w-8 rounded-full object-cover' />
+                        <img src={`${isDark ? '/assets/pfp/user.webp' : '/assets/pfp/userLight.webp'}`} alt="pfp" className='min-h-8 min-w-8 rounded-full object-cover' />
                       </div>
                     )}
                     <div className="text-start text-(--text-body)">
@@ -330,11 +331,11 @@ function Header({ activeTab, setActiveTab, setShow }) {
             </div>
           ) : (
             <>
-              <div className="lg:flex text-[18px] tracking-wide font-['Sour_Gummy','Poppins'] font-medium text-white gap-2 hidden justify-center items-center whitespace-nowrap">
+              <div className="lg:flex text-[18px] tracking-wide font-['Sour_Gummy','Poppins'] text-white gap-2 hidden justify-center items-center whitespace-nowrap">
                 <NavLink to="/signup" replace state={{ from: location }} className={authBtnClass}>Sign up</NavLink>
                 <NavLink to="/login" replace state={{ from: location }} className={authBtnClass}>Log in</NavLink>
               </div>
-              <div className="whitespace-nowrap tracking-wide flex text-[14px] sm:text-[18px] font-['Sour_Gummy','Poppins'] font-medium text-white gap-2 justify-center lg:hidden items-center">
+              <div className="whitespace-nowrap tracking-wide flex text-[14px] sm:text-[18px] font-['Sour_Gummy','Poppins'] text-white gap-2 justify-center lg:hidden items-center">
                 <NavLink to="/login" replace state={{ from: location }} className={authBtnClass}>Sign in</NavLink>
               </div>
             </>

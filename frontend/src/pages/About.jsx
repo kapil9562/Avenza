@@ -9,6 +9,7 @@ import { HiOutlineBadgeCheck } from "react-icons/hi";
 import { IoPricetagOutline } from "react-icons/io5";
 import { TfiHeadphoneAlt } from "react-icons/tfi";
 import { Breadcrumb } from "../components";
+import { motion as Motion } from "framer-motion"
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 50 },
@@ -58,7 +59,7 @@ const About = () => {
       {/* HERO */}
       <section className="flex lg:flex-row flex-col gap-10 sm:mt-6 mt-4">
 
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, x: -60 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
@@ -86,9 +87,9 @@ const About = () => {
             <span>Explore Our Products</span>
             <FaChevronRight />
           </button>
-        </motion.div>
+        </Motion.div>
 
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, x: 60 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
@@ -96,14 +97,14 @@ const About = () => {
           className="lg:w-1/2 w-full"
         >
           <img src="/productsSnap.png" alt="products snapshot" />
-        </motion.div>
+        </Motion.div>
 
       </section>
 
       <StatsSection />
 
       {/* STORY */}
-      <motion.section
+      <Motion.section
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -111,8 +112,8 @@ const About = () => {
         className="pt-10 grid md:grid-cols-2 gap-10"
       >
 
-        <motion.img
-          src="/assets/workingPeoples.png"
+        <Motion.img
+          src="/assets/about/workingPeoples.webp"
           alt="story"
           className="rounded-2xl shadow-lg w-full object-cover"
           initial={{ opacity: 0, x: -60 }}
@@ -121,7 +122,7 @@ const About = () => {
           transition={{ duration: 0.7 }}
         />
 
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, x: 60 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
@@ -141,9 +142,9 @@ const About = () => {
             <br />
             From everyday essentials to special finds, we curate products that add value to your life. Your satisfaction inspires us to keep improving every day.
           </p>
-        </motion.div>
+        </Motion.div>
 
-      </motion.section>
+      </Motion.section>
 
       {/* BRANDS */}
       <section
@@ -238,7 +239,7 @@ const About = () => {
       </section>
 
       {/* TEAM */}
-      <motion.section
+      <Motion.section
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -256,7 +257,7 @@ const About = () => {
           </h1>
         </div>
 
-        <motion.div
+        <Motion.div
           variants={Container}
           initial="hidden"
           animate="show"
@@ -268,12 +269,12 @@ const About = () => {
               index={i}
             />
           ))}
-        </motion.div>
+        </Motion.div>
 
-      </motion.section>
+      </Motion.section>
 
       {/* CTA */}
-      <motion.section
+      <Motion.section
         initial={{ opacity: 0, scale: 0.9 }}
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true }}
@@ -306,7 +307,7 @@ const About = () => {
           <FaChevronRight />
         </button>
 
-      </motion.section>
+      </Motion.section>
 
     </div>
   );
@@ -316,7 +317,7 @@ export default About;
 
 const TeamMember = ({ name, role, pfp }) => (
 
-  <motion.div
+  <Motion.div
     variants={fadeInUp}
     className="p-8 rounded-2xl text-center border cursor-pointer hover:-translate-y-2 transition-all duration-500 bg-(--bg-card-translucent) border-(--border-subtle) hover:border-(--accent-pink-hover) hover:shadow-(color:--shadow-team-hover) [box-shadow:var(--shadow-stats)]"
   >
@@ -333,7 +334,7 @@ const TeamMember = ({ name, role, pfp }) => (
     <p className="text-sm font-medium text-(--text-muted)">
       {role}
     </p>
-  </motion.div>
+  </Motion.div>
 );
 
 const statsData = [
@@ -373,7 +374,7 @@ const StatsSection = () => {
       className="mt-4 rounded-2xl overflow-hidden grid grid-cols-2 xl:grid-cols-4 bg-(--bg-stats-card) border border-(--border-transparent-dark) [box-shadow:var(--shadow-stats)]"
     >
       {statsData?.map((stat, i) => (
-        <motion.div
+        <Motion.div
           key={i}
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -405,7 +406,7 @@ const StatsSection = () => {
               {stat?.subtitle}
             </span>
           </div>
-        </motion.div>
+        </Motion.div>
       ))}
     </div>
   );
