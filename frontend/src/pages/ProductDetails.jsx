@@ -11,6 +11,8 @@ import { LuRefreshCw, LuWeight } from "react-icons/lu";
 import { SlTag } from "react-icons/sl";
 import { useAuth, useTheme, useToast } from "../context/context.js";
 import { getProducts, productReview } from "../api/productApi.js";
+import { seoConfig } from "../seo/seoConfig.js";
+import { SEO } from "../seo/index.js";
 
 
 const ENABLE_REVIEWS = false;
@@ -180,6 +182,23 @@ function ProductDetails() {
 
     return (
         <div className="flex flex-col gap-2 sm:px-5 lg:px-10 px-2 py-2 md:py-5 lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] w-full relative bg-(--bg-surface)">
+
+            <SEO
+                {...seoConfig.productDetails}
+                title={
+                    product
+                        ? `${product.title} | Avenza`
+                        : "Product Details | Avenza"
+                }
+                description={
+                    product?.description?.slice(0, 155) ||
+                    seoConfig.productDetails.description
+                }
+                path={location?.pathname}
+                image={product?.images?.[0] || undefined}
+                noindex={!product || error}
+            />
+
 
             {loading ?
                 (

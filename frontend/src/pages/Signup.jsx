@@ -14,6 +14,7 @@ import { RiSecurePaymentLine } from "react-icons/ri";
 import { useAuth, useToast } from "../context/context";
 import { sendOtp, verifyOtp } from "../api/authApi";
 import { GoogleOAuthProvider } from "@react-oauth/google";
+import { SEO, seoConfig } from "../seo";
 
 const OTP_LENGTH = 6;
 
@@ -275,6 +276,9 @@ export default function Signup() {
   return (
     <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
       <div className="bg-(--bg-primary) relative lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] flex">
+
+        <SEO {...seoConfig.signup} />
+
         <div
           className="bg-(--bg-auth-panel) w-[45%] lg:flex flex-col items-center justify-between p-10 hidden"
         >

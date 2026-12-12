@@ -1,8 +1,12 @@
 import { Link } from "react-router-dom";
+import { SEO, seoConfig } from "../seo";
 
 const PageNotFound = () => {
   return (
     <div className="lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] text-(--text-notfound) bg-(--bg-notfound)">
+
+      <SEO {...seoConfig.notFound} />
+
       {/* Hero Section */}
       <section className="flex flex-col items-center justify-center py-6 overflow-hidden">
         <div className="flex gap-10 items-center">

@@ -5,6 +5,7 @@ import Lottie from "lottie-react";
 import loader from "../assets/loader2.json";
 import { useAuth, useToast } from "../context/context";
 import { getAddress, saveAddress } from "../api/orderApi";
+import { SEO, seoConfig } from "../seo";
 
 const AddressPage = () => {
     
@@ -143,6 +144,9 @@ const AddressPage = () => {
 
     return (
         <div className="w-full lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] md:p-5">
+
+            <SEO {...seoConfig.checkout} />
+
             <div className="max-w-2xl mx-auto p-6 rounded-xl bg-(--bg-primary) [box-shadow:var(--shadow-address)]">
                 <h2 className="text-2xl font-semibold mb-6 text-(--text-heading-alt)">Shipping Address</h2>
 

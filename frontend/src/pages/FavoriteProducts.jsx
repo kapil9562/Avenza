@@ -1,12 +1,13 @@
 import { useNavigate, useOutletContext } from "react-router-dom";
 import { ProductSkeleton } from "../components";
-import FavItems from "./FavItems";
+import FavItems from "../components/common/FavItems";
 import { useEffect } from "react";
 import Lottie from "lottie-react";
 import emptyFav from "../assets/emptyFav.json"
 import { useFavItem } from "../context/context";
+import { SEO, seoConfig } from "../seo";
 
-export default function Whitelist() {
+export default function FavoriteProducts() {
     const { items, loading, clearAll } = useFavItem();
 
     const navigate = useNavigate();
@@ -28,6 +29,9 @@ export default function Whitelist() {
 
     return (
         <div className="lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] md:pt-4 pt-2 flex flex-col gap-2 relative bg-(--bg-primary)">
+
+            <SEO {...seoConfig.FavoriteProducts} />
+
             <div className="w-full flex flex-row justify-between items-center sm:px-5 px-1 lg:px-10 font-semibold text-(--text-secondary)">
                 <h1 className={`sm:text-2xl text-lg`}>
                     Favourite Products <span className="text-pink-500">❤️</span>

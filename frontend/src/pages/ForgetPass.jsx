@@ -6,6 +6,7 @@ import Lottie from "lottie-react";
 import loader from "../assets/loader2.json";
 import { IoWarning } from "react-icons/io5";
 import { sendResetOtp, verifyResetOTP } from "../api/authApi";
+import { SEO, seoConfig } from "../seo";
 
 const OTP_LENGTH = 6;
 
@@ -191,6 +192,9 @@ export default function ForgetPass() {
 
     return (
         <div className="[background-image:var(--bg-auth-gradient)] relative lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] flex items-center justify-center p-4">
+
+            <SEO {...seoConfig.forgetPassword} />
+
             <div className="bg-(--bg-glass) [box-shadow:var(--shadow-auth-glass)] border-(--border-transparent-dark) border w-full max-w-xl rounded-4xl p-4 sm:p-8 overflow-hidden">
 
                 <div className={`flex flex-col w-full justify-center items-center`}>
@@ -293,13 +297,13 @@ export default function ForgetPass() {
                         <div className="bg-(--bg-divider) w-full h-px"></div>
                     </div>
 
-                    <span className="text-(--accent-indigo) font-medium cursor-pointer mt-2 hover:underline" onClick={() => navigate(-1)}>
+                    <span className="text-pink-500 font-medium cursor-pointer mt-2 hover:underline" onClick={() => navigate(-1)}>
                         Back to Login
                     </span>
 
                     <p className="text-(--text-auth-muted) text-sm text-center tracking-tight mt-2">
                         By Login, you agree to our{" "}
-                        <span className="text-(--accent-indigo) font-medium cursor-pointer">
+                        <span className="text-pink-500 font-medium cursor-pointer">
                             Terms & Privacy Policy
                         </span>
                     </p>

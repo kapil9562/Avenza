@@ -1,9 +1,13 @@
 import { RxCrossCircled } from "react-icons/rx";
 import { Link } from "react-router-dom";
+import { seoConfig } from "../seo";
 
 const PaymentFailed = () => {
     return (
         <div className="lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] flex items-center justify-center px-4 bg-(--bg-muted)">
+
+            <SEO {...seoConfig.paymentFailed} />
+            
             <div className="shadow-xl rounded-2xl p-8 max-w-md w-full text-center border-2 bg-(--bg-card-alt) border-(--border-transparent-dark)">
 
                 <div className="flex justify-center">

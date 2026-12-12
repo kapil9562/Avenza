@@ -127,8 +127,8 @@ function Footer({ setActiveTab, scrollRef }) {
               <li
                 className={`hover:text-orange-500 cursor-pointer w-fit relative after:absolute after:left-0 after:bottom-0 after:h-px after:w-full after:bg-(--accent-primary) after:scale-x-0 after:origin-left after:transition-transform will-change-transform after:duration-300 hover:after:scale-x-100`}
                 onClick={() => {
-                  navigate('/whitelist');
-                  if (location.pathname === "/whitelist") {
+                  navigate('/favorite-products');
+                  if (location.pathname === "/favorite-products") {
                     scrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
                   }
                 }}>

@@ -1,9 +1,9 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom';
-import { ProductImage, AddToCartBtn } from "../components";
+import { ProductImage, AddToCartBtn } from "..";
 import { RxCross2 } from "react-icons/rx";
-import { formatINR } from '../utils/price';
-import { useFavItem } from '../context/context';
+import { formatINR } from '../../utils/price';
+import { useFavItem } from '../../context/context';
 
 function FavItems({ product, idx }) {
 

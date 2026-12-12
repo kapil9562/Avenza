@@ -11,6 +11,7 @@ import Lottie from "lottie-react";
 import loader from "../assets/loader2.json";
 import { useAuth, useCart, useTheme, useToast } from '../context/context'
 import { buyNow } from '../api/orderApi'
+import { SEO, seoConfig } from '../seo'
 
 function Checkout() {
 
@@ -128,6 +129,9 @@ function Checkout() {
 
   return (
     <div className="w-full sm:px-5 lg:px-10 py-2 lg:py-4 px-2 lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] flex lg:flex-row flex-col gap-10 bg-(--bg-primary)">
+
+      <SEO {...seoConfig.payment} />
+
       <div className='space-y-4 lg:w-[60%] w-full'>
         <Breadcrumb />
         <div>

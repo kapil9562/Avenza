@@ -251,7 +251,7 @@ function Header({ activeTab, setActiveTab, setShow }) {
             </button>
           </div>
           <div className="text-(--text-body) flex flex-col justify-center items-center text-sm md:text-lg hover:text-(--accent-primary) cursor-pointer" onClick={() => {
-            navigate('/whitelist');
+            navigate('/favorite-products');
           }}>
             <IoHeartSharp className='text-3xl text-red-600' />
             <span className="hidden sm:flex font-['Sour_Gummy','Poppins']">Favorite</span>

@@ -125,7 +125,7 @@ function HomeBanner() {
                                     decoding="async"
                                     width="1200"
                                     height="350"
-                                    className={`h-full w-full object-cover rounded-lg`}
+                                    className="h-full w-full object-cover rounded-lg"
                                 />
                             </div>
                         </div>

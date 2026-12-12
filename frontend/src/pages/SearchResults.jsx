@@ -6,6 +6,7 @@ import { BodyCategorySkeleton } from '../components/skeletons/CategorySkeletons'
 import { IoHeartOutline, IoHeartSharp } from 'react-icons/io5';
 import { useAuth, useFavItem, useProducts, useSearch, useToast } from '../context/context';
 import { getProducts } from '../api/productApi';
+import { SEO, seoConfig } from '../seo';
 
 const icons = ["/assets/icons/beauty.svg", "/assets/icons/electronics.svg", "/assets/icons/glasses.svg", "/assets/icons/groceries.svg", "/assets/icons/home.svg", "/assets/icons/man.svg", "/assets/icons/sports.svg", "/assets/icons/vehicle.svg", "/assets/icons/women.svg"]
 
@@ -106,6 +107,9 @@ function SearchResults() {
 
     return (
         <div className={`flex lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] pb-15 pt-2 sm:px-5 px-1 lg:px-10 sm:py-2 gap-6 relative mb-6`}>
+            
+            <SEO {...seoConfig.search} />
+
             <aside className="sticky top-32 p-4 lg:block hidden min-w-1/4 max-w-1/4 border h-fit bg-(--bg-surface) border-(--border-primary) rounded-xl">
                 <div className='relative'>
                     <h1 className="uppercase font-semibold text-lg tracking-wide mb-3 text-(--text-brand-dark)">Category</h1>

@@ -5,6 +5,7 @@ import Lottie from 'lottie-react';
 import Loader from '../assets/loader.json'
 import { useAuth, useCart } from "../context/context";
 import { verifyPayment } from "../api/orderApi";
+import { SEO, seoConfig } from "../seo";
 
 const OrderSuccess = () => {
     const [searchParams] = useSearchParams();
@@ -65,6 +66,9 @@ const OrderSuccess = () => {
 
     return (
         <div className="lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] flex items-center justify-center px-4 bg-(--bg-muted)">
+
+            <SEO {...seoConfig.orderSuccess} />
+
             {loading ?
                 <div className="flex flex-col items-center justify-center relative">
                     <Lottie

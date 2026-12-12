@@ -19,6 +19,7 @@ import { statusColors } from "../utils/format";
 import { useAuth } from "../context/context";
 import { getOrders } from "../api/orderApi";
 import { useCallback } from "react";
+import { SEO, seoConfig } from "../seo";
 
 const createInitialFilter = () => ({
   orderStatus: [
@@ -419,6 +420,9 @@ const Orders = () => {
     <div
       className="w-full sm:px-5 px-1 sm:py-5 pb-10 lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] [background:var(--bg-orders-page)]"
     >
+
+      <SEO {...seoConfig.orders} />
+
       <div
         className="w-full flex flex-row justify-between items-center px-2 py-1 relative"
         ref={filterRef}

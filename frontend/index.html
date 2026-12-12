@@ -14,33 +14,40 @@
   </script>
   <link rel="icon" type="image/png" href="/assets/avenza.png" />
 
-  <link rel="preload" as="image" href="/heroImg.webp" />
-  <link rel="preload" as="image" href="/assets/banners/banner1.webp" />
-  <link rel="preload" as="image" href="/assets/banners/banner2.webp" />
-  <link rel="preload" as="image" href="/assets/banners/banner3.webp" />
-  <link rel="preload" as="image" href="/assets/error.png" />
-  <link rel="preload" as="image" href="/assets/flower.png" />
-  <link rel="preload" as="image" href="/assets/logo.webp" />
-  <link rel="preload" as="image" href="/assets/sideMenuBg/sideMenuBg.webp" />
-  <link rel="preload" as="image" href="/assets/sideMenuBg/sideMenuDarkBg.webp" />
-  <link rel="preload" as="image" href="/assets/SignupDarkBg.png" />
-  <link rel="preload" as="image" href="/assets/productBg/1.webp" />
-  <link rel="preload" as="image" href="/assets/productBg/2.webp" />
-  <link rel="preload" as="image" href="/assets/productBg/3.webp" />
-  <link rel="preload" as="image" href="/assets/productBg/4.webp" />
-  <link rel="preload" as="image" href="/assets/productBg/d1.webp" />
-  <link rel="preload" as="image" href="/assets/productBg/d2.webp" />
-  <link rel="preload" as="image" href="/assets/productBg/d3.webp" />
-  <link rel="preload" as="image" href="/assets/productBg/d4.webp" />
-  <link rel="preload" as="image" href="/404.jpg" />
-  <link rel="preload" as="image" href="/googleLogo.webp" />
-  <link rel="preload" as="image" href="/noResult.webp" />
-  <link rel="preload" as="image" href="/login-illustration.png" />
+  <link rel="preload" as="image" fetchpriority="high" href="/heroImg.webp" />
+  <link rel="preload" as="image" fetchpriority="high" href="/assets/banners/banner2.webp" />
+  <link rel="preload" as="image" fetchpriority="high" href="/assets/banners/banner3.webp" />
+  <link rel="preload" as="image" fetchpriority="high" href="/assets/banners/banner1.webp" />
+  <link rel="preload" as="image" fetchpriority="high" href="/assets/logo.webp" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title>Avenza - Premium Ecommerce Store</title>
 
   <meta name="description" content="Shop premium fashion, sneakers, watches and accessories online at Avenza." />
+
+
+  <!-- SEO Meta Tags -->
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Avenza" />
+  <meta name="language" content="English" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Avenza - Premium Ecommerce Store" />
+  <meta property="og:description" content="Shop premium fashion, sneakers, watches and accessories online at Avenza." />
+  <meta property="og:url" content="https://myavenza.onrender.com/" />
+  <meta property="og:site_name" content="Avenza" />
+  <meta property="og:image" content="https://myavenza.onrender.com/og-image.webp" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Avenza - Premium Ecommerce Store" />
+  <meta name="twitter:description"
+    content="Shop premium fashion, sneakers, watches and accessories online at Avenza." />
+  <meta name="twitter:image" content="https://myavenza.onrender.com/og-image.webp" />
 
   <meta name="keywords" content="premium sneakers, fashion store, watches, ecommerce india" />
 </head>
@@ -48,39 +55,6 @@
 <body>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
-  <script>
-    window.addEventListener('load', () => {
-      const preloaded = [
-        "/heroImg.webp",
-        "/assets/banners/banner1.webp",
-        "/assets/banners/banner2.webp",
-        "/assets/banners/banner3.webp",
-        "/assets/error.png",
-        "/assets/flower.png",
-        "/assets/logo.webp",
-        "/assets/sideMenuBg/sideMenuBg.webp",
-        "/assets/sideMenuBg/sideMenuDarkBg.webp",
-        "/assets/SignupDarkBg.png",
-        "/assets/productBg/1.webp",
-        "/assets/productBg/1.webp",
-        "/assets/productBg/1.webp",
-        "/assets/productBg/1.webp",
-        "/assets/productBg/d1.webp",
-        "/assets/productBg/d2.webp",
-        "/assets/productBg/d3.webp",
-        "/assets/productBg/d4.webp",
-        "/404.jpg",
-        "/googleLogo.webp",
-        "/noResult.webp",
-        "/login-illustration.png"
-      ];
-
-      preloaded.forEach(src => {
-        const img = new Image();
-        img.src = src;
-      });
-    });
-  </script>
 </body>
 
 </html>

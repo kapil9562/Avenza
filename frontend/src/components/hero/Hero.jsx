@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import Lottie from 'lottie-react';
 import menuBar from '../../assets/menu.json';
 import { useAuth } from '../../context/context';
+import { SEO, seoConfig } from '../../seo';
 
 function Hero() {
     const navigate = useNavigate();
@@ -63,6 +64,9 @@ function Hero() {
 
     return (
         <div className='h-dvh overflow-y-auto custom-scroll scroll-smooth bg-linear-to-br from-[#fff7fb] via-[#f9d9e9] to-[#e8dcff] relative z-0 overflow-x-hidden'>
+
+            <SEO {...seoConfig.hero} />
+
             <div className="absolute -top-20 -left-15 w-72 h-72 bg-[#f3a4c7]/30 rounded-full blur-3xl"></div>
             <div className="absolute bottom-0 right-0  w-80 h-80 bg-[#c7b6ff]/30 rounded-full blur-3xl"></div>
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-100 h-100 bg-[#f8c7dd]/20 rounded-full blur-3xl"></div>

@@ -9,6 +9,7 @@ import { SlEarphonesAlt } from "react-icons/sl";
 import { MdPayment } from 'react-icons/md';
 import { useAuth } from '../context/context';
 import { getOrderDetail } from '../api/orderApi';
+import { SEO, seoConfig } from '../seo';
 
 function OrderDetail() {
 
@@ -55,6 +56,9 @@ function OrderDetail() {
 
   return (
     <div className="w-full sm:px-5 lg:px-10 px-1 sm:py-5 pb-10 lg:min-h-[calc(100dvh-124px)] md:min-h-[calc(100dvh-92px)] min-h-[calc(100dvh-124px)] [background:var(--bg-orders-page)] md:space-y-2">
+
+      <SEO {...seoConfig.orderDetails} />
+
       <div className='w-full p-2 md:p-0'>
         <Breadcrumb />
       </div>

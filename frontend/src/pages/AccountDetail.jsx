@@ -3,6 +3,7 @@ import { HiOutlineHeart, HiOutlineHome, HiOutlineShoppingBag } from 'react-icons
 import { IoCartOutline } from 'react-icons/io5';
 import { Breadcrumb } from '../components';
 import { useAuth } from '../context/context';
+import { SEO, seoConfig } from '../seo';
 
 function AccountDetail() {
 
@@ -16,6 +17,9 @@ function AccountDetail() {
 
     return (
         <div className={`lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] px-10 gap-4 p-2 sm:p-4`}>
+
+            <SEO {...seoConfig.account} />
+
             <Breadcrumb />
             <div className='flex flex-col items-center p-10'>
                 <div className='relative'>

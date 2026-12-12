@@ -7,6 +7,7 @@ import Lottie from "lottie-react";
 import loader from "../assets/loader2.json";
 import { useAuth, useToast } from "../context/context";
 import { resetPassword } from "../api/authApi";
+import { SEO, seoConfig } from "../seo";
 
 export default function ResetPass() {
     const { email } = useParams();
@@ -54,6 +55,9 @@ export default function ResetPass() {
 
     return (
         <div className="[background-image:var(--bg-auth-gradient)] relative lg:min-h-[calc(100dvh-112px)] md:min-h-[calc(100dvh-80px)] min-h-[calc(100dvh-112px)] flex flex-col items-center justify-center px-4 bg-cover">
+
+            <SEO {...seoConfig.resetPassword} />
+            
             <div className="bg-(--bg-glass) [box-shadow:var(--shadow-auth-glass)] border-(--border-transparent-dark) border w-full max-w-xl rounded-4xl p-4 sm:p-8 flex flex-col items-center">
 
                 {/* Header */}
@@ -123,7 +127,7 @@ export default function ResetPass() {
 
                 <p className="text-(--text-auth-muted) text-sm tracking-tight text-center mt-4 sm:mt-6">
                     By Login, you agree to our{" "}
-                    <span className="text-(--accent-indigo) font-medium cursor-pointer active:underline hover:underline">
+                    <span className="text-pink-500 font-medium cursor-pointer active:underline hover:underline">
                         Terms & Privacy Policy
                     </span>
                 </p>
