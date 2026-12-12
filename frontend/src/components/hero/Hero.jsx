@@ -18,7 +18,7 @@ function Hero() {
     const [isOpen, setIsOpen] = useState(false);
     const lottieRef = useRef(null);
     const [isAnimating, setIsAnimating] = useState(false);
-    const {user, loading} = useAuth();
+    const { user, loading } = useAuth();
 
     const STOP_FRAME = 35;
 
@@ -55,12 +55,32 @@ function Hero() {
     };
 
     const handleLogin = () => {
-        if(user && !loading) {
+        if (user && !loading) {
             navigate('/home');
         } else {
             navigate('/login');
         }
     }
+
+    const socialLinks = [
+        {
+            icon: <FaInstagram />,
+            url: "https://www.instagram.com/the_nameiskapil",
+        },
+        {
+            icon: <FaLinkedinIn />,
+            url: "https://www.linkedin.com/in/kapil-adhikari9562",
+        },
+        {
+            icon: <FaGithub />,
+            url: "https://github.com/kapil9562",
+        },
+        {
+            icon: <FaWhatsapp />,
+            onClick: openWhatsApp,
+        },
+    ];
+
 
     return (
         <div className='h-dvh overflow-y-auto custom-scroll scroll-smooth bg-linear-to-br from-[#fff7fb] via-[#f9d9e9] to-[#e8dcff] relative z-0 overflow-x-hidden'>
@@ -229,19 +249,18 @@ function Hero() {
                             </div>
                         </div>
                         <div className='flex flex-col relative z-0 gap-2 items-end md:mb-8'>
-                            <div className='flex flex-row gap-2'>
-                                <div className='h-10 w-10 flex justify-center items-center rounded-full cursor-pointer hover:-translate-y-1 transition-transform duration-300 bg-[#FF6F61]' onClick={() => window.open("https://www.instagram.com/kapil_art_official")}>
-                                    <FaInstagram className='text-2xl text-white' />
-                                </div>
-                                <div className='h-10 w-10 flex justify-center items-center rounded-full cursor-pointer hover:-translate-y-1 transition-transform duration-300 bg-[#FF6F61]' onClick={() => window.open("https://www.linkedin.com/in/kapil-adhikari9562")}>
-                                    <FaLinkedinIn className='text-2xl text-white' />
-                                </div>
-                                <div className='h-10 w-10 flex justify-center items-center rounded-full cursor-pointer hover:-translate-y-1 transition-transform duration-300 bg-[#FF6F61]' onClick={() => window.open("https://github.com/kapil9562")}>
-                                    <FaGithub className='text-2xl text-white' />
-                                </div>
-                                <div className='h-10 w-10 flex justify-center items-center rounded-full cursor-pointer hover:-translate-y-1 transition-transform duration-300 bg-[#FF6F61]' onClick={openWhatsApp}>
-                                    <FaWhatsapp className='text-2xl text-white' />
-                                </div>
+                            <div className="flex flex-row gap-2">
+                                {socialLinks.map(({ icon, url, onClick }, index) => (
+                                    <div
+                                        key={index}
+                                        onClick={onClick || (() => window.open(url, "_blank", "noopener,noreferrer"))}
+                                        className="h-10 w-10 flex justify-center items-center rounded-full cursor-pointer hover:-translate-y-1 transition-transform duration-300 bg-[#FF6F61]"
+                                    >
+                                        <div className="text-2xl text-white">
+                                            {icon}
+                                        </div>
+                                    </div>
+                                ))}
                             </div>
                             <span className='font-normal leading-[1.2] font-sans text-gray-700 md:flex hidden'>© Avenza {new Date().getFullYear()}. All rights reserved.</span>
                         </div>

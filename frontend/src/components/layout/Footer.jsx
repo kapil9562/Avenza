@@ -15,7 +15,7 @@ function Footer({ setActiveTab, scrollRef }) {
     },
     {
       name: "WhatsApp",
-      url: "https://wa.me/8791029562",
+      url: "https://wa.me/918791029562?text=Hello%20Kapil!",
       image: "https://www.edigitalagency.com.au/wp-content/uploads/whatsapp-logo-png-green-square.png",
     },
     {
